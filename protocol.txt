@@ -1,0 +1,262 @@
+Internet-Draft: Game Server-Client Protocol (GSP) - ECS Version  
+Intended status: Informational
+Expires: March 2026
+
+Abstract
+
+  This document specifies a UDP communication protocol for real-time 
+  multiplayer games using an Entity Component System (ECS) architecture.
+  The protocol transmits complete entity state snapshots at 60Hz using
+  fixed binary formats for efficient synchronization.
+
+1. Introduction
+
+  The Game Server-Client Protocol (GSP) ECS version is designed for 
+  games using Entity Component System architecture. It transmits 
+  complete entity states rather than individual commands, providing 
+  efficient synchronization for complex game states.
+
+  This document specifies the ECS snapshot format, component 
+  serialization, and update strategies.
+
+2. Protocol Overview
+
+2.1 Connectionless Communication (UDP)
+
+  The server creates a dedicated UDP socket per lobby, each bound to an
+  ephemeral port chosen by the OS. The UDP port for a lobby is returned
+  to clients during TCP lobby negotiation (see 2.2).
+
+  Clients connect by sending any UDP packet (e.g., inputs or a small
+  "HELLO"/"LOBBY" text) to the lobby's UDP port, after which they are
+  included in that lobby's broadcast.
+
+  No reliability or handshake beyond this is required for gameplay; the
+  first client input or text message to the lobby port is sufficient to
+  register the endpoint for snapshot delivery.
+
+2.2 Lobby creation/join (TCP control channel)
+
+  Before gameplay, the client negotiates the lobby over TCP on port 8080
+  (the main control connection). Three commands are defined (binary opcodes):
+
+  - 0x02 CREATE_GAME: [0x02][nameLen][name]
+    Server response (ASCII): "LOBBY_CREATED:<CODE>:<UDP_PORT>"
+
+  - 0x03 JOIN_GAME: [0x03][codeLen][code][nameLen][name]
+    Server response (ASCII): "LOBBY_JOINED:<UDP_PORT>" or "ERROR:INVALID_CODE"
+
+  - 0x04 START_GAME: [0x04][codeLen][code] (only lobby creator)
+    Server response (ASCII): "GAME_STARTED" or error
+
+  While a lobby is active but not started, the server pauses gameplay updates
+  (no enemy spawn and no state broadcast). Upon START_GAME, simulation resumes
+  and clients begin receiving state snapshots over the lobby's UDP port.
+
+2.3 Real-time Synchronization
+
+  The server broadcasts complete game state snapshots at 60Hz (16ms intervals)
+  to all connected clients. Each snapshot contains the entire game world.
+
+3. Packet Structure
+
+3.1 Game State Packet Format
+
+       0                   1                   2                   3
+       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |0x07|    Player Count (4 bytes)    |                           |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |          Player 1 Data           |          Player 2 Data     |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |              ...                |    Enemy Count (4 bytes)    |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |          Enemy 1 Data           |          Enemy 2 Data      |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |              ...                |  Projectile Count (4 bytes) |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |       Projectile 1 Data         |       Projectile 2 Data     |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |                              ...                              |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+  Packet Type (1 byte): 0x07 (GAME_STATE_SNAPSHOT)
+  Player Count (4 bytes): uint32 little-endian
+  Enemy Count (4 bytes): uint32 little-endian  
+  Projectile Count (4 bytes): uint32 little-endian
+
+  IMPORTANT: The order is ALWAYS fixed: Header → Players → Enemies → Projectiles
+
+3.2 Player Data Format
+
+  Each player is serialized as:
+
+       0                   1                   2                   3
+       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |          Entity ID            | Name Len |     Name...        |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |     Pos X     |     Pos Y     | Health |Shield| Level |  XP   |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |   XP (cont)   | Weapon |Alive|Blink| Blink Timer (ms)     |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+  Entity ID (4 bytes): uint32 little-endian
+  Name Length (1 byte): uint8 (0-255)
+  Name (variable): UTF-8 string (no null terminator)
+  Pos X (2 bytes): uint16 little-endian (0-65535)
+  Pos Y (2 bytes): uint16 little-endian (0-65535) 
+  Health (1 byte): uint8 (0-255)
+  Shield (1 byte): uint8 (0-255)
+  Level (1 byte): uint8 (0-255)
+  XP (2 bytes): uint16 little-endian (0-65535)
+  Weapon (1 byte): uint8 (0-255)
+  Alive (1 byte): uint8 (0=false, 1=true)
+  Blink (1 byte): uint8 (0=not blinking, 1=blinking for invincibility)
+  Blink Timer (2 bytes): uint16 little-endian (remaining blink time in milliseconds)
+
+3.3 Enemy Data Format
+
+  Each enemy is serialized as:
+
+       0                   1                   2                   3
+       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |          Entity ID            | Type  |      Pos X            |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |      Pos Y            |Health |State |Alive|
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+  Entity ID (4 bytes): uint32 little-endian
+  Type (1 byte): uint8 - enemy type identifier
+  Pos X (2 bytes): uint16 little-endian (0-65535)
+  Pos Y (2 bytes): uint16 little-endian (0-65535)
+  Health (1 byte): uint8 (0-255) 
+  State (1 byte): uint8 - behavior state (patrol=0, attack=1, etc.)
+  Alive (1 byte): uint8 (0=false, 1=true)
+
+3.4 Projectile Data Format
+
+  Each projectile is serialized as:
+
+       0                   1                   2                   3
+       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |Owner|Type |      Pos X        |      Pos Y        |   Vel X   |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |   Vel Y   |    Remaining Life  |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+  Owner (1 byte): uint8 - player ID who fired
+  Type (1 byte): uint8 - projectile type
+  Pos X (2 bytes): uint16 little-endian (0-65535)
+  Pos Y (2 bytes): uint16 little-endian (0-65535)
+  Vel X (2 bytes): int16 little-endian (-32768 to +32767)
+  Vel Y (2 bytes): int16 little-endian (-32768 to +32767) 
+  Remaining Life (2 bytes): uint16 little-endian (milliseconds)
+
+4. Client Input Format
+
+  Clients send input commands to the server:
+
+       0                   1                   2                   3
+       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+       |0x06| Input Flags |          Timestamp            |
+       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+  Command Type (1 byte): 0x06 (CLIENT_INPUT)
+  Input Flags (1 byte): Bitmask of pressed keys
+      0x01: Move Up (Z/ARROW_UP)
+      0x02: Move Down (S/ARROW_DOWN) 
+      0x04: Move Left (Q/ARROW_LEFT)
+      0x08: Move Right (D/ARROW_RIGHT)
+      0x10: Jump (Space)
+      0x20: Shoot
+      0x40: Interact
+      0x80: Special ability
+
+  Timestamp (2 bytes): uint16 little-endian - client timestamp for server reconciliation
+
+5. Examples
+
+5.1 Complete Game State Snapshot
+
+   [0]     : Header (0x07)
+   [1-4]   : player_count = 1
+   [5-8]   : player_entityId = 1 
+   [9]     : name_len = 1
+   [10]    : name = "A"
+   [11-14] : entityId (dans Player) = 1
+   [15-16] : posX = 100
+   [17-18] : posY = 200  
+   [19]    : health = 100
+   [20]    : shield = 50
+   [21]    : level = 1
+   [22-23] : xp = 150
+   [24]    : weapon = 1
+   [25]    : alive = true
+   [26-29] : enemy_count = 1
+   [30-33] : enemy_entityId = 101
+   [34]    : enemy_type = 2
+   [35-36] : enemy_posX = 300
+   [37-38] : enemy_posY = 150
+   [39]    : enemy_health = 80
+   [40]    : enemy_state = 1
+   [41]    : enemy_alive = true
+   [42-45] : projectile_count = 1
+   [46]    : projectile_owner = 1
+   [47]    : projectile_type = 1
+   [48-49] : projectile_posX = 100
+   [50-51] : projectile_posY = 100
+   [52-53] : projectile_velX = 16384
+   [54-55] : projectile_velY = 0
+   [56-57] : projectile_lifeMs = 1000
+
+5.2 Client Input Example
+
+   Player pressing ARROWUP + ARROW_RIGHT + Space:
+      [0x06] [0x19] [0x4C, 0x1A]
+
+   Binary: 0x06 0x19 0x4C 0x1A
+   Explanation: 
+      0x06 = Input command
+      0x19 = 0x01(ARROWUP) | 0x08(ARROW_RIGHT) | 0x10(Space) 
+      0x1A4C = timestamp 6732 (little-endian)
+
+6. Implementation Notes
+
+6.1 Fixed Order Decoding
+   Clients MUST decode packets in this exact sequence:
+      1. Read header (verify 0x07)
+      2. Read player_count (4 bytes)
+      3. For i=0 to player_count-1: 
+           - Read player_entityId (4 bytes)
+           - Read player data (name_len + name + components)
+      4. Read enemy_count (4 bytes) 
+      5. For i=0 to enemy_count-1: read enemy data
+      6. Read projectile_count (4 bytes)
+      7. For i=0 to projectile_count-1: read projectile data
+
+6.2 Performance Characteristics
+   - No delta compression: Full snapshots every frame
+   - No reliability: UDP with no retransmission  
+   - Fixed structure: Minimal parsing overhead
+   - Broadcast: Same data to all clients
+
+6.3 Bandwidth Considerations
+   Approximate sizes:
+      Player: 20-30 bytes (depending on name length)
+      Enemy: 12 bytes
+      Projectile: 12 bytes
+      
+   Example with 4 players, 10 enemies, 20 projectiles:
+      1 + 4 + (4*25) + 4 + (10*12) + 4 + (20*12) = ~517 bytes/frame
+      At 60fps: ~31KB/sec per client
+
+7. Security Considerations
+
+   - No encryption: Packets are sent in plain binary
+   - No authentication: Any client can connect and send inputs  
+   - No anti-cheat: Client-side trust for input validation
+   - Recommended: Implement server-side validation for critical actions

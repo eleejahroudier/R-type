@@ -1,0 +1,67 @@
+id = "level02"
+name = "Factory Approach"
+duration_sec = 110
+
+# Entrée en matière : T1 plus serrés
+[[timeline]]
+t = 3.0
+type = "spawn_wave"
+enemy = "t1"
+count = 8
+spawn = { mode = "line", from = [1180, 70], step = [0, 40] }
+
+# Serpents T2 (zig-zag) en deux vagues
+[[timeline]]
+t = 10.0
+type = "spawn_wave"
+enemy = "t2"
+count = 6
+spawn = { mode = "interval", from = [1200, 100], step = [0, 52] }
+
+[[timeline]]
+t = 14.0
+type = "spawn_wave"
+enemy = "t2"
+count = 6
+spawn = { mode = "interval", from = [1200, 120], step = [0, 52] }
+
+# Couloir d’astéroïdes
+[[timeline]]
+t = 20.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 120]
+
+[[timeline]]
+t = 22.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 200]
+
+[[timeline]]
+t = 24.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 280]
+
+# T3 (tirs homing) en ligne
+[[timeline]]
+t = 36.0
+type = "spawn_wave"
+enemy = "t3"
+count = 5
+spawn = { mode = "line", from = [1180, 90], step = [0, 60] }
+
+# Bonus (placeholder)
+[[timeline]]
+t = 48.0
+type = "pickup"
+pickup = "resource"
+pos = [980, 220]
+
+# Boss un peu plus tôt que L1 pour mettre la pression
+[[timeline]]
+t = 75.0
+type = "spawn_boss"
+boss = "boss1"
+pos = [900, 240]

@@ -1,0 +1,75 @@
+id = "level03"
+name = "Frontier Defense"
+duration_sec = 120
+
+# Mélange immédiat T1 + T2
+[[timeline]]
+t = 4.0
+type = "spawn_wave"
+enemy = "t1"
+count = 7
+spawn = { mode = "line", from = [1180, 80], step = [0, 44] }
+
+[[timeline]]
+t = 6.5
+type = "spawn_wave"
+enemy = "t2"
+count = 6
+spawn = { mode = "interval", from = [1200, 100], step = [0, 56] }
+
+# Astéroïdes intercalés
+[[timeline]]
+t = 12.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 140]
+
+[[timeline]]
+t = 14.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 260]
+
+# Vague T3 au centre, tirs homing
+[[timeline]]
+t = 20.0
+type = "spawn_wave"
+enemy = "t3"
+count = 4
+spawn = { mode = "line", from = [1180, 150], step = [0, 70] }
+
+# Relance de T2 plus tard pour maintenir la pression
+[[timeline]]
+t = 32.0
+type = "spawn_wave"
+enemy = "t2"
+count = 6
+spawn = { mode = "interval", from = [1200, 120], step = [0, 56] }
+
+# Bonus milieu/fin
+[[timeline]]
+t = 40.0
+type = "pickup"
+pickup = "resource"
+pos = [980, 210]
+
+# Pré-boss : T1 rapide + quelques astéroïdes
+[[timeline]]
+t = 52.0
+type = "spawn_wave"
+enemy = "t1"
+count = 8
+spawn = { mode = "line", from = [1180, 90], step = [0, 42] }
+
+[[timeline]]
+t = 56.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 220]
+
+# Boss final
+[[timeline]]
+t = 85.0
+type = "spawn_boss"
+boss = "boss1"
+pos = [900, 230]

@@ -1,0 +1,63 @@
+name: Action
+
+on:
+  push:
+    branches-ignore:
+      - "ga-ignore-"
+  pull_request:
+    branches-ignore:
+      - "ga-ignore-"
+
+jobs:
+  check_repository:
+    name: check_repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          repository: ''
+      - name: is a mirror repository
+        run: |
+          git remote -v | awk '{print $2}' > test.txt
+          rep=$(head -n 1 test.txt)
+          modified=$(echo "$rep" | sed 's/git@github.com:/https:\/\/github.com\//g')
+          modified=$(echo "$rep" | sed 's/https:\/\/github.com\//git@github.com:/g')
+          echo "$modified.git"
+          if [[ "${modified}.git" == ${{ vars.MIRROR_URL }} ]]
+          then
+            exit 1
+          else
+            echo "Good repository"
+          fi
+
+
+  check_program_compilation:
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker:latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          repository: ''
+      - name: Configure project with CMake
+        run: cmake -S . -B build
+      - name: Build project with CMake
+        run: cmake --build build
+
+  push_to_mirror:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    needs: check_program_compilation
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          repository: ''
+      - name: mirror to epitech repo
+        uses: pixta-dev/repository-mirroring-action@v1
+        with:
+          target_repo_url: ${{ vars.MIRROR_URL }}
+          ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}

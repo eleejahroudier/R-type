@@ -1,0 +1,13 @@
+Network protocol and runtime notes
+---------------------------------
+
+- When all players in the active lobby die, the server ends the game and returns to the lobby state.
+	* The server broadcasts to all clients in that lobby: `GAME_OVER:ALL_DEAD`.
+	* Player entities are kept but reset (health/pos/alive flags). Enemies and projectiles are cleared.
+	* The per-lobby UDP listener is restarted and the lobby can be started again.
+
+- Server threading
+	* The game loop runs in a dedicated thread while a lobby is started.
+	* On game end, the server stops the game loop thread safely without joining from within itself
+		(to avoid deadlock). The lobby UDP thread is resumed after the game loop exits.
+

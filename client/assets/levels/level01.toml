@@ -1,0 +1,53 @@
+id = "level01"
+name = "Asteroid Belt"
+duration_sec = 90
+
+# Un démarrage tranquille : T1 en ligne
+[[timeline]]
+t = 2.0
+type = "spawn_wave"
+enemy = "t1"
+count = 6
+spawn = { mode = "line", from = [1180, 80], step = [0, 48] }
+
+# Zig-zag T2 un peu plus tard
+[[timeline]]
+t = 8.0
+type = "spawn_wave"
+enemy = "t2"
+count = 5
+spawn = { mode = "interval", from = [1200, 100], step = [0, 60] }
+
+# Quelques astéroïdes au milieu
+[[timeline]]
+t = 16.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 160]
+
+[[timeline]]
+t = 18.0
+type = "spawn_obstacle"
+obstacle = "asteroid"
+pos = [1200, 280]
+
+[[timeline]]
+t = 22.0
+type = "spawn_wave"
+enemy = "t3"
+count = 4
+spawn = { mode = "line", from = [1180, 120], step = [0, 70] }
+
+# Petit bonus (placeholder)
+[[timeline]]
+t = 30.0
+type = "pickup"
+pickup = "resource"
+pos = [1000, 200]
+
+# Boss en fin de niveau
+[[timeline]]
+t = 60.0
+type = "spawn_boss"
+boss = "boss1"
+pos = [900, 240]
