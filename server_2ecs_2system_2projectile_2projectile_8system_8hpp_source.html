@@ -1,0 +1,146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de server/ecs/system/projectile/projectile.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_4936f2c2837d5e8132ae64dce6d32e23.html">ecs</a></li><li class="navelem"><a class="el" href="dir_c5490bab1fb2b58910f56e6f0b35f064.html">system</a></li><li class="navelem"><a class="el" href="dir_eac4cda10685938528ba94c27aace780.html">projectile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">projectile.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;../components/components.hpp&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;../../src/inputshandling/inputs_checking.hpp&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span>ecs::systems::projectile {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#addbac0a7d2008abddb0e6fb7e1f6b5cd">updateProjectiles</a>(std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles, <span class="keywordtype">float</span> dt);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#af13e8ac47bc38b56d32abd4af57414b0">spawnSimpleProjectile</a>(std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                               uint8_t owner,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                               <span class="keywordtype">float</span> posX, <span class="keywordtype">float</span> posY,</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                               <span class="keywordtype">float</span> velX, <span class="keywordtype">float</span> velY,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                               uint8_t damage = 10,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                               uint16_t hitRadius = 8,</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                               <span class="keywordtype">float</span> maxLifetime = 3.f,</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                               int16_t pierceCount = 1,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                               uint32_t shooterId = 0);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a1c107d388a9713450198c1278fcdaa93">spawnLaser</a>(std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles,</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                    uint8_t owner,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                    <span class="keywordtype">float</span> posX, <span class="keywordtype">float</span> posY,</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                    <span class="keywordtype">float</span> dirX, <span class="keywordtype">float</span> dirY,</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                    <span class="keywordtype">float</span> length,</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                    uint8_t damage = 15,</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                    uint16_t beamHalfWidth = 4,</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                    <span class="keywordtype">float</span> maxLifetime = 0.2f,</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                    uint32_t shooterId = 0);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a5771d9af93d3218710f148fc6504a96d">checkProjectileEnemyCollisions</a>(std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles, std::unordered_map&lt;uint32_t, ecs::components::Enemy&gt; &amp;enemies, std::unordered_map&lt;uint32_t, ecs::components::Player&gt; &amp;players);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a90fa2f19ac064fb221bd547ee4930995">checkEnemyProjectilePlayerCollisions</a>(std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles, std::unordered_map&lt;uint32_t, ecs::components::Player&gt; &amp;players);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a383dc27f600eee06d4924cc34c20b385">applyPlayerProjectileInputs</a>(std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles, <a class="code hl_struct" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &amp;player, uint32_t playerId, uint8_t flags, <span class="keywordtype">float</span> dt);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#aeff84ec7b9c01b98e5307ba14689aa5d">enemyAutoFire</a>(</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        std::vector&lt;ecs::components::Projectile&gt; &amp;projectiles, </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        std::unordered_map&lt;uint32_t, ecs::components::Enemy&gt; &amp;enemies,</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        std::unordered_map&lt;uint32_t, ecs::components::Player&gt; &amp;players,</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordtype">float</span> dt);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}</div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_a1c107d388a9713450198c1278fcdaa93"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a1c107d388a9713450198c1278fcdaa93">ecs::systems::projectile::spawnLaser</a></div><div class="ttdeci">void spawnLaser(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, uint8_t owner, float posX, float posY, float dirX, float dirY, float length, uint8_t damage=15, uint16_t beamHalfWidth=4, float maxLifetime=0.2f, uint32_t shooterId=0)</div><div class="ttdoc">Spawn a laser projectile (beam) from a position with a direction. The beam is represented by a segmen...</div><div class="ttdef"><b>Definition</b> projectile.system.cpp:193</div></div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_a383dc27f600eee06d4924cc34c20b385"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a383dc27f600eee06d4924cc34c20b385">ecs::systems::projectile::applyPlayerProjectileInputs</a></div><div class="ttdeci">void applyPlayerProjectileInputs(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, ecs::components::Player &amp;player, uint32_t playerId, uint8_t flags, float dt)</div><div class="ttdoc">Apply player projectile handler on &lt;SHOOT&gt; input.</div><div class="ttdef"><b>Definition</b> projectiles_inputs.cpp:12</div></div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_a5771d9af93d3218710f148fc6504a96d"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a5771d9af93d3218710f148fc6504a96d">ecs::systems::projectile::checkProjectileEnemyCollisions</a></div><div class="ttdeci">void checkProjectileEnemyCollisions(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, std::unordered_map&lt; uint32_t, ecs::components::Enemy &gt; &amp;enemies, std::unordered_map&lt; uint32_t, ecs::components::Player &gt; &amp;players)</div><div class="ttdoc">Check if a player projectile collide an enemy.</div><div class="ttdef"><b>Definition</b> projectiles_collisions.cpp:162</div></div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_a90fa2f19ac064fb221bd547ee4930995"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a90fa2f19ac064fb221bd547ee4930995">ecs::systems::projectile::checkEnemyProjectilePlayerCollisions</a></div><div class="ttdeci">void checkEnemyProjectilePlayerCollisions(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, std::unordered_map&lt; uint32_t, ecs::components::Player &gt; &amp;players)</div><div class="ttdoc">Check if an enemy projectile collides with a player.</div><div class="ttdef"><b>Definition</b> projectiles_collisions.cpp:197</div></div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_addbac0a7d2008abddb0e6fb7e1f6b5cd"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#addbac0a7d2008abddb0e6fb7e1f6b5cd">ecs::systems::projectile::updateProjectiles</a></div><div class="ttdeci">void updateProjectiles(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, float dt)</div><div class="ttdoc">Update all projectiles every ticks.</div><div class="ttdef"><b>Definition</b> projectile.system.cpp:41</div></div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_aeff84ec7b9c01b98e5307ba14689aa5d"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#aeff84ec7b9c01b98e5307ba14689aa5d">ecs::systems::projectile::enemyAutoFire</a></div><div class="ttdeci">void enemyAutoFire(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, std::unordered_map&lt; uint32_t, ecs::components::Enemy &gt; &amp;enemies, std::unordered_map&lt; uint32_t, ecs::components::Player &gt; &amp;players, float dt)</div><div class="ttdoc">Apply enemy projectiles handler on cooldown.</div><div class="ttdef"><b>Definition</b> projectile.system.cpp:70</div></div>
+<div class="ttc" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp_html_af13e8ac47bc38b56d32abd4af57414b0"><div class="ttname"><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#af13e8ac47bc38b56d32abd4af57414b0">ecs::systems::projectile::spawnSimpleProjectile</a></div><div class="ttdeci">void spawnSimpleProjectile(std::vector&lt; ecs::components::Projectile &gt; &amp;projectiles, uint8_t owner, float posX, float posY, float velX, float velY, uint8_t damage=10, uint16_t hitRadius=8, float maxLifetime=3.f, int16_t pierceCount=1, uint32_t shooterId=0)</div><div class="ttdoc">Spawn a simple projectile with arbitrary direction and tuning.</div><div class="ttdef"><b>Definition</b> projectile.system.cpp:160</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Player_html"><div class="ttname"><a href="structecs_1_1components_1_1Player.html">ecs::components::Player</a></div><div class="ttdoc">PLAYER COMPONENT.</div><div class="ttdef"><b>Definition</b> player.component.hpp:14</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

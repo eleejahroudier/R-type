@@ -1,0 +1,481 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier client/ecs/system/decode/decode.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_4f3ec2c797f2c0ee9e17a11dfc8936d8.html">system</a></li><li class="navelem"><a class="el" href="dir_8daa9e4a01dc8a2d20e896c27ccfa988.html">decode</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier decode.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>High-level binary decoding API for server -&gt; client game state packets.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;unordered_set&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &quot;<a class="el" href="registry_8hpp_source.html">../../entity/registry.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="client_2ecs_2components_2components_8hpp_source.html">../../components/components.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="client_2ecs_2system_2player_2player_8system_8hpp_source.html">../player/player.system.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp_source.html">../projectile/projectile.system.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de decode.system.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="decode_8system_8hpp__incl.png" border="0" usemap="#aclient_2ecs_2system_2decode_2decode_8system_8hpp" alt=""/></div>
+<map name="aclient_2ecs_2system_2decode_2decode_8system_8hpp" id="aclient_2ecs_2system_2decode_2decode_8system_8hpp">
+<area shape="rect" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="494,5,681,45"/>
+<area shape="rect" title=" " alt="" coords="5,93,76,119"/>
+<area shape="poly" title=" " alt="" coords="494,40,309,64,96,96,91,97,90,92,95,91,309,58,493,35"/>
+<area shape="rect" title=" " alt="" coords="63,313,130,339"/>
+<area shape="poly" title=" " alt="" coords="525,48,466,69,405,96,317,147,236,206,168,262,120,306,117,302,165,258,233,202,314,143,402,91,464,64,524,43"/>
+<area shape="rect" title=" " alt="" coords="873,93,987,119"/>
+<area shape="poly" title=" " alt="" coords="670,43,867,88,866,93,669,48"/>
+<area shape="rect" title=" " alt="" coords="154,313,213,339"/>
+<area shape="poly" title=" " alt="" coords="545,48,482,79,403,123,319,178,243,242,217,272,198,303,193,300,213,269,239,238,316,173,400,118,479,74,543,43"/>
+<area shape="rect" title=" " alt="" coords="1011,93,1091,119"/>
+<area shape="poly" title=" " alt="" coords="681,38,998,90,997,96,680,43"/>
+<area shape="rect" href="registry_8hpp.html" title="Entity registry storing game components by entity ID." alt="" coords="480,167,644,192"/>
+<area shape="poly" title=" " alt="" coords="587,46,569,153,564,153,581,45"/>
+<area shape="rect" href="client_2ecs_2components_2components_8hpp.html" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="253,240,479,265"/>
+<area shape="poly" title=" " alt="" coords="563,48,497,99,425,168,401,199,382,230,377,227,397,196,421,165,494,95,559,44"/>
+<area shape="rect" href="client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="649,93,848,119"/>
+<area shape="poly" title=" " alt="" coords="619,43,707,85,705,90,617,48"/>
+<area shape="rect" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp.html" title="Projectile spawning, update logic, and sprite utility functions." alt="" coords="669,167,909,192"/>
+<area shape="poly" title=" " alt="" coords="596,44,612,81,625,100,640,117,679,143,723,160,721,165,677,147,636,121,620,103,608,84,591,46"/>
+<area shape="poly" title=" " alt="" coords="480,191,365,208,302,223,242,242,177,274,125,307,122,303,175,269,240,238,301,218,364,203,479,185"/>
+<area shape="rect" title=" " alt="" coords="504,240,628,265"/>
+<area shape="poly" title=" " alt="" coords="565,192,567,226,562,227,560,192"/>
+<area shape="rect" title=" " alt="" coords="836,313,899,339"/>
+<area shape="poly" title=" " alt="" coords="578,190,628,225,694,263,761,290,823,310,822,315,759,295,691,268,626,230,575,194"/>
+<area shape="poly" title=" " alt="" coords="531,195,412,238,410,233,530,190"/>
+<area shape="rect" title=" " alt="" coords="815,240,882,265"/>
+<area shape="poly" title=" " alt="" coords="609,190,803,237,801,242,608,195"/>
+<area shape="rect" title=" " alt="" coords="704,240,791,265"/>
+<area shape="poly" title=" " alt="" coords="593,190,705,233,704,237,591,195"/>
+<area shape="poly" title=" " alt="" coords="323,268,144,315,143,310,322,263"/>
+<area shape="poly" title=" " alt="" coords="338,268,227,311,225,306,336,263"/>
+<area shape="poly" title=" " alt="" coords="480,262,638,281,823,311,822,316,637,286,479,267"/>
+<area shape="rect" href="client_2ecs_2components_2projectile_8component_8hpp_source.html" title=" " alt="" coords="237,313,425,339"/>
+<area shape="poly" title=" " alt="" coords="363,267,345,302,341,300,358,264"/>
+<area shape="rect" href="client_2ecs_2components_2player_8component_8hpp_source.html" title=" " alt="" coords="449,313,616,339"/>
+<area shape="poly" title=" " alt="" coords="394,263,494,305,492,310,392,268"/>
+<area shape="rect" href="client_2ecs_2components_2enemy_8component_8hpp_source.html" title=" " alt="" coords="641,313,811,339"/>
+<area shape="poly" title=" " alt="" coords="424,263,655,308,654,313,423,268"/>
+<area shape="poly" title=" " alt="" coords="730,96,645,53,647,49,733,91"/>
+<area shape="poly" title=" " alt="" coords="720,121,606,164,604,159,718,116"/>
+<area shape="poly" title=" " alt="" coords="650,119,559,137,513,151,469,169,423,199,387,232,383,228,420,195,466,164,511,146,558,132,649,114"/>
+<area shape="poly" title=" " alt="" coords="758,118,778,153,773,156,753,120"/>
+<area shape="rect" title=" " alt="" coords="933,167,991,192"/>
+<area shape="poly" title=" " alt="" coords="784,116,921,161,919,167,782,121"/>
+<area shape="rect" title=" " alt="" coords="1015,167,1122,192"/>
+<area shape="poly" title=" " alt="" coords="801,116,1004,161,1003,166,800,121"/>
+<area shape="rect" title=" " alt="" coords="1146,167,1226,192"/>
+<area shape="poly" title=" " alt="" coords="833,116,969,136,1133,164,1132,169,969,142,832,121"/>
+<area shape="rect" title=" " alt="" coords="1250,167,1301,192"/>
+<area shape="poly" title=" " alt="" coords="848,116,1063,141,1237,164,1236,170,1063,146,848,121"/>
+<area shape="poly" title=" " alt="" coords="801,191,832,228,828,231,797,194"/>
+<area shape="rect" title=" " alt="" coords="906,240,1133,265"/>
+<area shape="poly" title=" " alt="" coords="827,189,970,233,968,239,825,195"/>
+<area shape="rect" title=" " alt="" coords="1157,240,1309,265"/>
+<area shape="poly" title=" " alt="" coords="860,189,1148,235,1147,240,860,195"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="decode_8system_8hpp__dep__incl.png" border="0" usemap="#aclient_2ecs_2system_2decode_2decode_8system_8hppdep" alt=""/></div>
+<map name="aclient_2ecs_2system_2decode_2decode_8system_8hppdep" id="aclient_2ecs_2system_2decode_2decode_8system_8hppdep">
+<area shape="rect" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="5,5,192,45"/>
+<area shape="rect" href="client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="8,93,189,133"/>
+<area shape="poly" title=" " alt="" coords="93,59,94,93,88,93,87,59"/>
+<area shape="rect" href="client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="51,181,274,207"/>
+<area shape="poly" title=" " alt="" coords="160,50,185,68,204,92,209,117,202,143,189,165,176,183,171,180,185,162,197,141,204,117,199,94,181,72,157,54"/>
+<area shape="poly" title=" " alt="" coords="105,80,104,46,109,46,110,80"/>
+<area shape="poly" title=" " alt="" coords="125,142,155,179,151,183,121,146"/>
+<area shape="rect" href="graphical_8hpp_source.html" title=" " alt="" coords="90,255,235,295"/>
+<area shape="poly" title=" " alt="" coords="165,220,165,255,160,255,160,220"/>
+<area shape="rect" href="graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="90,343,235,383"/>
+<area shape="poly" title=" " alt="" coords="165,309,165,342,160,342,160,309"/>
+</map>
+</div>
+</div>
+<p><a href="decode_8system_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a1a2ef092adaf5d4146a9249e196bfbf1" id="r_a1a2ef092adaf5d4146a9249e196bfbf1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="decode_8system_8hpp.html#a1a2ef092adaf5d4146a9249e196bfbf1">ecs::systems::decodePlayer</a> (const uint8_t *data, size_t size, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &amp;out)</td></tr>
+<tr class="memdesc:a1a2ef092adaf5d4146a9249e196bfbf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode a standalone Player structure from a raw buffer.  <br /></td></tr>
+<tr class="separator:a1a2ef092adaf5d4146a9249e196bfbf1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65ebb3dba434c079b30b09808afe1cbd" id="r_a65ebb3dba434c079b30b09808afe1cbd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="decode_8system_8hpp.html#a65ebb3dba434c079b30b09808afe1cbd">ecs::systems::decodePlayersSection</a> (const uint8_t *data, size_t size, size_t &amp;offset, <a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry)</td></tr>
+<tr class="memdesc:a65ebb3dba434c079b30b09808afe1cbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode the Players section of a game state packet.  <br /></td></tr>
+<tr class="separator:a65ebb3dba434c079b30b09808afe1cbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa9213765b585906fd16538d8b92e200" id="r_afa9213765b585906fd16538d8b92e200"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="decode_8system_8hpp.html#afa9213765b585906fd16538d8b92e200">ecs::systems::decodeEnemiesSection</a> (const uint8_t *data, size_t size, size_t &amp;offset, <a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry)</td></tr>
+<tr class="memdesc:afa9213765b585906fd16538d8b92e200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode the Enemies section of a game state packet.  <br /></td></tr>
+<tr class="separator:afa9213765b585906fd16538d8b92e200"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0bded2c32c1922a549b4c671ffd064c" id="r_ad0bded2c32c1922a549b4c671ffd064c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="decode_8system_8hpp.html#ad0bded2c32c1922a549b4c671ffd064c">ecs::systems::decodeProjectilesSection</a> (const uint8_t *data, size_t size, size_t &amp;offset, <a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry)</td></tr>
+<tr class="memdesc:ad0bded2c32c1922a549b4c671ffd064c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode the Projectiles section of a game state packet.  <br /></td></tr>
+<tr class="separator:ad0bded2c32c1922a549b4c671ffd064c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2baffe8436f0998fb7091fd7aa5a5d6" id="r_ac2baffe8436f0998fb7091fd7aa5a5d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="decode_8system_8hpp.html#ac2baffe8436f0998fb7091fd7aa5a5d6">ecs::systems::decodeGameState</a> (const uint8_t *data, size_t size, <a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry)</td></tr>
+<tr class="memdesc:ac2baffe8436f0998fb7091fd7aa5a5d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode a full game state snapshot (opcode 0x07) into the registry.  <br /></td></tr>
+<tr class="separator:ac2baffe8436f0998fb7091fd7aa5a5d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>High-level binary decoding API for server -&gt; client game state packets. </p>
+<p>This header exposes modular decoding functions used by the client to parse the authoritative game state sent by the server over UDP. The packet format (opcode 0x07) is currently:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Byte(s)   </th><th class="markdownTableHeadNone">Field   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">opcode (= 0x07)   </td><td class="markdownTableBodyNone">Identifies a game state snapshot    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">1..4   </td><td class="markdownTableBodyNone">player_count (uint32 LE)   </td><td class="markdownTableBodyNone">Number of player entries    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">...   </td><td class="markdownTableBodyNone">Repeated player blocks   </td><td class="markdownTableBodyNone">See Player encoding below    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4+...   </td><td class="markdownTableBodyNone">enemy_count (uint32 LE)   </td><td class="markdownTableBodyNone">Number of enemy entries    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">...   </td><td class="markdownTableBodyNone">Repeated enemy blocks   </td><td class="markdownTableBodyNone">See Enemy encoding below    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">...   </td><td class="markdownTableBodyNone">projectile_count (uint32 LE)   </td><td class="markdownTableBodyNone">Number of projectile entries    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">...   </td><td class="markdownTableBodyNone">Repeated projectile blocks   </td><td class="markdownTableBodyNone">See Projectile encoding below   </td></tr>
+</table>
+<p>Player encoding: uint8 nameLen bytes name (ASCII, length = nameLen) uint32 entityId uint16 posX uint16 posY uint8 health uint8 shield uint8 level uint16 xp uint8 weapon uint8 alive (0/1)</p>
+<p>Enemy encoding: uint32 entityId uint8 type uint16 posX uint16 posY uint8 health uint8 state uint8 alive (0/1)</p>
+<p>Projectile encoding: uint8 owner (0=player,1=enemy,2=neutral) uint8 type (weapon / pattern type) uint32 shooterId (client/player id who fired; 0 if none) uint16 posX uint16 posY int16 velX int16 velY uint16 remainingLifeMs (time before expiration)</p>
+<p>Design notes:</p><ul>
+<li>The client does not receive a server-side projectile entityId; a stable hash is generated per snapshot (index + position + velocity) when decoding.</li>
+<li>Sections are strictly ordered; early termination of a malformed trailing section (e.g. truncated projectiles) is tolerated without invalidating already decoded players / enemies.</li>
+<li>All functions operate with a shared mutable offset (size_t&amp;) when decoding subsections to allow modular composition. </li>
+</ul>
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="afa9213765b585906fd16538d8b92e200" name="afa9213765b585906fd16538d8b92e200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa9213765b585906fd16538d8b92e200">&#9670;&#160;</a></span>decodeEnemiesSection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ecs::systems::decodeEnemiesSection </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode the Enemies section of a game state packet. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Raw packet buffer. </td></tr>
+    <tr><td class="paramname">size</td><td>Buffer size in bytes. </td></tr>
+    <tr><td class="paramname">offset</td><td>In/Out parsing cursor. </td></tr>
+    <tr><td class="paramname">registry</td><td>ECS registry to mutate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success; false if truncated before completing the section. </dd></dl>
+
+</div>
+</div>
+<a id="ac2baffe8436f0998fb7091fd7aa5a5d6" name="ac2baffe8436f0998fb7091fd7aa5a5d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2baffe8436f0998fb7091fd7aa5a5d6">&#9670;&#160;</a></span>decodeGameState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ecs::systems::decodeGameState </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode a full game state snapshot (opcode 0x07) into the registry. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Raw packet buffer (must start with opcode 0x07). </td></tr>
+    <tr><td class="paramname">size</td><td>Buffer size in bytes. </td></tr>
+    <tr><td class="paramname">registry</td><td>ECS registry mutated to reflect authoritative state. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true if the snapshot header &amp; required sections decoded correctly. </dd>
+<dd>
+false if the opcode is invalid or an essential section broke. </dd></dl>
+
+</div>
+</div>
+<a id="a1a2ef092adaf5d4146a9249e196bfbf1" name="a1a2ef092adaf5d4146a9249e196bfbf1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a2ef092adaf5d4146a9249e196bfbf1">&#9670;&#160;</a></span>decodePlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ecs::systems::decodePlayer </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode a standalone Player structure from a raw buffer. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Pointer to the raw byte buffer. </td></tr>
+    <tr><td class="paramname">size</td><td>Size (in bytes) of the buffer. </td></tr>
+    <tr><td class="paramname">out</td><td>Output Player component populated on success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true if the whole Player block was successfully decoded. </dd>
+<dd>
+false if the buffer is too short or malformed. </dd></dl>
+
+</div>
+</div>
+<a id="a65ebb3dba434c079b30b09808afe1cbd" name="a65ebb3dba434c079b30b09808afe1cbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65ebb3dba434c079b30b09808afe1cbd">&#9670;&#160;</a></span>decodePlayersSection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ecs::systems::decodePlayersSection </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode the Players section of a game state packet. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Raw packet buffer. </td></tr>
+    <tr><td class="paramname">size</td><td>Buffer size in bytes. </td></tr>
+    <tr><td class="paramname">offset</td><td>In/Out current parsing position; advanced past the section. </td></tr>
+    <tr><td class="paramname">registry</td><td>ECS registry to mutate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false on malformed input. </dd></dl>
+
+</div>
+</div>
+<a id="ad0bded2c32c1922a549b4c671ffd064c" name="ad0bded2c32c1922a549b4c671ffd064c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0bded2c32c1922a549b4c671ffd064c">&#9670;&#160;</a></span>decodeProjectilesSection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ecs::systems::decodeProjectilesSection </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode the Projectiles section of a game state packet. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Raw packet buffer. </td></tr>
+    <tr><td class="paramname">size</td><td>Buffer size in bytes. </td></tr>
+    <tr><td class="paramname">offset</td><td>In/Out parsing cursor. </td></tr>
+    <tr><td class="paramname">registry</td><td>ECS registry to mutate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true always unless an early structural read (count) fails. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

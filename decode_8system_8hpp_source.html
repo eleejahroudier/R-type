@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de client/ecs/system/decode/decode.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_4f3ec2c797f2c0ee9e17a11dfc8936d8.html">system</a></li><li class="navelem"><a class="el" href="dir_8daa9e4a01dc8a2d20e896c27ccfa988.html">decode</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">decode.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="decode_8system_8hpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">** EPITECH PROJECT, 2025</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">** R-Type</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">** File description:</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">** Decode system</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">*/</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">#include &lt;unordered_set&gt;</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#include &quot;../../entity/registry.hpp&quot;</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="preprocessor">#include &quot;../../components/components.hpp&quot;</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="preprocessor">#include &quot;../player/player.system.hpp&quot;</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="preprocessor">#include &quot;../projectile/projectile.system.hpp&quot;</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keyword">namespace </span>ecs::systems {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="decode_8system_8hpp.html#a1a2ef092adaf5d4146a9249e196bfbf1">decodePlayer</a>(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> size, <a class="code hl_struct" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a>&amp; out);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="decode_8system_8hpp.html#a65ebb3dba434c079b30b09808afe1cbd">decodePlayersSection</a>(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> size, <span class="keywordtype">size_t</span> &amp;offset, <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="decode_8system_8hpp.html#afa9213765b585906fd16538d8b92e200">decodeEnemiesSection</a>(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> size, <span class="keywordtype">size_t</span> &amp;offset, <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="decode_8system_8hpp.html#ad0bded2c32c1922a549b4c671ffd064c">decodeProjectilesSection</a>(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> size, <span class="keywordtype">size_t</span> &amp;offset, <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="decode_8system_8hpp.html#ac2baffe8436f0998fb7091fd7aa5a5d6">decodeGameState</a>(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> size, <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;registry);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
+<div class="ttc" id="adecode_8system_8hpp_html_a1a2ef092adaf5d4146a9249e196bfbf1"><div class="ttname"><a href="decode_8system_8hpp.html#a1a2ef092adaf5d4146a9249e196bfbf1">ecs::systems::decodePlayer</a></div><div class="ttdeci">bool decodePlayer(const uint8_t *data, size_t size, ecs::components::Player &amp;out)</div><div class="ttdoc">Decode a standalone Player structure from a raw buffer.</div><div class="ttdef"><b>Definition</b> decode.system.cpp:120</div></div>
+<div class="ttc" id="adecode_8system_8hpp_html_a65ebb3dba434c079b30b09808afe1cbd"><div class="ttname"><a href="decode_8system_8hpp.html#a65ebb3dba434c079b30b09808afe1cbd">ecs::systems::decodePlayersSection</a></div><div class="ttdeci">bool decodePlayersSection(const uint8_t *data, size_t size, size_t &amp;offset, ecs::entity &amp;registry)</div><div class="ttdoc">Decode the Players section of a game state packet.</div><div class="ttdef"><b>Definition</b> decode.system.cpp:127</div></div>
+<div class="ttc" id="adecode_8system_8hpp_html_ac2baffe8436f0998fb7091fd7aa5a5d6"><div class="ttname"><a href="decode_8system_8hpp.html#ac2baffe8436f0998fb7091fd7aa5a5d6">ecs::systems::decodeGameState</a></div><div class="ttdeci">bool decodeGameState(const uint8_t *data, size_t size, ecs::entity &amp;registry)</div><div class="ttdoc">Decode a full game state snapshot (opcode 0x07) into the registry.</div><div class="ttdef"><b>Definition</b> decode.system.cpp:248</div></div>
+<div class="ttc" id="adecode_8system_8hpp_html_ad0bded2c32c1922a549b4c671ffd064c"><div class="ttname"><a href="decode_8system_8hpp.html#ad0bded2c32c1922a549b4c671ffd064c">ecs::systems::decodeProjectilesSection</a></div><div class="ttdeci">bool decodeProjectilesSection(const uint8_t *data, size_t size, size_t &amp;offset, ecs::entity &amp;registry)</div><div class="ttdoc">Decode the Projectiles section of a game state packet.</div><div class="ttdef"><b>Definition</b> decode.system.cpp:177</div></div>
+<div class="ttc" id="adecode_8system_8hpp_html_afa9213765b585906fd16538d8b92e200"><div class="ttname"><a href="decode_8system_8hpp.html#afa9213765b585906fd16538d8b92e200">ecs::systems::decodeEnemiesSection</a></div><div class="ttdeci">bool decodeEnemiesSection(const uint8_t *data, size_t size, size_t &amp;offset, ecs::entity &amp;registry)</div><div class="ttdoc">Decode the Enemies section of a game state packet.</div><div class="ttdef"><b>Definition</b> decode.system.cpp:148</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Player_html"><div class="ttname"><a href="structecs_1_1components_1_1Player.html">ecs::components::Player</a></div><div class="ttdoc">PLAYER COMPONENT.</div><div class="ttdef"><b>Definition</b> player.component.hpp:14</div></div>
+<div class="ttc" id="astructecs_1_1entity_html"><div class="ttname"><a href="structecs_1_1entity.html">ecs::entity</a></div><div class="ttdoc">Aggregates component storages for entities.</div><div class="ttdef"><b>Definition</b> registry.hpp:39</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

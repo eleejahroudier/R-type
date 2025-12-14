@@ -1,0 +1,996 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence de la classe network::LinuxServer</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>network</b></li><li class="navelem"><a class="el" href="classnetwork_1_1LinuxServer.html">LinuxServer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Fonctions membres publiques</a> &#124;
+<a href="#pro-methods">Fonctions membres protégées</a> &#124;
+<a href="#pro-attribs">Attributs protégés</a> &#124;
+<a href="classnetwork_1_1LinuxServer-members.html">Liste de tous les membres</a>  </div>
+  <div class="headertitle"><div class="title">Référence de la classe network::LinuxServer</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Graphe d'héritage de network::LinuxServer:</div>
+<div class="dyncontent">
+<div class="center"><img src="classnetwork_1_1LinuxServer__inherit__graph.png" border="0" usemap="#anetwork_1_1LinuxServer_inherit__map" alt="Inheritance graph"/></div>
+<map name="anetwork_1_1LinuxServer_inherit__map" id="anetwork_1_1LinuxServer_inherit__map">
+<area shape="rect" title=" " alt="" coords="5,79,165,104"/>
+<area shape="rect" href="classServerBase.html" title=" " alt="" coords="37,5,133,31"/>
+<area shape="poly" title=" " alt="" coords="88,44,88,79,83,79,83,44"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">légende</a>]</span></center></div>
+<div class="dynheader">
+Graphe de collaboration de network::LinuxServer:</div>
+<div class="dyncontent">
+<div class="center"><img src="classnetwork_1_1LinuxServer__coll__graph.png" border="0" usemap="#anetwork_1_1LinuxServer_coll__map" alt="Collaboration graph"/></div>
+<map name="anetwork_1_1LinuxServer_coll__map" id="anetwork_1_1LinuxServer_coll__map">
+<area shape="rect" title=" " alt="" coords="30,168,190,193"/>
+<area shape="rect" href="classServerBase.html" title=" " alt="" coords="62,93,158,119"/>
+<area shape="poly" title=" " alt="" coords="113,133,113,168,107,168,107,133"/>
+<area shape="rect" href="classecs_1_1systems_1_1EnemySystem.html" title=" " alt="" coords="5,5,215,31"/>
+<area shape="poly" title=" " alt="" coords="113,45,113,93,107,93,107,45"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">légende</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a2357373ea3919533e4a6f6b74ad067e1" id="r_a2357373ea3919533e4a6f6b74ad067e1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a2357373ea3919533e4a6f6b74ad067e1">hasExternalGameLoop</a> () const override</td></tr>
+<tr class="memdesc:a2357373ea3919533e4a6f6b74ad067e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates if an external game loop thread is currently running.  <br /></td></tr>
+<tr class="separator:a2357373ea3919533e4a6f6b74ad067e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a291450186f16726db17eb66c8ff6e105" id="r_a291450186f16726db17eb66c8ff6e105"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a291450186f16726db17eb66c8ff6e105">onGameEnded</a> (const std::string &amp;code) override</td></tr>
+<tr class="memdesc:a291450186f16726db17eb66c8ff6e105"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle recovery to lobby after a game ends.  <br /></td></tr>
+<tr class="separator:a291450186f16726db17eb66c8ff6e105"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classServerBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classServerBase')"><img src="closed.png" alt="-"/>&#160;Fonctions membres publiques hérités de <a class="el" href="classServerBase.html">ServerBase</a></td></tr>
+<tr class="memitem:a16f0d08c36716b1256a007eca3d43319 inherit pub_methods_classServerBase" id="r_a16f0d08c36716b1256a007eca3d43319"><td class="memItemLeft" align="right" valign="top">
+&#160;</td><td class="memItemRight" valign="bottom"><b>ServerBase</b> ()</td></tr>
+<tr class="memdesc:a16f0d08c36716b1256a007eca3d43319 inherit pub_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor - initializes the server instance. <br /></td></tr>
+<tr class="separator:a16f0d08c36716b1256a007eca3d43319 inherit pub_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae30dad09d45c702614abd43426b49060 inherit pub_methods_classServerBase" id="r_ae30dad09d45c702614abd43426b49060"><td class="memItemLeft" align="right" valign="top">
+virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~ServerBase</b> ()</td></tr>
+<tr class="memdesc:ae30dad09d45c702614abd43426b49060 inherit pub_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor - cleans up resources and closes connections. <br /></td></tr>
+<tr class="separator:ae30dad09d45c702614abd43426b49060 inherit pub_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4edefcd1107c05cfb557744a111674fe inherit pub_methods_classServerBase" id="r_a4edefcd1107c05cfb557744a111674fe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a4edefcd1107c05cfb557744a111674fe">initialize</a> ()</td></tr>
+<tr class="memdesc:a4edefcd1107c05cfb557744a111674fe inherit pub_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the server socket and bind to port.  <br /></td></tr>
+<tr class="separator:a4edefcd1107c05cfb557744a111674fe inherit pub_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49b02465c198b6be54d23bcfe4584c40 inherit pub_methods_classServerBase" id="r_a49b02465c198b6be54d23bcfe4584c40"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>run</b> ()</td></tr>
+<tr class="memdesc:a49b02465c198b6be54d23bcfe4584c40 inherit pub_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main server loop - handles incoming data and game updates. <br /></td></tr>
+<tr class="separator:a49b02465c198b6be54d23bcfe4584c40 inherit pub_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80cf00c8c718b32346ae95bf3860d361 inherit pub_methods_classServerBase" id="r_a80cf00c8c718b32346ae95bf3860d361"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>cleanup</b> ()</td></tr>
+<tr class="separator:a80cf00c8c718b32346ae95bf3860d361 inherit pub_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Fonctions membres protégées</h2></td></tr>
+<tr class="memitem:a35bf0713bed1af89290c622de64465b3" id="r_a35bf0713bed1af89290c622de64465b3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a35bf0713bed1af89290c622de64465b3">initUdp</a> () override</td></tr>
+<tr class="memdesc:a35bf0713bed1af89290c622de64465b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create and bind the main UDP socket (may be ephemeral initially).  <br /></td></tr>
+<tr class="separator:a35bf0713bed1af89290c622de64465b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6434e06c194d596546fd97058ce32516" id="r_a6434e06c194d596546fd97058ce32516"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a6434e06c194d596546fd97058ce32516">initTcp</a> () override</td></tr>
+<tr class="memdesc:a6434e06c194d596546fd97058ce32516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create, bind and listen the main TCP control socket on TCP_PORT.  <br /></td></tr>
+<tr class="separator:a6434e06c194d596546fd97058ce32516"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1815b8919fef54efbd4382788bca95f2" id="r_a1815b8919fef54efbd4382788bca95f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a1815b8919fef54efbd4382788bca95f2">handleIncomingTcpImpl</a> () override</td></tr>
+<tr class="memdesc:a1815b8919fef54efbd4382788bca95f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accept and process pending TCP connections in non-blocking mode.  <br /></td></tr>
+<tr class="separator:a1815b8919fef54efbd4382788bca95f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d6f8d1f6551b69ca04c855081704603" id="r_a7d6f8d1f6551b69ca04c855081704603"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a7d6f8d1f6551b69ca04c855081704603">handleIncomingDataImpl</a> () override</td></tr>
+<tr class="memdesc:a7d6f8d1f6551b69ca04c855081704603"><td class="mdescLeft">&#160;</td><td class="mdescRight">Poll the current UDP socket, read datagrams and dispatch them.  <br /></td></tr>
+<tr class="separator:a7d6f8d1f6551b69ca04c855081704603"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae86bb5d8d4115dff1b08e9ac59458ff1" id="r_ae86bb5d8d4115dff1b08e9ac59458ff1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#ae86bb5d8d4115dff1b08e9ac59458ff1">sendToClientImpl</a> (const sockaddr_in &amp;remote_ep, const std::string &amp;msg) override</td></tr>
+<tr class="memdesc:ae86bb5d8d4115dff1b08e9ac59458ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a small text message to a single client over UDP.  <br /></td></tr>
+<tr class="separator:ae86bb5d8d4115dff1b08e9ac59458ff1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a356243b83e6503fdb10c1d34f2476271" id="r_a356243b83e6503fdb10c1d34f2476271"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a356243b83e6503fdb10c1d34f2476271">cleanupSocketsImpl</a> () override</td></tr>
+<tr class="memdesc:a356243b83e6503fdb10c1d34f2476271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close all sockets and join any running threads (UDP per-lobby and game loop).  <br /></td></tr>
+<tr class="separator:a356243b83e6503fdb10c1d34f2476271"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a46c04db68c4a09a83bfe32e50bf0b6" id="r_a3a46c04db68c4a09a83bfe32e50bf0b6"><td class="memItemLeft" align="right" valign="top"><a id="a3a46c04db68c4a09a83bfe32e50bf0b6" name="a3a46c04db68c4a09a83bfe32e50bf0b6"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>createUdpSocket</b> ()</td></tr>
+<tr class="memdesc:a3a46c04db68c4a09a83bfe32e50bf0b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create the main UDP socket. <br /></td></tr>
+<tr class="separator:a3a46c04db68c4a09a83bfe32e50bf0b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b123c849e55809a2d1a41050d62d9f2" id="r_a3b123c849e55809a2d1a41050d62d9f2"><td class="memItemLeft" align="right" valign="top"><a id="a3b123c849e55809a2d1a41050d62d9f2" name="a3b123c849e55809a2d1a41050d62d9f2"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>configureUdpSocket</b> ()</td></tr>
+<tr class="memdesc:a3b123c849e55809a2d1a41050d62d9f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the main UDP socket (e.g., SO_REUSEADDR). <br /></td></tr>
+<tr class="separator:a3b123c849e55809a2d1a41050d62d9f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e5c2a9de3459d906684eae5994bd7dc" id="r_a0e5c2a9de3459d906684eae5994bd7dc"><td class="memItemLeft" align="right" valign="top"><a id="a0e5c2a9de3459d906684eae5994bd7dc" name="a0e5c2a9de3459d906684eae5994bd7dc"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>bindUdpSocket</b> ()</td></tr>
+<tr class="memdesc:a0e5c2a9de3459d906684eae5994bd7dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind the main UDP socket to the configured address/port. <br /></td></tr>
+<tr class="separator:a0e5c2a9de3459d906684eae5994bd7dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f23efeb99eb3af03d2387039035f052" id="r_a4f23efeb99eb3af03d2387039035f052"><td class="memItemLeft" align="right" valign="top"><a id="a4f23efeb99eb3af03d2387039035f052" name="a4f23efeb99eb3af03d2387039035f052"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>createTcpSocket</b> ()</td></tr>
+<tr class="memdesc:a4f23efeb99eb3af03d2387039035f052"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create the main TCP socket. <br /></td></tr>
+<tr class="separator:a4f23efeb99eb3af03d2387039035f052"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa759fceaf08cf1d2c1d7f2a5622553ef" id="r_aa759fceaf08cf1d2c1d7f2a5622553ef"><td class="memItemLeft" align="right" valign="top"><a id="aa759fceaf08cf1d2c1d7f2a5622553ef" name="aa759fceaf08cf1d2c1d7f2a5622553ef"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>configureTcpSocket</b> ()</td></tr>
+<tr class="memdesc:aa759fceaf08cf1d2c1d7f2a5622553ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the main TCP socket (e.g., SO_REUSEADDR). <br /></td></tr>
+<tr class="separator:aa759fceaf08cf1d2c1d7f2a5622553ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a577c1217ac809929457fc9164e2070cf" id="r_a577c1217ac809929457fc9164e2070cf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a577c1217ac809929457fc9164e2070cf">bindAndListenTcpSocket</a> (int backlog=8)</td></tr>
+<tr class="memdesc:a577c1217ac809929457fc9164e2070cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind and listen the main TCP socket.  <br /></td></tr>
+<tr class="separator:a577c1217ac809929457fc9164e2070cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e40ea2bbfe1229d949d4e2c98417ee8" id="r_a8e40ea2bbfe1229d949d4e2c98417ee8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a8e40ea2bbfe1229d949d4e2c98417ee8">setNonBlocking</a> (int fd)</td></tr>
+<tr class="memdesc:a8e40ea2bbfe1229d949d4e2c98417ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a file descriptor in non-blocking mode.  <br /></td></tr>
+<tr class="separator:a8e40ea2bbfe1229d949d4e2c98417ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeab442073501fd60e0a1288db2f4a7f9" id="r_aeab442073501fd60e0a1288db2f4a7f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#aeab442073501fd60e0a1288db2f4a7f9">acceptPendingTcpConnections</a> ()</td></tr>
+<tr class="memdesc:aeab442073501fd60e0a1288db2f4a7f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accept a single pending TCP connection if available.  <br /></td></tr>
+<tr class="separator:aeab442073501fd60e0a1288db2f4a7f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab35e044d4e31ab624f57be8cc52d8225" id="r_ab35e044d4e31ab624f57be8cc52d8225"><td class="memItemLeft" align="right" valign="top"><a id="ab35e044d4e31ab624f57be8cc52d8225" name="ab35e044d4e31ab624f57be8cc52d8225"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>processTcpClient</b> (int clientFd, const sockaddr_in &amp;cliAddr)</td></tr>
+<tr class="memdesc:ab35e044d4e31ab624f57be8cc52d8225"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read and route a TCP client request to the appropriate handler. <br /></td></tr>
+<tr class="separator:ab35e044d4e31ab624f57be8cc52d8225"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27090e59b56ba3fcce011186c066932c" id="r_a27090e59b56ba3fcce011186c066932c"><td class="memItemLeft" align="right" valign="top"><a id="a27090e59b56ba3fcce011186c066932c" name="a27090e59b56ba3fcce011186c066932c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleTcpName</b> (int clientFd, const sockaddr_in &amp;cliAddr, const uint8_t *buf, ssize_t n)</td></tr>
+<tr class="memdesc:a27090e59b56ba3fcce011186c066932c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle 0x01: name registration over TCP. <br /></td></tr>
+<tr class="separator:a27090e59b56ba3fcce011186c066932c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b5d70772fea66baba0788997edf14fe" id="r_a5b5d70772fea66baba0788997edf14fe"><td class="memItemLeft" align="right" valign="top"><a id="a5b5d70772fea66baba0788997edf14fe" name="a5b5d70772fea66baba0788997edf14fe"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleTcpCreate</b> (int clientFd, const sockaddr_in &amp;cliAddr, const uint8_t *buf, ssize_t n)</td></tr>
+<tr class="memdesc:a5b5d70772fea66baba0788997edf14fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle 0x02: create lobby; returns code and UDP port. <br /></td></tr>
+<tr class="separator:a5b5d70772fea66baba0788997edf14fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c8706eb585693f3a5cbc028d15cc6f6" id="r_a7c8706eb585693f3a5cbc028d15cc6f6"><td class="memItemLeft" align="right" valign="top"><a id="a7c8706eb585693f3a5cbc028d15cc6f6" name="a7c8706eb585693f3a5cbc028d15cc6f6"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleTcpJoin</b> (int clientFd, const sockaddr_in &amp;cliAddr, const uint8_t *buf, ssize_t n)</td></tr>
+<tr class="memdesc:a7c8706eb585693f3a5cbc028d15cc6f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle 0x03: join lobby by code; returns UDP port. <br /></td></tr>
+<tr class="separator:a7c8706eb585693f3a5cbc028d15cc6f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5d5c6a61d6ed3e3f372fd1d46977f78" id="r_ae5d5c6a61d6ed3e3f372fd1d46977f78"><td class="memItemLeft" align="right" valign="top"><a id="ae5d5c6a61d6ed3e3f372fd1d46977f78" name="ae5d5c6a61d6ed3e3f372fd1d46977f78"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleTcpStart</b> (int clientFd, const sockaddr_in &amp;cliAddr, const uint8_t *buf, ssize_t n)</td></tr>
+<tr class="memdesc:ae5d5c6a61d6ed3e3f372fd1d46977f78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle 0x04: start the lobby (creator only). <br /></td></tr>
+<tr class="separator:ae5d5c6a61d6ed3e3f372fd1d46977f78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9814826353533b8786f93715a7464056" id="r_a9814826353533b8786f93715a7464056"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#a9814826353533b8786f93715a7464056">createPerLobbyUdpSocket</a> (uint16_t &amp;outPort)</td></tr>
+<tr class="memdesc:a9814826353533b8786f93715a7464056"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a per-lobby UDP socket bound to an ephemeral port.  <br /></td></tr>
+<tr class="separator:a9814826353533b8786f93715a7464056"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b0c89e1c09e5b343998e435bb854242" id="r_a4b0c89e1c09e5b343998e435bb854242"><td class="memItemLeft" align="right" valign="top"><a id="a4b0c89e1c09e5b343998e435bb854242" name="a4b0c89e1c09e5b343998e435bb854242"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>startLobbyUdpThread</b> (const std::string &amp;code)</td></tr>
+<tr class="memdesc:a4b0c89e1c09e5b343998e435bb854242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Launch a non-blocking UDP listener thread for the given lobby code. <br /></td></tr>
+<tr class="separator:a4b0c89e1c09e5b343998e435bb854242"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5dd1f9cb4f2d813fa0a82e5dcaa61b39" id="r_a5dd1f9cb4f2d813fa0a82e5dcaa61b39"><td class="memItemLeft" align="right" valign="top"><a id="a5dd1f9cb4f2d813fa0a82e5dcaa61b39" name="a5dd1f9cb4f2d813fa0a82e5dcaa61b39"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>stopLobbyUdpThread</b> (const std::string &amp;code)</td></tr>
+<tr class="memdesc:a5dd1f9cb4f2d813fa0a82e5dcaa61b39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop and join the per-lobby UDP listener thread for the given lobby code. <br /></td></tr>
+<tr class="separator:a5dd1f9cb4f2d813fa0a82e5dcaa61b39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a252d8d4e037ce965948090c7c9efb7" id="r_a3a252d8d4e037ce965948090c7c9efb7"><td class="memItemLeft" align="right" valign="top"><a id="a3a252d8d4e037ce965948090c7c9efb7" name="a3a252d8d4e037ce965948090c7c9efb7"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>lobbyUdpLoop</b> (const std::string &amp;code, int fd)</td></tr>
+<tr class="memdesc:a3a252d8d4e037ce965948090c7c9efb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loop routine run by per-lobby UDP thread; reads and forwards datagrams. <br /></td></tr>
+<tr class="separator:a3a252d8d4e037ce965948090c7c9efb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6fbe47375d534a55cfbde98c8088135" id="r_af6fbe47375d534a55cfbde98c8088135"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#af6fbe47375d534a55cfbde98c8088135">parseJoinPayload</a> (const uint8_t *buf, ssize_t n, std::string &amp;outCode, std::string &amp;outName)</td></tr>
+<tr class="memdesc:af6fbe47375d534a55cfbde98c8088135"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse JOIN payload to extract lobby code and player name.  <br /></td></tr>
+<tr class="separator:af6fbe47375d534a55cfbde98c8088135"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f600caf7657ddf45754008f90e07002" id="r_a2f600caf7657ddf45754008f90e07002"><td class="memItemLeft" align="right" valign="top"><a id="a2f600caf7657ddf45754008f90e07002" name="a2f600caf7657ddf45754008f90e07002"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setupLobbyMeta</b> (const std::string &amp;code, uint32_t ipKey, int udpFd, uint16_t udpPort)</td></tr>
+<tr class="memdesc:a2f600caf7657ddf45754008f90e07002"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize LobbyMeta structure for a new lobby. <br /></td></tr>
+<tr class="separator:a2f600caf7657ddf45754008f90e07002"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8f27b7b2fd293d6ab91c349f63c0074" id="r_af8f27b7b2fd293d6ab91c349f63c0074"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnetwork_1_1LinuxServer.html#af8f27b7b2fd293d6ab91c349f63c0074">respondJoinOk</a> (int clientFd, const sockaddr_in &amp;cliAddr, const std::string &amp;code, uint16_t udpPort, bool isJoin)</td></tr>
+<tr class="memdesc:af8f27b7b2fd293d6ab91c349f63c0074"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send CREATE/JOIN OK response with UDP port and log.  <br /></td></tr>
+<tr class="separator:af8f27b7b2fd293d6ab91c349f63c0074"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1430b57c3e023a37565ade1ec82294f1" id="r_a1430b57c3e023a37565ade1ec82294f1"><td class="memItemLeft" align="right" valign="top"><a id="a1430b57c3e023a37565ade1ec82294f1" name="a1430b57c3e023a37565ade1ec82294f1"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>respondError</b> (int clientFd, const char *msg)</td></tr>
+<tr class="memdesc:a1430b57c3e023a37565ade1ec82294f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a simple ASCII error message over TCP. <br /></td></tr>
+<tr class="separator:a1430b57c3e023a37565ade1ec82294f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7397b88483c719f20949b0e41ae4268c" id="r_a7397b88483c719f20949b0e41ae4268c"><td class="memItemLeft" align="right" valign="top"><a id="a7397b88483c719f20949b0e41ae4268c" name="a7397b88483c719f20949b0e41ae4268c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>performLobbyStart</b> (int clientFd, const std::string &amp;code)</td></tr>
+<tr class="memdesc:a7397b88483c719f20949b0e41ae4268c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform the lobby start sequence and boot the game loop. <br /></td></tr>
+<tr class="separator:a7397b88483c719f20949b0e41ae4268c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab42fc4c154dfc607ef289180646df481" id="r_ab42fc4c154dfc607ef289180646df481"><td class="memItemLeft" align="right" valign="top"><a id="ab42fc4c154dfc607ef289180646df481" name="ab42fc4c154dfc607ef289180646df481"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleUdpDatagram</b> (char *buffer, ssize_t bytes, const sockaddr_in &amp;remote)</td></tr>
+<tr class="memdesc:ab42fc4c154dfc607ef289180646df481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Route raw UDP data either to input handling or to text processing. <br /></td></tr>
+<tr class="separator:ab42fc4c154dfc607ef289180646df481"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7494cf08505f85eb7965c790333545ea" id="r_a7494cf08505f85eb7965c790333545ea"><td class="memItemLeft" align="right" valign="top"><a id="a7494cf08505f85eb7965c790333545ea" name="a7494cf08505f85eb7965c790333545ea"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleUdpInputPacket</b> (const sockaddr_in &amp;remote, const uint8_t *data, size_t bytes)</td></tr>
+<tr class="memdesc:a7494cf08505f85eb7965c790333545ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and enqueue a binary input packet (0x06). <br /></td></tr>
+<tr class="separator:a7494cf08505f85eb7965c790333545ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac84c427b3767c92d3b5bda17dee6e65" id="r_aac84c427b3767c92d3b5bda17dee6e65"><td class="memItemLeft" align="right" valign="top"><a id="aac84c427b3767c92d3b5bda17dee6e65" name="aac84c427b3767c92d3b5bda17dee6e65"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleUdpTextMessage</b> (const sockaddr_in &amp;remote, const char *data, size_t bytes)</td></tr>
+<tr class="memdesc:aac84c427b3767c92d3b5bda17dee6e65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle small text messages (e.g., HELLO/LOBBY binding). <br /></td></tr>
+<tr class="separator:aac84c427b3767c92d3b5bda17dee6e65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0f841cadc72d9d696d10962d64ef39e" id="r_ad0f841cadc72d9d696d10962d64ef39e"><td class="memItemLeft" align="right" valign="top"><a id="ad0f841cadc72d9d696d10962d64ef39e" name="ad0f841cadc72d9d696d10962d64ef39e"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>ensureClientAndPlayer</b> (const sockaddr_in &amp;remote, uint32_t &amp;clientId)</td></tr>
+<tr class="memdesc:ad0f841cadc72d9d696d10962d64ef39e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure a clientId exists and spawn its player if needed. <br /></td></tr>
+<tr class="separator:ad0f841cadc72d9d696d10962d64ef39e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aace84390b77fcfa71d46afae7ac844c2" id="r_aace84390b77fcfa71d46afae7ac844c2"><td class="memItemLeft" align="right" valign="top"><a id="aace84390b77fcfa71d46afae7ac844c2" name="aace84390b77fcfa71d46afae7ac844c2"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>startGameThreadIfNeeded</b> ()</td></tr>
+<tr class="memdesc:aace84390b77fcfa71d46afae7ac844c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the background game loop thread if not already running. <br /></td></tr>
+<tr class="separator:aace84390b77fcfa71d46afae7ac844c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb2f4b17681f65793fc534068fc6c9b9" id="r_aeb2f4b17681f65793fc534068fc6c9b9"><td class="memItemLeft" align="right" valign="top"><a id="aeb2f4b17681f65793fc534068fc6c9b9" name="aeb2f4b17681f65793fc534068fc6c9b9"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>gameThreadLoop</b> ()</td></tr>
+<tr class="memdesc:aeb2f4b17681f65793fc534068fc6c9b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game loop routine: process UDP, update world, and sleep ~16ms. <br /></td></tr>
+<tr class="separator:aeb2f4b17681f65793fc534068fc6c9b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_methods_classServerBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classServerBase')"><img src="closed.png" alt="-"/>&#160;Fonctions membres protégées hérités de <a class="el" href="classServerBase.html">ServerBase</a></td></tr>
+<tr class="memitem:ac0fdbccdf9c0c058ab54e3d8745f366a inherit pro_methods_classServerBase" id="r_ac0fdbccdf9c0c058ab54e3d8745f366a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#ac0fdbccdf9c0c058ab54e3d8745f366a">serializePlayer</a> (const <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &amp;player)</td></tr>
+<tr class="memdesc:ac0fdbccdf9c0c058ab54e3d8745f366a inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize a player component to binary format.  <br /></td></tr>
+<tr class="separator:ac0fdbccdf9c0c058ab54e3d8745f366a inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a495e876b635198854a489cb1ed07b51f inherit pro_methods_classServerBase" id="r_a495e876b635198854a489cb1ed07b51f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a495e876b635198854a489cb1ed07b51f">serializeGameStateBinary</a> ()</td></tr>
+<tr class="memdesc:a495e876b635198854a489cb1ed07b51f inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize the entire game state to binary format.  <br /></td></tr>
+<tr class="separator:a495e876b635198854a489cb1ed07b51f inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dd9c0a64df98865a41c0d236251d4bb inherit pro_methods_classServerBase" id="r_a2dd9c0a64df98865a41c0d236251d4bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a2dd9c0a64df98865a41c0d236251d4bb">serializeProjectilesBinary</a> (std::vector&lt; uint8_t &gt; &amp;packet)</td></tr>
+<tr class="memdesc:a2dd9c0a64df98865a41c0d236251d4bb inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize all projectiles and append to packet.  <br /></td></tr>
+<tr class="separator:a2dd9c0a64df98865a41c0d236251d4bb inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12263d4aa98aaece94f683c46af1f5af inherit pro_methods_classServerBase" id="r_a12263d4aa98aaece94f683c46af1f5af"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>sendBinaryGameState</b> ()</td></tr>
+<tr class="memdesc:a12263d4aa98aaece94f683c46af1f5af inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send the binary game state to all connected clients. <br /></td></tr>
+<tr class="separator:a12263d4aa98aaece94f683c46af1f5af inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac12b0b563ef0179355a945165cf96a2b inherit pro_methods_classServerBase" id="r_ac12b0b563ef0179355a945165cf96a2b"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleIncomingData</b> ()</td></tr>
+<tr class="memdesc:ac12b0b563ef0179355a945165cf96a2b inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle incoming UDP data from clients. <br /></td></tr>
+<tr class="separator:ac12b0b563ef0179355a945165cf96a2b inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d374b6aaa49613f91d9ff3833160187 inherit pro_methods_classServerBase" id="r_a2d374b6aaa49613f91d9ff3833160187"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleIncomingTcp</b> ()</td></tr>
+<tr class="memdesc:a2d374b6aaa49613f91d9ff3833160187 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accept and process TCP registration packets (name handshake). <br /></td></tr>
+<tr class="separator:a2d374b6aaa49613f91d9ff3833160187 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaacd8276580309c7e25f9555b56c143b inherit pro_methods_classServerBase" id="r_aaacd8276580309c7e25f9555b56c143b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#aaacd8276580309c7e25f9555b56c143b">processInputPacket</a> (uint32_t client_id, const <a class="el" href="structInputPacket.html">InputPacket</a> &amp;pkt)</td></tr>
+<tr class="memdesc:aaacd8276580309c7e25f9555b56c143b inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process an input packet from a specific client.  <br /></td></tr>
+<tr class="separator:aaacd8276580309c7e25f9555b56c143b inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1aafcde9231f7dd99bdbf8eeef5bd78 inherit pro_methods_classServerBase" id="r_ab1aafcde9231f7dd99bdbf8eeef5bd78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#ab1aafcde9231f7dd99bdbf8eeef5bd78">processMessage</a> (const sockaddr_in &amp;client_addr, const std::string &amp;message)</td></tr>
+<tr class="memdesc:ab1aafcde9231f7dd99bdbf8eeef5bd78 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process a text message from a client.  <br /></td></tr>
+<tr class="separator:ab1aafcde9231f7dd99bdbf8eeef5bd78 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c468c5d66ac7152200cf7518cd14c21 inherit pro_methods_classServerBase" id="r_a9c468c5d66ac7152200cf7518cd14c21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a9c468c5d66ac7152200cf7518cd14c21">sendToClient</a> (const sockaddr_in &amp;client_addr, const std::string &amp;message)</td></tr>
+<tr class="memdesc:a9c468c5d66ac7152200cf7518cd14c21 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a message to a specific client.  <br /></td></tr>
+<tr class="separator:a9c468c5d66ac7152200cf7518cd14c21 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a7eeb70028ba38ee9b29bde275e7359 inherit pro_methods_classServerBase" id="r_a5a7eeb70028ba38ee9b29bde275e7359"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a5a7eeb70028ba38ee9b29bde275e7359">broadcastToOthers</a> (const sockaddr_in &amp;sender_addr, const std::string &amp;message)</td></tr>
+<tr class="memdesc:a5a7eeb70028ba38ee9b29bde275e7359 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast a message to all clients except the sender.  <br /></td></tr>
+<tr class="separator:a5a7eeb70028ba38ee9b29bde275e7359 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a879c48945f3fbafa28c0c3f0edc6493c inherit pro_methods_classServerBase" id="r_a879c48945f3fbafa28c0c3f0edc6493c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a879c48945f3fbafa28c0c3f0edc6493c">broadcastToAll</a> (const std::string &amp;message)</td></tr>
+<tr class="memdesc:a879c48945f3fbafa28c0c3f0edc6493c inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast a message to all connected clients.  <br /></td></tr>
+<tr class="separator:a879c48945f3fbafa28c0c3f0edc6493c inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbcedd88f7c4b9fb7b433f8d35e815c9 inherit pro_methods_classServerBase" id="r_afbcedd88f7c4b9fb7b433f8d35e815c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#afbcedd88f7c4b9fb7b433f8d35e815c9">broadcastToLobby</a> (const std::string &amp;lobbyCode, const std::string &amp;message)</td></tr>
+<tr class="memdesc:afbcedd88f7c4b9fb7b433f8d35e815c9 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast a message to all clients within a specific lobby.  <br /></td></tr>
+<tr class="separator:afbcedd88f7c4b9fb7b433f8d35e815c9 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac668d808227ce9f3e5772f11b25e6d9c inherit pro_methods_classServerBase" id="r_ac668d808227ce9f3e5772f11b25e6d9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#ac668d808227ce9f3e5772f11b25e6d9c">integrateInputs</a> (float dt)</td></tr>
+<tr class="memdesc:ac668d808227ce9f3e5772f11b25e6d9c inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply all pending inputs to their respective players.  <br /></td></tr>
+<tr class="separator:ac668d808227ce9f3e5772f11b25e6d9c inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1260207ea60fa05e76ad292d2a5b1897 inherit pro_methods_classServerBase" id="r_a1260207ea60fa05e76ad292d2a5b1897"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>cleanupDeadEntities</b> ()</td></tr>
+<tr class="memdesc:a1260207ea60fa05e76ad292d2a5b1897 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clean all entitites (enemies, projectiles). <br /></td></tr>
+<tr class="separator:a1260207ea60fa05e76ad292d2a5b1897 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dd6cc86d23474ddb9dd9b1abfd9fbef inherit pro_methods_classServerBase" id="r_a8dd6cc86d23474ddb9dd9b1abfd9fbef"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>updateGameLogic</b> ()</td></tr>
+<tr class="memdesc:a8dd6cc86d23474ddb9dd9b1abfd9fbef inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all game logic (enemies, projectiles, collisions). <br /></td></tr>
+<tr class="separator:a8dd6cc86d23474ddb9dd9b1abfd9fbef inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1941bc905ae0f55d6d85c3fd46ace10 inherit pro_methods_classServerBase" id="r_ac1941bc905ae0f55d6d85c3fd46ace10"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>sendGameState</b> ()</td></tr>
+<tr class="memdesc:ac1941bc905ae0f55d6d85c3fd46ace10 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send current game state to all clients. <br /></td></tr>
+<tr class="separator:ac1941bc905ae0f55d6d85c3fd46ace10 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28ebacdbdfd64b682b9f6d654bbbb417 inherit pro_methods_classServerBase" id="r_a28ebacdbdfd64b682b9f6d654bbbb417"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a28ebacdbdfd64b682b9f6d654bbbb417">endCurrentGame</a> (const std::string &amp;reason)</td></tr>
+<tr class="memdesc:a28ebacdbdfd64b682b9f6d654bbbb417 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">End the currently running game session and return to lobby state.  <br /></td></tr>
+<tr class="separator:a28ebacdbdfd64b682b9f6d654bbbb417 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a607fa3a23a7ac24257abe871d91579f4 inherit pro_methods_classServerBase" id="r_a607fa3a23a7ac24257abe871d91579f4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a607fa3a23a7ac24257abe871d91579f4">getClientKey</a> (const sockaddr_in &amp;client_addr) const</td></tr>
+<tr class="memdesc:a607fa3a23a7ac24257abe871d91579f4 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a unique key string from client address.  <br /></td></tr>
+<tr class="separator:a607fa3a23a7ac24257abe871d91579f4 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a155e06ba50e6d92e91dc830bd45436d7 inherit pro_methods_classServerBase" id="r_a155e06ba50e6d92e91dc830bd45436d7"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerBase.html#a155e06ba50e6d92e91dc830bd45436d7">findClientId</a> (const sockaddr_in &amp;client_addr) const</td></tr>
+<tr class="memdesc:a155e06ba50e6d92e91dc830bd45436d7 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find a client ID from their socket address.  <br /></td></tr>
+<tr class="separator:a155e06ba50e6d92e91dc830bd45436d7 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e000aa6214b853165ef0e5296237f64 inherit pro_methods_classServerBase" id="r_a5e000aa6214b853165ef0e5296237f64"><td class="memItemLeft" align="right" valign="top">
+virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>verifyGameEnded</b> ()</td></tr>
+<tr class="separator:a5e000aa6214b853165ef0e5296237f64 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28d091209fa6565bac5304564ba673ed inherit pro_methods_classServerBase" id="r_a28d091209fa6565bac5304564ba673ed"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>noteClientActivity</b> (uint32_t clientId)</td></tr>
+<tr class="memdesc:a28d091209fa6565bac5304564ba673ed inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record activity for a client (touch timeout). <br /></td></tr>
+<tr class="separator:a28d091209fa6565bac5304564ba673ed inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d7b67271183b531571f4651deb7434f inherit pro_methods_classServerBase" id="r_a8d7b67271183b531571f4651deb7434f"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>removeClient</b> (uint32_t clientId)</td></tr>
+<tr class="memdesc:a8d7b67271183b531571f4651deb7434f inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a client and clean all associated state (players, endpoint bindings). <br /></td></tr>
+<tr class="separator:a8d7b67271183b531571f4651deb7434f inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8744dde8c67b4db2a84da815bc9f68b2 inherit pro_methods_classServerBase" id="r_a8744dde8c67b4db2a84da815bc9f68b2"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>checkClientTimeouts</b> ()</td></tr>
+<tr class="memdesc:a8744dde8c67b4db2a84da815bc9f68b2 inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodically scan and disconnect inactive clients. <br /></td></tr>
+<tr class="separator:a8744dde8c67b4db2a84da815bc9f68b2 inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0451ce8d86b8db645162e61456f908b inherit pro_methods_classServerBase" id="r_ad0451ce8d86b8db645162e61456f908b"><td class="memItemLeft" align="right" valign="top">
+size_t&#160;</td><td class="memItemRight" valign="bottom"><b>countActiveClientsInLobby</b> (const std::string &amp;code)</td></tr>
+<tr class="memdesc:ad0451ce8d86b8db645162e61456f908b inherit pro_methods_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count connected, non-timed-out clients in a given lobby. <br /></td></tr>
+<tr class="separator:ad0451ce8d86b8db645162e61456f908b inherit pro_methods_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Attributs protégés</h2></td></tr>
+<tr class="memitem:a28b72b236eb4c1d7cf16b459b275b7ce" id="r_a28b72b236eb4c1d7cf16b459b275b7ce"><td class="memItemLeft" align="right" valign="top"><a id="a28b72b236eb4c1d7cf16b459b275b7ce" name="a28b72b236eb4c1d7cf16b459b275b7ce"></a>
+sockaddr_in&#160;</td><td class="memItemRight" valign="bottom"><b>_udpBindAddr</b> {}</td></tr>
+<tr class="memdesc:a28b72b236eb4c1d7cf16b459b275b7ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current bind address for the main UDP socket. <br /></td></tr>
+<tr class="separator:a28b72b236eb4c1d7cf16b459b275b7ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0743c6ea982f853d98440edfbc3610c" id="r_ae0743c6ea982f853d98440edfbc3610c"><td class="memItemLeft" align="right" valign="top"><a id="ae0743c6ea982f853d98440edfbc3610c" name="ae0743c6ea982f853d98440edfbc3610c"></a>
+sockaddr_in&#160;</td><td class="memItemRight" valign="bottom"><b>_tcpBindAddr</b> {}</td></tr>
+<tr class="memdesc:ae0743c6ea982f853d98440edfbc3610c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind address for the main TCP socket. <br /></td></tr>
+<tr class="separator:ae0743c6ea982f853d98440edfbc3610c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19b396cb58b759c4851376895fbaa7a1" id="r_a19b396cb58b759c4851376895fbaa7a1"><td class="memItemLeft" align="right" valign="top"><a id="a19b396cb58b759c4851376895fbaa7a1" name="a19b396cb58b759c4851376895fbaa7a1"></a>
+std::array&lt; char, <a class="el" href="classServerBase.html#a50f2025c63d7ddda1cb70150a6187baa">BUFFER_SIZE</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>_udpBuffer</b> {}</td></tr>
+<tr class="memdesc:a19b396cb58b759c4851376895fbaa7a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reusable buffer for UDP datagrams. <br /></td></tr>
+<tr class="separator:a19b396cb58b759c4851376895fbaa7a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f6950dc45478633f81c8ce0387c8a77" id="r_a1f6950dc45478633f81c8ce0387c8a77"><td class="memItemLeft" align="right" valign="top"><a id="a1f6950dc45478633f81c8ce0387c8a77" name="a1f6950dc45478633f81c8ce0387c8a77"></a>
+std::thread&#160;</td><td class="memItemRight" valign="bottom"><b>_gameThread</b></td></tr>
+<tr class="memdesc:a1f6950dc45478633f81c8ce0387c8a77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Background thread running the game update loop. <br /></td></tr>
+<tr class="separator:a1f6950dc45478633f81c8ce0387c8a77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed438144823669e7ad80919b17bf940c" id="r_aed438144823669e7ad80919b17bf940c"><td class="memItemLeft" align="right" valign="top"><a id="aed438144823669e7ad80919b17bf940c" name="aed438144823669e7ad80919b17bf940c"></a>
+std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>_gameThreadRunning</b> {false}</td></tr>
+<tr class="memdesc:aed438144823669e7ad80919b17bf940c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates whether the game loop thread is running. <br /></td></tr>
+<tr class="separator:aed438144823669e7ad80919b17bf940c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebed1e44a4820a68b670e7035bdcca56" id="r_aebed1e44a4820a68b670e7035bdcca56"><td class="memItemLeft" align="right" valign="top"><a id="aebed1e44a4820a68b670e7035bdcca56" name="aebed1e44a4820a68b670e7035bdcca56"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>_resumeLobbyCode</b></td></tr>
+<tr class="memdesc:aebed1e44a4820a68b670e7035bdcca56"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, after the game thread stops it should restart the per-lobby UDP thread for this code. <br /></td></tr>
+<tr class="separator:aebed1e44a4820a68b670e7035bdcca56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_attribs_classServerBase"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classServerBase')"><img src="closed.png" alt="-"/>&#160;Attributs protégés hérités de <a class="el" href="classServerBase.html">ServerBase</a></td></tr>
+<tr class="memitem:ac4e3c5c5d42b4282be6b9e1b4bea7c2e inherit pro_attribs_classServerBase" id="r_ac4e3c5c5d42b4282be6b9e1b4bea7c2e"><td class="memItemLeft" align="right" valign="top">
+int&#160;</td><td class="memItemRight" valign="bottom"><b>socket</b> = -1</td></tr>
+<tr class="memdesc:ac4e3c5c5d42b4282be6b9e1b4bea7c2e inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unix socket file descriptor. <br /></td></tr>
+<tr class="separator:ac4e3c5c5d42b4282be6b9e1b4bea7c2e inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7cac512fa6bd7b3c27b82b4093947ab inherit pro_attribs_classServerBase" id="r_ad7cac512fa6bd7b3c27b82b4093947ab"><td class="memItemLeft" align="right" valign="top">
+int&#160;</td><td class="memItemRight" valign="bottom"><b>tcpSocket</b> = -1</td></tr>
+<tr class="memdesc:ad7cac512fa6bd7b3c27b82b4093947ab inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP socket for registration. <br /></td></tr>
+<tr class="separator:ad7cac512fa6bd7b3c27b82b4093947ab inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a630cfb5922713053f8d7ded1403cf242 inherit pro_attribs_classServerBase" id="r_a630cfb5922713053f8d7ded1403cf242"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, sockaddr_in &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>clients</b></td></tr>
+<tr class="memdesc:a630cfb5922713053f8d7ded1403cf242 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map of client IDs to their socket addresses. <br /></td></tr>
+<tr class="separator:a630cfb5922713053f8d7ded1403cf242 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a405b7e5617ecf7629349bbec28c3e351 inherit pro_attribs_classServerBase" id="r_a405b7e5617ecf7629349bbec28c3e351"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, std::chrono::steady_clock::time_point &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>clientLastSeen</b></td></tr>
+<tr class="memdesc:a405b7e5617ecf7629349bbec28c3e351 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last time we saw activity from a given client (by id). <br /></td></tr>
+<tr class="separator:a405b7e5617ecf7629349bbec28c3e351 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ee64fc62c17d5a736a43b5ed6fbac90 inherit pro_attribs_classServerBase" id="r_a3ee64fc62c17d5a736a43b5ed6fbac90"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>players</b></td></tr>
+<tr class="memdesc:a3ee64fc62c17d5a736a43b5ed6fbac90 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map of player IDs to their Player components. <br /></td></tr>
+<tr class="separator:a3ee64fc62c17d5a736a43b5ed6fbac90 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c1e83599ad8f465dda7e75b4c4b5f2e inherit pro_attribs_classServerBase" id="r_a1c1e83599ad8f465dda7e75b4c4b5f2e"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">ecs::components::Enemy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>enemies</b></td></tr>
+<tr class="memdesc:a1c1e83599ad8f465dda7e75b4c4b5f2e inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map of enemy IDs to their Enemy components. <br /></td></tr>
+<tr class="separator:a1c1e83599ad8f465dda7e75b4c4b5f2e inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74073d113331e8549a071bade664e69b inherit pro_attribs_classServerBase" id="r_a74073d113331e8549a071bade664e69b"><td class="memItemLeft" align="right" valign="top">
+std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>projectiles</b></td></tr>
+<tr class="memdesc:a74073d113331e8549a071bade664e69b inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector of all active projectiles in the game. <br /></td></tr>
+<tr class="separator:a74073d113331e8549a071bade664e69b inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70bd79462c08c8e215ae1d082fb6f687 inherit pro_attribs_classServerBase" id="r_a70bd79462c08c8e215ae1d082fb6f687"><td class="memItemLeft" align="right" valign="top">
+std::vector&lt; <a class="el" href="structPlayerInputAction.html">PlayerInputAction</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>pendingInputs</b></td></tr>
+<tr class="memdesc:a70bd79462c08c8e215ae1d082fb6f687 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue of pending input actions to process. <br /></td></tr>
+<tr class="separator:a70bd79462c08c8e215ae1d082fb6f687 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ef5da403450d727439f947189add330 inherit pro_attribs_classServerBase" id="r_a1ef5da403450d727439f947189add330"><td class="memItemLeft" align="right" valign="top">
+float&#160;</td><td class="memItemRight" valign="bottom"><b>basePlayerSpeed</b> = 450.f</td></tr>
+<tr class="memdesc:a1ef5da403450d727439f947189add330 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base movement speed for players. <br /></td></tr>
+<tr class="separator:a1ef5da403450d727439f947189add330 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b5cf8f0cc623f6639d528cb0bef02aa inherit pro_attribs_classServerBase" id="r_a7b5cf8f0cc623f6639d528cb0bef02aa"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>lastInputFlags</b></td></tr>
+<tr class="memdesc:a7b5cf8f0cc623f6639d528cb0bef02aa inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks the last input flags per player to detect edge presses (e.g., weapon switch). <br /></td></tr>
+<tr class="separator:a7b5cf8f0cc623f6639d528cb0bef02aa inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fe687c369ea44801d241bdbd88b271e inherit pro_attribs_classServerBase" id="r_a5fe687c369ea44801d241bdbd88b271e"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, std::vector&lt; std::string &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>pendingNamesByIp</b></td></tr>
+<tr class="memdesc:a5fe687c369ea44801d241bdbd88b271e inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pending player names keyed by IPv4 address (network order) from TCP registration. Vector to support multiple clients behind the same NAT/IP; names are consumed per new UDP endpoint. <br /></td></tr>
+<tr class="separator:a5fe687c369ea44801d241bdbd88b271e inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b8f4818c693a63aadbd6b99090c96a5 inherit pro_attribs_classServerBase" id="r_a1b8f4818c693a63aadbd6b99090c96a5"><td class="memItemLeft" align="right" valign="top">
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>udpEnabled</b> = false</td></tr>
+<tr class="memdesc:a1b8f4818c693a63aadbd6b99090c96a5 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">When false, the server waits for a TCP registration before processing UDP gameplay. <br /></td></tr>
+<tr class="separator:a1b8f4818c693a63aadbd6b99090c96a5 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80e8a69e60adc0885643623f5a1a256a inherit pro_attribs_classServerBase" id="r_a80e8a69e60adc0885643623f5a1a256a"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; std::string, <a class="el" href="structServerBase_1_1LobbyMeta.html">LobbyMeta</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>lobbies</b></td></tr>
+<tr class="memdesc:a80e8a69e60adc0885643623f5a1a256a inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">All created lobbies keyed by code. <br /></td></tr>
+<tr class="separator:a80e8a69e60adc0885643623f5a1a256a inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd1c6b825448174e0726d8444a80af4a inherit pro_attribs_classServerBase" id="r_afd1c6b825448174e0726d8444a80af4a"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>lobbyByIp</b></td></tr>
+<tr class="memdesc:afd1c6b825448174e0726d8444a80af4a inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mapping of client IP -&gt; lobby code they created or joined. <br /></td></tr>
+<tr class="separator:afd1c6b825448174e0726d8444a80af4a inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ff1933ad9c26ea6512ba2cbfc4c9d8b inherit pro_attribs_classServerBase" id="r_a4ff1933ad9c26ea6512ba2cbfc4c9d8b"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint32_t, std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>lobbyByClientId</b></td></tr>
+<tr class="memdesc:a4ff1933ad9c26ea6512ba2cbfc4c9d8b inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mapping of clientId (UDP) -&gt; lobby code; stable even if multiple clients share same IP. <br /></td></tr>
+<tr class="separator:a4ff1933ad9c26ea6512ba2cbfc4c9d8b inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49d1c9c6e5a4ced8e0165bc7e3f2649c inherit pro_attribs_classServerBase" id="r_a49d1c9c6e5a4ced8e0165bc7e3f2649c"><td class="memItemLeft" align="right" valign="top">
+std::unordered_map&lt; uint64_t, std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>lobbyByEndpoint</b></td></tr>
+<tr class="memdesc:a49d1c9c6e5a4ced8e0165bc7e3f2649c inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mapping of endpoint (ip:port packed into uint64) -&gt; lobby code (disambiguates multiple clients behind same IP). <br /></td></tr>
+<tr class="separator:a49d1c9c6e5a4ced8e0165bc7e3f2649c inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f968417c993564abcdf69653f8a1dcd inherit pro_attribs_classServerBase" id="r_a9f968417c993564abcdf69653f8a1dcd"><td class="memItemLeft" align="right" valign="top">
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>currentLobbyCode</b></td></tr>
+<tr class="memdesc:a9f968417c993564abcdf69653f8a1dcd inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Currently started lobby code (only one active game at a time). <br /></td></tr>
+<tr class="separator:a9f968417c993564abcdf69653f8a1dcd inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49f98b90f7f7c50edc4d24c54184ec63 inherit pro_attribs_classServerBase" id="r_a49f98b90f7f7c50edc4d24c54184ec63"><td class="memItemLeft" align="right" valign="top">
+std::chrono::steady_clock::time_point&#160;</td><td class="memItemRight" valign="bottom"><b>currentGameStart</b> {}</td></tr>
+<tr class="memdesc:a49f98b90f7f7c50edc4d24c54184ec63 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp of the current game start; used for zero-player grace. <br /></td></tr>
+<tr class="separator:a49f98b90f7f7c50edc4d24c54184ec63 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e47d4bb50d3b711ca0aad2085e2b59a inherit pro_attribs_classServerBase" id="r_a6e47d4bb50d3b711ca0aad2085e2b59a"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classecs_1_1systems_1_1EnemySystem.html">ecs::systems::EnemySystem</a>&#160;</td><td class="memItemRight" valign="bottom"><b>enemySystem</b></td></tr>
+<tr class="memdesc:a6e47d4bb50d3b711ca0aad2085e2b59a inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enemy system for spawning and updating enemies. <br /></td></tr>
+<tr class="separator:a6e47d4bb50d3b711ca0aad2085e2b59a inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09caad92770c1cdd7bb06ed0b2b7b197 inherit pro_attribs_classServerBase" id="r_a09caad92770c1cdd7bb06ed0b2b7b197"><td class="memItemLeft" align="right" valign="top">
+std::mutex&#160;</td><td class="memItemRight" valign="bottom"><b>netMutex</b></td></tr>
+<tr class="memdesc:a09caad92770c1cdd7bb06ed0b2b7b197 inherit pro_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared mutex for protecting network/game state when accessed concurrently. <br /></td></tr>
+<tr class="separator:a09caad92770c1cdd7bb06ed0b2b7b197 inherit pro_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Membres hérités additionnels</h2></td></tr>
+<tr class="inherit_header pro_static_attribs_classServerBase"><td colspan="2" onclick="javascript:toggleInherit('pro_static_attribs_classServerBase')"><img src="closed.png" alt="-"/>&#160;Attributs protégés statiques hérités de <a class="el" href="classServerBase.html">ServerBase</a></td></tr>
+<tr class="memitem:a4926d6a6ce593b800e2acfa389e50424 inherit pro_static_attribs_classServerBase" id="r_a4926d6a6ce593b800e2acfa389e50424"><td class="memItemLeft" align="right" valign="top">
+static constexpr uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>PORT</b> = 0</td></tr>
+<tr class="memdesc:a4926d6a6ce593b800e2acfa389e50424 inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">UDP listening port (0 = ephemeral, per-lobby sockets provide actual ports) <br /></td></tr>
+<tr class="separator:a4926d6a6ce593b800e2acfa389e50424 inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42ef77c1691dac8b6ff8c179555e0161 inherit pro_static_attribs_classServerBase" id="r_a42ef77c1691dac8b6ff8c179555e0161"><td class="memItemLeft" align="right" valign="top">
+static constexpr uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>TCP_PORT</b> = 8080</td></tr>
+<tr class="memdesc:a42ef77c1691dac8b6ff8c179555e0161 inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP port for pre-session registration (main control channel) <br /></td></tr>
+<tr class="separator:a42ef77c1691dac8b6ff8c179555e0161 inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8fe00d1fbc8115a1750db1c891047d7 inherit pro_static_attribs_classServerBase" id="r_ab8fe00d1fbc8115a1750db1c891047d7"><td class="memItemLeft" align="right" valign="top">
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>MAX_CLIENTS</b> = 4</td></tr>
+<tr class="memdesc:ab8fe00d1fbc8115a1750db1c891047d7 inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum number of concurrent clients. <br /></td></tr>
+<tr class="separator:ab8fe00d1fbc8115a1750db1c891047d7 inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50f2025c63d7ddda1cb70150a6187baa inherit pro_static_attribs_classServerBase" id="r_a50f2025c63d7ddda1cb70150a6187baa"><td class="memItemLeft" align="right" valign="top">
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>BUFFER_SIZE</b> = 1024</td></tr>
+<tr class="memdesc:a50f2025c63d7ddda1cb70150a6187baa inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer size for incoming/outgoing packets. <br /></td></tr>
+<tr class="separator:a50f2025c63d7ddda1cb70150a6187baa inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fef0e03ad98a9b382fc9d1f22925d86 inherit pro_static_attribs_classServerBase" id="r_a7fef0e03ad98a9b382fc9d1f22925d86"><td class="memItemLeft" align="right" valign="top">
+static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>POLL_TIMEOUT_MS</b> = 100</td></tr>
+<tr class="memdesc:a7fef0e03ad98a9b382fc9d1f22925d86 inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Polling timeout in milliseconds. <br /></td></tr>
+<tr class="separator:a7fef0e03ad98a9b382fc9d1f22925d86 inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8c830ffd9df827d5ecbf10744789027 inherit pro_static_attribs_classServerBase" id="r_af8c830ffd9df827d5ecbf10744789027"><td class="memItemLeft" align="right" valign="top">
+static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>CLIENT_TIMEOUT_SEC</b> = 12</td></tr>
+<tr class="memdesc:af8c830ffd9df827d5ecbf10744789027 inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Client inactivity timeout (seconds). If no packets in this window, client is considered disconnected. <br /></td></tr>
+<tr class="separator:af8c830ffd9df827d5ecbf10744789027 inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a101c9fbf92447dcf211a640d52f4d18d inherit pro_static_attribs_classServerBase" id="r_a101c9fbf92447dcf211a640d52f4d18d"><td class="memItemLeft" align="right" valign="top">
+static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>NO_PLAYER_GRACE_SEC</b> = 5</td></tr>
+<tr class="memdesc:a101c9fbf92447dcf211a640d52f4d18d inherit pro_static_attribs_classServerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grace period after a game starts before ending due to zero players (seconds). <br /></td></tr>
+<tr class="separator:a101c9fbf92447dcf211a640d52f4d18d inherit pro_static_attribs_classServerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Documentation des fonctions membres</h2>
+<a id="aeab442073501fd60e0a1288db2f4a7f9" name="aeab442073501fd60e0a1288db2f4a7f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeab442073501fd60e0a1288db2f4a7f9">&#9670;&#160;</a></span>acceptPendingTcpConnections()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LinuxServer::acceptPendingTcpConnections </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accept a single pending TCP connection if available. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true if a client was accepted and processed; false if no more to accept. </dd></dl>
+
+</div>
+</div>
+<a id="a577c1217ac809929457fc9164e2070cf" name="a577c1217ac809929457fc9164e2070cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a577c1217ac809929457fc9164e2070cf">&#9670;&#160;</a></span>bindAndListenTcpSocket()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LinuxServer::bindAndListenTcpSocket </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>backlog</em> = <code>8</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind and listen the main TCP socket. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">backlog</td><td>Maximum pending connection queue size. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a356243b83e6503fdb10c1d34f2476271" name="a356243b83e6503fdb10c1d34f2476271"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a356243b83e6503fdb10c1d34f2476271">&#9670;&#160;</a></span>cleanupSocketsImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinuxServer::cleanupSocketsImpl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Close all sockets and join any running threads (UDP per-lobby and game loop). </p>
+
+<p>Implémente <a class="el" href="classServerBase.html#a1af6421ba068929815c57240658a830e">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a9814826353533b8786f93715a7464056" name="a9814826353533b8786f93715a7464056"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9814826353533b8786f93715a7464056">&#9670;&#160;</a></span>createPerLobbyUdpSocket()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LinuxServer::createPerLobbyUdpSocket </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t &amp;&#160;</td>
+          <td class="paramname"><em>outPort</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create a per-lobby UDP socket bound to an ephemeral port. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outPort</td><td>Receives the chosen UDP port. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>The UDP socket fd on success, -1 on error. </dd></dl>
+
+</div>
+</div>
+<a id="a7d6f8d1f6551b69ca04c855081704603" name="a7d6f8d1f6551b69ca04c855081704603"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d6f8d1f6551b69ca04c855081704603">&#9670;&#160;</a></span>handleIncomingDataImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinuxServer::handleIncomingDataImpl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Poll the current UDP socket, read datagrams and dispatch them. </p>
+
+<p>Implémente <a class="el" href="classServerBase.html#ad3ea8da541c9151171ad18b6966419b0">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a1815b8919fef54efbd4382788bca95f2" name="a1815b8919fef54efbd4382788bca95f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1815b8919fef54efbd4382788bca95f2">&#9670;&#160;</a></span>handleIncomingTcpImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinuxServer::handleIncomingTcpImpl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accept and process pending TCP connections in non-blocking mode. </p>
+
+<p>Implémente <a class="el" href="classServerBase.html#a0078b44f59dcb0cbb6859f6c4ec0dc11">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a2357373ea3919533e4a6f6b74ad067e1" name="a2357373ea3919533e4a6f6b74ad067e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2357373ea3919533e4a6f6b74ad067e1">&#9670;&#160;</a></span>hasExternalGameLoop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool network::LinuxServer::hasExternalGameLoop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indicates if an external game loop thread is currently running. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true when the Linux server spawned its own game loop thread; false otherwise. </dd></dl>
+
+<p>Réimplémentée à partir de <a class="el" href="classServerBase.html#a1f51ba3b42a056a4fdf0ee60b343e5fe">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a6434e06c194d596546fd97058ce32516" name="a6434e06c194d596546fd97058ce32516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6434e06c194d596546fd97058ce32516">&#9670;&#160;</a></span>initTcp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LinuxServer::initTcp </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create, bind and listen the main TCP control socket on TCP_PORT. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false on failure. </dd></dl>
+
+<p>Implémente <a class="el" href="classServerBase.html#a1e24f15aee6f91cdead8c7beaaacb55e">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a35bf0713bed1af89290c622de64465b3" name="a35bf0713bed1af89290c622de64465b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35bf0713bed1af89290c622de64465b3">&#9670;&#160;</a></span>initUdp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LinuxServer::initUdp </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create and bind the main UDP socket (may be ephemeral initially). </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false on failure. </dd></dl>
+
+<p>Implémente <a class="el" href="classServerBase.html#aa05322ab7600e0ab49620a980693a565">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a291450186f16726db17eb66c8ff6e105" name="a291450186f16726db17eb66c8ff6e105"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a291450186f16726db17eb66c8ff6e105">&#9670;&#160;</a></span>onGameEnded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinuxServer::onGameEnded </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>code</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handle recovery to lobby after a game ends. </p>
+
+<p>Implémente <a class="el" href="classServerBase.html#a96d504a9ba88d4b544b60511a1621de2">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="af6fbe47375d534a55cfbde98c8088135" name="af6fbe47375d534a55cfbde98c8088135"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6fbe47375d534a55cfbde98c8088135">&#9670;&#160;</a></span>parseJoinPayload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LinuxServer::parseJoinPayload </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>buf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ssize_t&#160;</td>
+          <td class="paramname"><em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>outCode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>outName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse JOIN payload to extract lobby code and player name. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false if payload is malformed. </dd></dl>
+
+</div>
+</div>
+<a id="af8f27b7b2fd293d6ab91c349f63c0074" name="af8f27b7b2fd293d6ab91c349f63c0074"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8f27b7b2fd293d6ab91c349f63c0074">&#9670;&#160;</a></span>respondJoinOk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinuxServer::respondJoinOk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>clientFd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const sockaddr_in &amp;&#160;</td>
+          <td class="paramname"><em>cliAddr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>code</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>udpPort</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>isJoin</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Send CREATE/JOIN OK response with UDP port and log. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">isJoin</td><td>true when responding to JOIN, false when responding to CREATE. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae86bb5d8d4115dff1b08e9ac59458ff1" name="ae86bb5d8d4115dff1b08e9ac59458ff1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae86bb5d8d4115dff1b08e9ac59458ff1">&#9670;&#160;</a></span>sendToClientImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinuxServer::sendToClientImpl </td>
+          <td>(</td>
+          <td class="paramtype">const sockaddr_in &amp;&#160;</td>
+          <td class="paramname"><em>remote_ep</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>msg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Send a small text message to a single client over UDP. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">remote_ep</td><td>Destination endpoint (IPv4). </td></tr>
+    <tr><td class="paramname">msg</td><td>Message to send. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implémente <a class="el" href="classServerBase.html#a28c8b03b9e729bd7c5687229521b2dd3">ServerBase</a>.</p>
+
+</div>
+</div>
+<a id="a8e40ea2bbfe1229d949d4e2c98417ee8" name="a8e40ea2bbfe1229d949d4e2c98417ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e40ea2bbfe1229d949d4e2c98417ee8">&#9670;&#160;</a></span>setNonBlocking()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LinuxServer::setNonBlocking </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>fd</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set a file descriptor in non-blocking mode. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>File descriptor to update. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false otherwise. </dd></dl>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir des fichiers suivants :<ul>
+<li>server/src/network/linux/<a class="el" href="linux_8server_8hpp_source.html">linux.server.hpp</a></li>
+<li>server/src/network/linux/<b>linux.server.cpp</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

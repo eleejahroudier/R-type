@@ -1,0 +1,12 @@
+<map id="server/ecs/system/projectile/projectile.system.hpp" name="server/ecs/system/projectile/projectile.system.hpp">
+<area shape="rect" id="Node000001" title="Projectiles system: handle player or ennemies projectiles." alt="" coords="16,5,223,45"/>
+<area shape="rect" id="Node000002" href="$server_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="5,93,233,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,59,122,93,117,93,117,59"/>
+<area shape="rect" id="Node000003" href="$server_8hpp.html" title="Server implementation for networked game with UDP protocol." alt="" coords="48,167,191,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,132,122,167,117,167,117,132"/>
+<area shape="rect" id="Node000004" href="$linux_8server_8hpp_source.html" title=" " alt="" coords="36,255,203,295"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="113,220,114,254,109,255,108,220"/>
+<area shape="rect" id="Node000005" href="$windows_8server_8hpp_source.html" title=" " alt="" coords="227,255,443,295"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="180,209,289,252,287,257,178,214"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="125,241,124,207,130,207,131,241"/>
+</map>

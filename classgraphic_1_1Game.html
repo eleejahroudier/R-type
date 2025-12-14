@@ -1,0 +1,736 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence de la classe graphic::Game</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>graphic</b></li><li class="navelem"><a class="el" href="classgraphic_1_1Game.html">Game</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Fonctions membres publiques</a> &#124;
+<a href="#pub-attribs">Attributs publics</a> &#124;
+<a href="classgraphic_1_1Game-members.html">Liste de tous les membres</a>  </div>
+  <div class="headertitle"><div class="title">Référence de la classe graphic::Game</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Main graphical engine of the game.  
+ <a href="classgraphic_1_1Game.html#details">Plus de détails...</a></p>
+
+<p><code>#include &lt;<a class="el" href="graphical_8hpp_source.html">graphical.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:acb5233f920722b48097615ae2cf7bfcd" id="r_acb5233f920722b48097615ae2cf7bfcd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#acb5233f920722b48097615ae2cf7bfcd">init</a> (void)</td></tr>
+<tr class="memdesc:acb5233f920722b48097615ae2cf7bfcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the game window, renderer, and subsystems.  <br /></td></tr>
+<tr class="separator:acb5233f920722b48097615ae2cf7bfcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee38880b16640cdf45ea673f4b3652df" id="r_aee38880b16640cdf45ea673f4b3652df"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#aee38880b16640cdf45ea673f4b3652df">close</a> (void)</td></tr>
+<tr class="memdesc:aee38880b16640cdf45ea673f4b3652df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the game, free resources, and quit SDL.  <br /></td></tr>
+<tr class="separator:aee38880b16640cdf45ea673f4b3652df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85e75de41023fbcf871510133a99c96e" id="r_a85e75de41023fbcf871510133a99c96e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a85e75de41023fbcf871510133a99c96e">initAudio</a> (void)</td></tr>
+<tr class="memdesc:a85e75de41023fbcf871510133a99c96e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the audio subsystem.  <br /></td></tr>
+<tr class="separator:a85e75de41023fbcf871510133a99c96e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bb43ce3ae7ae6320a3dee3dd2822c7d" id="r_a0bb43ce3ae7ae6320a3dee3dd2822c7d"><td class="memItemLeft" align="right" valign="top"><a id="a0bb43ce3ae7ae6320a3dee3dd2822c7d" name="a0bb43ce3ae7ae6320a3dee3dd2822c7d"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>closeAudio</b> (void)</td></tr>
+<tr class="memdesc:a0bb43ce3ae7ae6320a3dee3dd2822c7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clean up audio resources. <br /></td></tr>
+<tr class="separator:a0bb43ce3ae7ae6320a3dee3dd2822c7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a891dd4ecfcada4b7657019bb4cb92443" id="r_a891dd4ecfcada4b7657019bb4cb92443"><td class="memItemLeft" align="right" valign="top"><a id="a891dd4ecfcada4b7657019bb4cb92443" name="a891dd4ecfcada4b7657019bb4cb92443"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>playShootSound</b> (void)</td></tr>
+<tr class="memdesc:a891dd4ecfcada4b7657019bb4cb92443"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play the shoot sound effect. <br /></td></tr>
+<tr class="separator:a891dd4ecfcada4b7657019bb4cb92443"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e0b3ab52dca8fa8034bd729c06c6652" id="r_a8e0b3ab52dca8fa8034bd729c06c6652"><td class="memItemLeft" align="right" valign="top"><a id="a8e0b3ab52dca8fa8034bd729c06c6652" name="a8e0b3ab52dca8fa8034bd729c06c6652"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>playEnemyDeathSound</b> (void)</td></tr>
+<tr class="memdesc:a8e0b3ab52dca8fa8034bd729c06c6652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play the enemy death sound effect. <br /></td></tr>
+<tr class="separator:a8e0b3ab52dca8fa8034bd729c06c6652"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18113862aa3c1152e06cb9f96cf4c528" id="r_a18113862aa3c1152e06cb9f96cf4c528"><td class="memItemLeft" align="right" valign="top"><a id="a18113862aa3c1152e06cb9f96cf4c528" name="a18113862aa3c1152e06cb9f96cf4c528"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>playXSound</b> (void)</td></tr>
+<tr class="memdesc:a18113862aa3c1152e06cb9f96cf4c528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play the special X key sound effect. <br /></td></tr>
+<tr class="separator:a18113862aa3c1152e06cb9f96cf4c528"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a814daac04669d6878223269b28bf59c5" id="r_a814daac04669d6878223269b28bf59c5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a814daac04669d6878223269b28bf59c5">run</a> (<a class="el" href="classnetwork_1_1Client.html">network::Client</a> &amp;client)</td></tr>
+<tr class="memdesc:a814daac04669d6878223269b28bf59c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main game loop runner.  <br /></td></tr>
+<tr class="separator:a814daac04669d6878223269b28bf59c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2f6682fbacfa170be2108c49154de29" id="r_af2f6682fbacfa170be2108c49154de29"><td class="memItemLeft" align="right" valign="top"><a id="af2f6682fbacfa170be2108c49154de29" name="af2f6682fbacfa170be2108c49154de29"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setPlayerName</b> (const std::string &amp;name)</td></tr>
+<tr class="separator:af2f6682fbacfa170be2108c49154de29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac314ab930808aab49b1d67462acfe5ed" id="r_ac314ab930808aab49b1d67462acfe5ed"><td class="memItemLeft" align="right" valign="top"><a id="ac314ab930808aab49b1d67462acfe5ed" name="ac314ab930808aab49b1d67462acfe5ed"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>manage_events</b> (void)</td></tr>
+<tr class="memdesc:ac314ab930808aab49b1d67462acfe5ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process user input and system events. <br /></td></tr>
+<tr class="separator:ac314ab930808aab49b1d67462acfe5ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9c894862de4418898c40a9f0d0bdbcf" id="r_ad9c894862de4418898c40a9f0d0bdbcf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#ad9c894862de4418898c40a9f0d0bdbcf">handleEnterCodeEvent</a> (const SDL_Event &amp;ev)</td></tr>
+<tr class="memdesc:ad9c894862de4418898c40a9f0d0bdbcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle the lobby code event when a player join a lobby.  <br /></td></tr>
+<tr class="separator:ad9c894862de4418898c40a9f0d0bdbcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51de5814507f6018e451f64ae00863e4" id="r_a51de5814507f6018e451f64ae00863e4"><td class="memItemLeft" align="right" valign="top"><a id="a51de5814507f6018e451f64ae00863e4" name="a51de5814507f6018e451f64ae00863e4"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleInGameEvent</b> (const SDL_Event &amp;ev)</td></tr>
+<tr class="separator:a51de5814507f6018e451f64ae00863e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad37e7b4096b627417de1bd19b6c8135a" id="r_ad37e7b4096b627417de1bd19b6c8135a"><td class="memItemLeft" align="right" valign="top"><a id="ad37e7b4096b627417de1bd19b6c8135a" name="ad37e7b4096b627417de1bd19b6c8135a"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handlePauseEvent</b> (const SDL_Event &amp;ev, bool &amp;running)</td></tr>
+<tr class="separator:ad37e7b4096b627417de1bd19b6c8135a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35c7bd77873ae0aa0552d212e11d8541" id="r_a35c7bd77873ae0aa0552d212e11d8541"><td class="memItemLeft" align="right" valign="top"><a id="a35c7bd77873ae0aa0552d212e11d8541" name="a35c7bd77873ae0aa0552d212e11d8541"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleGameOverEvent</b> (const SDL_Event &amp;ev, bool &amp;running)</td></tr>
+<tr class="separator:a35c7bd77873ae0aa0552d212e11d8541"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1cebef337c092ce496446efa7833831d" id="r_a1cebef337c092ce496446efa7833831d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a1cebef337c092ce496446efa7833831d">manage_data</a> (uint8_t *buffer, int received)</td></tr>
+<tr class="memdesc:a1cebef337c092ce496446efa7833831d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle data received from the network.  <br /></td></tr>
+<tr class="separator:a1cebef337c092ce496446efa7833831d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec7804a2a3df0e4ad36ad3b41d1682c0" id="r_aec7804a2a3df0e4ad36ad3b41d1682c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#aec7804a2a3df0e4ad36ad3b41d1682c0">get_inputs</a> (<a class="el" href="classnetwork_1_1Client.html">network::Client</a> &amp;client)</td></tr>
+<tr class="memdesc:aec7804a2a3df0e4ad36ad3b41d1682c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle inputs and send them to the server.  <br /></td></tr>
+<tr class="separator:aec7804a2a3df0e4ad36ad3b41d1682c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ce7eb0fe809e19f8c81cf0f0937973d" id="r_a0ce7eb0fe809e19f8c81cf0f0937973d"><td class="memItemLeft" align="right" valign="top"><a id="a0ce7eb0fe809e19f8c81cf0f0937973d" name="a0ce7eb0fe809e19f8c81cf0f0937973d"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>render</b> (void)</td></tr>
+<tr class="memdesc:a0ce7eb0fe809e19f8c81cf0f0937973d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render the current game frame to the window. <br /></td></tr>
+<tr class="separator:a0ce7eb0fe809e19f8c81cf0f0937973d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa49bafc57e19e884253ca630a1bca378" id="r_aa49bafc57e19e884253ca630a1bca378"><td class="memItemLeft" align="right" valign="top"><a id="aa49bafc57e19e884253ca630a1bca378" name="aa49bafc57e19e884253ca630a1bca378"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>showLobbyHost</b> (const std::string &amp;code)</td></tr>
+<tr class="separator:aa49bafc57e19e884253ca630a1bca378"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93e9539b35a774aa2fdb6c7ddbd8e505" id="r_a93e9539b35a774aa2fdb6c7ddbd8e505"><td class="memItemLeft" align="right" valign="top"><a id="a93e9539b35a774aa2fdb6c7ddbd8e505" name="a93e9539b35a774aa2fdb6c7ddbd8e505"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>showLobbyGuest</b> ()</td></tr>
+<tr class="separator:a93e9539b35a774aa2fdb6c7ddbd8e505"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60d6e5ea1fefcaa28652ba346679cc96" id="r_a60d6e5ea1fefcaa28652ba346679cc96"><td class="memItemLeft" align="right" valign="top"><a id="a60d6e5ea1fefcaa28652ba346679cc96" name="a60d6e5ea1fefcaa28652ba346679cc96"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>showEnterCode</b> ()</td></tr>
+<tr class="separator:a60d6e5ea1fefcaa28652ba346679cc96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87fc1ef5ad31e7ab5f06df9ff3d64eb3" id="r_a87fc1ef5ad31e7ab5f06df9ff3d64eb3"><td class="memItemLeft" align="right" valign="top"><a id="a87fc1ef5ad31e7ab5f06df9ff3d64eb3" name="a87fc1ef5ad31e7ab5f06df9ff3d64eb3"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>drawMainMenu</b> ()</td></tr>
+<tr class="memdesc:a87fc1ef5ad31e7ab5f06df9ff3d64eb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the main menu screen. <br /></td></tr>
+<tr class="separator:a87fc1ef5ad31e7ab5f06df9ff3d64eb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7be0324d7d61173f4acc5270a82c3db3" id="r_a7be0324d7d61173f4acc5270a82c3db3"><td class="memItemLeft" align="right" valign="top"><a id="a7be0324d7d61173f4acc5270a82c3db3" name="a7be0324d7d61173f4acc5270a82c3db3"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>drawLevelSelect</b> ()</td></tr>
+<tr class="memdesc:a7be0324d7d61173f4acc5270a82c3db3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the level selection screen. <br /></td></tr>
+<tr class="separator:a7be0324d7d61173f4acc5270a82c3db3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9cf9a0a01ed8cb696b49dcf570aa0e5" id="r_ac9cf9a0a01ed8cb696b49dcf570aa0e5"><td class="memItemLeft" align="right" valign="top"><a id="ac9cf9a0a01ed8cb696b49dcf570aa0e5" name="ac9cf9a0a01ed8cb696b49dcf570aa0e5"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>drawPause</b> ()</td></tr>
+<tr class="memdesc:ac9cf9a0a01ed8cb696b49dcf570aa0e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the pause menu screen. <br /></td></tr>
+<tr class="separator:ac9cf9a0a01ed8cb696b49dcf570aa0e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74e1c521cd5269af68cc3e69e013e49c" id="r_a74e1c521cd5269af68cc3e69e013e49c"><td class="memItemLeft" align="right" valign="top"><a id="a74e1c521cd5269af68cc3e69e013e49c" name="a74e1c521cd5269af68cc3e69e013e49c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>drawGameOver</b> ()</td></tr>
+<tr class="separator:a74e1c521cd5269af68cc3e69e013e49c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f5b5c92b9f582fb8c5c6e0b56612493" id="r_a6f5b5c92b9f582fb8c5c6e0b56612493"><td class="memItemLeft" align="right" valign="top"><a id="a6f5b5c92b9f582fb8c5c6e0b56612493" name="a6f5b5c92b9f582fb8c5c6e0b56612493"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>drawHud</b> ()</td></tr>
+<tr class="memdesc:a6f5b5c92b9f582fb8c5c6e0b56612493"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the in-game HUD (health, score, etc.). <br /></td></tr>
+<tr class="separator:a6f5b5c92b9f582fb8c5c6e0b56612493"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14d4e68256e4964bd2d5b9e03f7dbc2a" id="r_a14d4e68256e4964bd2d5b9e03f7dbc2a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a14d4e68256e4964bd2d5b9e03f7dbc2a">initParallax</a> ()</td></tr>
+<tr class="memdesc:a14d4e68256e4964bd2d5b9e03f7dbc2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize parallax background layers.  <br /></td></tr>
+<tr class="separator:a14d4e68256e4964bd2d5b9e03f7dbc2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc760a5b12bab918882238d682ee4628" id="r_adc760a5b12bab918882238d682ee4628"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#adc760a5b12bab918882238d682ee4628">updateParallax</a> (float deltaTime)</td></tr>
+<tr class="memdesc:adc760a5b12bab918882238d682ee4628"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update parallax layer positions.  <br /></td></tr>
+<tr class="separator:adc760a5b12bab918882238d682ee4628"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72e7ef84185d506870cba8db06df2305" id="r_a72e7ef84185d506870cba8db06df2305"><td class="memItemLeft" align="right" valign="top"><a id="a72e7ef84185d506870cba8db06df2305" name="a72e7ef84185d506870cba8db06df2305"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>renderParallax</b> ()</td></tr>
+<tr class="memdesc:a72e7ef84185d506870cba8db06df2305"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render all parallax background layers. <br /></td></tr>
+<tr class="separator:a72e7ef84185d506870cba8db06df2305"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a181c730eef4674443575da794887f450" id="r_a181c730eef4674443575da794887f450"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a181c730eef4674443575da794887f450">changeBackgroundLevel</a> (int level)</td></tr>
+<tr class="memdesc:a181c730eef4674443575da794887f450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change parallax background to green planet theme (level 2+).  <br /></td></tr>
+<tr class="separator:a181c730eef4674443575da794887f450"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2267ff0dc0cb8584b298079d08a88453" id="r_a2267ff0dc0cb8584b298079d08a88453"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a2267ff0dc0cb8584b298079d08a88453">loadTexture</a> (const std::string &amp;path, <a class="el" href="structgraphic_1_1Texture.html">Texture</a> &amp;out)</td></tr>
+<tr class="memdesc:a2267ff0dc0cb8584b298079d08a88453"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load an image texture.  <br /></td></tr>
+<tr class="separator:a2267ff0dc0cb8584b298079d08a88453"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d54b8a093b6da66c00eb3b8e0c23102" id="r_a8d54b8a093b6da66c00eb3b8e0c23102"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a8d54b8a093b6da66c00eb3b8e0c23102">unloadTexture</a> (<a class="el" href="structgraphic_1_1Texture.html">Texture</a> &amp;t)</td></tr>
+<tr class="memdesc:a8d54b8a093b6da66c00eb3b8e0c23102"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unload an image texture.  <br /></td></tr>
+<tr class="separator:a8d54b8a093b6da66c00eb3b8e0c23102"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ca7df3297e812822b46f44221862c0c" id="r_a6ca7df3297e812822b46f44221862c0c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a6ca7df3297e812822b46f44221862c0c">renderSprites</a> (SDL_Renderer *<a class="el" href="classgraphic_1_1Game.html#afaff59bdbf778f3c38760faa3d35cfbd">renderer</a>)</td></tr>
+<tr class="memdesc:a6ca7df3297e812822b46f44221862c0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render all sprites.  <br /></td></tr>
+<tr class="separator:a6ca7df3297e812822b46f44221862c0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95778854c7db47cd237c1722358e6cf4" id="r_a95778854c7db47cd237c1722358e6cf4"><td class="memItemLeft" align="right" valign="top">SDL_Texture *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a95778854c7db47cd237c1722358e6cf4">getTexture</a> (const std::string &amp;path)</td></tr>
+<tr class="memdesc:a95778854c7db47cd237c1722358e6cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a texture.  <br /></td></tr>
+<tr class="separator:a95778854c7db47cd237c1722358e6cf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd777923efc15363a3d9588d75723954" id="r_abd777923efc15363a3d9588d75723954"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#abd777923efc15363a3d9588d75723954">drawTextCenter</a> (const std::string &amp;txt, int cx, int cy, SDL_Color color)</td></tr>
+<tr class="memdesc:abd777923efc15363a3d9588d75723954"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a text in the center of the screen.  <br /></td></tr>
+<tr class="separator:abd777923efc15363a3d9588d75723954"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab969349c8c69bb5e6e820586419f1537" id="r_ab969349c8c69bb5e6e820586419f1537"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#ab969349c8c69bb5e6e820586419f1537">drawText</a> (const std::string &amp;txt, int x, int y, SDL_Color color)</td></tr>
+<tr class="memdesc:ab969349c8c69bb5e6e820586419f1537"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a text at the given screen position (top-left anchored).  <br /></td></tr>
+<tr class="separator:ab969349c8c69bb5e6e820586419f1537"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f32d88f61e93e23ca0cc597791a9a1b" id="r_a5f32d88f61e93e23ca0cc597791a9a1b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgraphic_1_1Game.html#a5f32d88f61e93e23ca0cc597791a9a1b">allPlayersDead</a> () const</td></tr>
+<tr class="memdesc:a5f32d88f61e93e23ca0cc597791a9a1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if all players are dead.  <br /></td></tr>
+<tr class="separator:a5f32d88f61e93e23ca0cc597791a9a1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3203cd10d65a5515652876a14630af2" id="r_ae3203cd10d65a5515652876a14630af2"><td class="memItemLeft" align="right" valign="top"><a id="ae3203cd10d65a5515652876a14630af2" name="ae3203cd10d65a5515652876a14630af2"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>printAllPlayersDebug</b> ()</td></tr>
+<tr class="memdesc:ae3203cd10d65a5515652876a14630af2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print debug information for all players. <br /></td></tr>
+<tr class="separator:ae3203cd10d65a5515652876a14630af2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Attributs publics</h2></td></tr>
+<tr class="memitem:ac6225e2d3b87597dd781983ac4caa8c3" id="r_ac6225e2d3b87597dd781983ac4caa8c3"><td class="memItemLeft" align="right" valign="top"><a id="ac6225e2d3b87597dd781983ac4caa8c3" name="ac6225e2d3b87597dd781983ac4caa8c3"></a>
+SDL_Window *&#160;</td><td class="memItemRight" valign="bottom"><b>window</b> = nullptr</td></tr>
+<tr class="memdesc:ac6225e2d3b87597dd781983ac4caa8c3"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classgraphic_1_1Game.html" title="Main graphical engine of the game.">Game</a> SDL window. <br /></td></tr>
+<tr class="separator:ac6225e2d3b87597dd781983ac4caa8c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afaff59bdbf778f3c38760faa3d35cfbd" id="r_afaff59bdbf778f3c38760faa3d35cfbd"><td class="memItemLeft" align="right" valign="top"><a id="afaff59bdbf778f3c38760faa3d35cfbd" name="afaff59bdbf778f3c38760faa3d35cfbd"></a>
+SDL_Renderer *&#160;</td><td class="memItemRight" valign="bottom"><b>renderer</b> = nullptr</td></tr>
+<tr class="memdesc:afaff59bdbf778f3c38760faa3d35cfbd"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classgraphic_1_1Game.html" title="Main graphical engine of the game.">Game</a> SDL renderer. <br /></td></tr>
+<tr class="separator:afaff59bdbf778f3c38760faa3d35cfbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Main graphical engine of the game. </p>
+<p>This class manages the game window, rendering, user input, events, textures, and UI screens. </p>
+</div><h2 class="groupheader">Documentation des fonctions membres</h2>
+<a id="a5f32d88f61e93e23ca0cc597791a9a1b" name="a5f32d88f61e93e23ca0cc597791a9a1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f32d88f61e93e23ca0cc597791a9a1b">&#9670;&#160;</a></span>allPlayersDead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool graphic::Game::allPlayersDead </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if all players are dead. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>Returns true if they are all dead, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a181c730eef4674443575da794887f450" name="a181c730eef4674443575da794887f450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a181c730eef4674443575da794887f450">&#9670;&#160;</a></span>changeBackgroundLevel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::changeBackgroundLevel </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>level</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Change parallax background to green planet theme (level 2+). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">level</td><td>The target level (only level 2 supported). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aee38880b16640cdf45ea673f4b3652df" name="aee38880b16640cdf45ea673f4b3652df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee38880b16640cdf45ea673f4b3652df">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int graphic::Game::close </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Close the game, free resources, and quit SDL. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>1 on all cases. </dd></dl>
+
+</div>
+</div>
+<a id="ab969349c8c69bb5e6e820586419f1537" name="ab969349c8c69bb5e6e820586419f1537"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab969349c8c69bb5e6e820586419f1537">&#9670;&#160;</a></span>drawText()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool graphic::Game::drawText </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>txt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_Color&#160;</td>
+          <td class="paramname"><em>color</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw a text at the given screen position (top-left anchored). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">txt</td><td>The text string. </td></tr>
+    <tr><td class="paramname">x,y</td><td>Top-left coordinates in pixels. </td></tr>
+    <tr><td class="paramname">color</td><td>Text color. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Returns true if succeed, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="abd777923efc15363a3d9588d75723954" name="abd777923efc15363a3d9588d75723954"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd777923efc15363a3d9588d75723954">&#9670;&#160;</a></span>drawTextCenter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool graphic::Game::drawTextCenter </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>txt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_Color&#160;</td>
+          <td class="paramname"><em>color</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw a text in the center of the screen. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">txt</td><td>The text string. </td></tr>
+    <tr><td class="paramname">cx,cy</td><td>Text coordonates. </td></tr>
+    <tr><td class="paramname">color</td><td>Text color. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Returns true if succeed, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="aec7804a2a3df0e4ad36ad3b41d1682c0" name="aec7804a2a3df0e4ad36ad3b41d1682c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec7804a2a3df0e4ad36ad3b41d1682c0">&#9670;&#160;</a></span>get_inputs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::get_inputs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnetwork_1_1Client.html">network::Client</a> &amp;&#160;</td>
+          <td class="paramname"><em>client</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Handle inputs and send them to the server. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>player's Client instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a95778854c7db47cd237c1722358e6cf4" name="a95778854c7db47cd237c1722358e6cf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95778854c7db47cd237c1722358e6cf4">&#9670;&#160;</a></span>getTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_Texture * graphic::Game::getTexture </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create a texture. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>path to the image converted in a texture. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Returns an SDL_Texture. </dd></dl>
+
+</div>
+</div>
+<a id="ad9c894862de4418898c40a9f0d0bdbcf" name="ad9c894862de4418898c40a9f0d0bdbcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9c894862de4418898c40a9f0d0bdbcf">&#9670;&#160;</a></span>handleEnterCodeEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::handleEnterCodeEvent </td>
+          <td>(</td>
+          <td class="paramtype">const SDL_Event &amp;&#160;</td>
+          <td class="paramname"><em>ev</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Handle the lobby code event when a player join a lobby. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ev</td><td>SDL Event </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acb5233f920722b48097615ae2cf7bfcd" name="acb5233f920722b48097615ae2cf7bfcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb5233f920722b48097615ae2cf7bfcd">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int graphic::Game::init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialize the game window, renderer, and subsystems. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>0 on success, non-zero on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a85e75de41023fbcf871510133a99c96e" name="a85e75de41023fbcf871510133a99c96e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85e75de41023fbcf871510133a99c96e">&#9670;&#160;</a></span>initAudio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool graphic::Game::initAudio </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialize the audio subsystem. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a14d4e68256e4964bd2d5b9e03f7dbc2a" name="a14d4e68256e4964bd2d5b9e03f7dbc2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14d4e68256e4964bd2d5b9e03f7dbc2a">&#9670;&#160;</a></span>initParallax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool graphic::Game::initParallax </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialize parallax background layers. </p>
+<dl class="section return"><dt>Renvoie</dt><dd>true on success, false on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a2267ff0dc0cb8584b298079d08a88453" name="a2267ff0dc0cb8584b298079d08a88453"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2267ff0dc0cb8584b298079d08a88453">&#9670;&#160;</a></span>loadTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool graphic::Game::loadTexture </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structgraphic_1_1Texture.html">Texture</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load an image texture. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Image path. </td></tr>
+    <tr><td class="paramname">out</td><td>Not loaded texture. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Returns true if succeed, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a1cebef337c092ce496446efa7833831d" name="a1cebef337c092ce496446efa7833831d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cebef337c092ce496446efa7833831d">&#9670;&#160;</a></span>manage_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::manage_data </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>received</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Handle data received from the network. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>Pointer to the data buffer. </td></tr>
+    <tr><td class="paramname">received</td><td>Number of bytes received. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6ca7df3297e812822b46f44221862c0c" name="a6ca7df3297e812822b46f44221862c0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ca7df3297e812822b46f44221862c0c">&#9670;&#160;</a></span>renderSprites()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::renderSprites </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Renderer *&#160;</td>
+          <td class="paramname"><em>renderer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Render all sprites. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rendered</td><td><a class="el" href="classgraphic_1_1Game.html" title="Main graphical engine of the game.">Game</a> renderer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a814daac04669d6878223269b28bf59c5" name="a814daac04669d6878223269b28bf59c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a814daac04669d6878223269b28bf59c5">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnetwork_1_1Client.html">network::Client</a> &amp;&#160;</td>
+          <td class="paramname"><em>client</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Main game loop runner. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>Reference to the network client. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8d54b8a093b6da66c00eb3b8e0c23102" name="a8d54b8a093b6da66c00eb3b8e0c23102"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d54b8a093b6da66c00eb3b8e0c23102">&#9670;&#160;</a></span>unloadTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::unloadTexture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structgraphic_1_1Texture.html">Texture</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Unload an image texture. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">t</td><td>Loaded texture. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adc760a5b12bab918882238d682ee4628" name="adc760a5b12bab918882238d682ee4628"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc760a5b12bab918882238d682ee4628">&#9670;&#160;</a></span>updateParallax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void graphic::Game::updateParallax </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>deltaTime</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update parallax layer positions. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deltaTime</td><td>Time elapsed since last frame. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir des fichiers suivants :<ul>
+<li>client/src/graphical/<a class="el" href="graphical_8hpp_source.html">graphical.hpp</a></li>
+<li>client/src/graphical/<b>graphical_audio.cpp</b></li>
+<li>client/src/graphical/<b>graphical_background.cpp</b></li>
+<li>client/src/graphical/<b>graphical_events.cpp</b></li>
+<li>client/src/graphical/<b>graphical_init.cpp</b></li>
+<li>client/src/graphical/<b>graphical_input.cpp</b></li>
+<li>client/src/graphical/<b>graphical_render.cpp</b></li>
+<li>client/src/graphical/<b>graphical_utils.cpp</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

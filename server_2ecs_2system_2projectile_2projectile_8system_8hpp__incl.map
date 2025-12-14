@@ -1,0 +1,19 @@
+<map id="server/ecs/system/projectile/projectile.system.hpp" name="server/ecs/system/projectile/projectile.system.hpp">
+<area shape="rect" id="Node000001" title="Projectiles system: handle player or ennemies projectiles." alt="" coords="271,5,478,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,101,85,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="287,48,195,70,98,96,89,99,87,94,97,91,194,64,285,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="110,101,173,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="319,48,186,96,181,98,179,93,184,91,318,43"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="197,101,259,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="344,48,261,96,258,91,341,43"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="283,101,368,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="366,47,341,90,337,87,361,44"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="393,101,455,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="388,44,413,87,408,90,383,47"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="479,101,603,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="412,43,508,92,506,97,410,48"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="628,101,855,126"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="456,43,680,95,679,100,455,48"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="879,93,1044,133"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="478,36,655,59,865,91,865,96,654,64,478,41"/>
+</map>

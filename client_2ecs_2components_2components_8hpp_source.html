@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de client/ecs/components/components.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_b21a4710406efc2c8973bb3bb619cfe3.html">components</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">components.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="client_2ecs_2components_2components_8hpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* ------------------------------------------------------------------------------------ *</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * EPITECH PROJECT - Tue, Sep, 2025                                                     *</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * Title           - Mirro_Rtype                                                        *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Description     -                                                                    *</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *     components                                                                       *</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * ------------------------------------------------------------------------------------ *</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *         ░        ░       ░░        ░        ░        ░░      ░░  ░░░░  ░             *</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *         ▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒             *</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *         ▓      ▓▓▓       ▓▓▓▓▓  ▓▓▓▓▓▓▓  ▓▓▓▓      ▓▓▓  ▓▓▓▓▓▓▓        ▓             *</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *         █  ███████  ██████████  ███████  ████  ███████  ████  █  ████  █             *</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *         █        █  ███████        ████  ████        ██      ██  ████  █             *</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * ------------------------------------------------------------------------------------ */</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &quot;projectile.component.hpp&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &quot;player.component.hpp&quot;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &quot;enemy.component.hpp&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">namespace </span>ecs::components {</div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html">   43</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structecs_1_1components_1_1Sprite.html">Sprite</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a9ab522120649514772ef3b25515409f9">   45</a></span>        uint32_t <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a9ab522120649514772ef3b25515409f9">entityId</a> = 0;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#abe767401545ec038c1040be5a9cfaac8">   48</a></span>        std::string <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#abe767401545ec038c1040be5a9cfaac8">texturePath</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#ad9ff194b8510e70b7c76f660f9685745">   51</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#ad9ff194b8510e70b7c76f660f9685745">width</a> = 32;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a33da399bcd47beee281adea50dd199fb">   53</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a33da399bcd47beee281adea50dd199fb">height</a> = 32;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#ab4247b74a419ca494515a6b9415ea4b2">   56</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#ab4247b74a419ca494515a6b9415ea4b2">srcX</a> = 0;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a1913cb3e4d33dbb2fc3a044e76e59f9d">   58</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a1913cb3e4d33dbb2fc3a044e76e59f9d">srcY</a> = 0;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a6e8b43470f3f5d34b0de6e09c1d49703">   60</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a6e8b43470f3f5d34b0de6e09c1d49703">srcW</a> = 32;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#afcd3cfb3a9d3884955c006dcd03d0918">   62</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#afcd3cfb3a9d3884955c006dcd03d0918">srcH</a> = 32;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#addc6eac08e04e7e033ad64a9cb37b9ca">   65</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#addc6eac08e04e7e033ad64a9cb37b9ca">scale</a> = 1.0f;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#acd1dd099e04f03793052afa8222228f5">   68</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#acd1dd099e04f03793052afa8222228f5">rotation</a> = 0.0f;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a944a6d1f2a3f07adf0e97ba8022c749f">   71</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a944a6d1f2a3f07adf0e97ba8022c749f">frameCount</a> = 1;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a50b1d107f2e71ea018257de2dfd1d245">   73</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a50b1d107f2e71ea018257de2dfd1d245">currentFrame</a> = 0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a2967ae7e85541c5190b9fee10641779c">   75</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a2967ae7e85541c5190b9fee10641779c">animationSpeed</a> = 0.1f;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a92f6959ef2cc0ac27aa6f11e7a709e4e">   77</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a92f6959ef2cc0ac27aa6f11e7a709e4e">animationTimer</a> = 0.0f;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a5b0b8dbbe2b77ac281752ff2ac994881">   79</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a5b0b8dbbe2b77ac281752ff2ac994881">animated</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Sprite.html#a47458f2d91e3192246f83c87d034d7df">   82</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structecs_1_1components_1_1Sprite.html#a47458f2d91e3192246f83c87d034d7df">visible</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    };</div>
+</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="};">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Scene.html">   88</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structecs_1_1components_1_1Scene.html">Scene</a> {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Scene.html#a64afc33079f4bc99c4bc4f5ca3c83af0">   90</a></span>        std::string <a class="code hl_variable" href="structecs_1_1components_1_1Scene.html#a64afc33079f4bc99c4bc4f5ca3c83af0">backgroundAsset</a>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Scene.html#a49275ed115c5024f34d150108b0d8f13">   92</a></span>        std::vector&lt;Player&gt; <a class="code hl_variable" href="structecs_1_1components_1_1Scene.html#a49275ed115c5024f34d150108b0d8f13">players</a>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Scene.html#a1f7d50af413dc3355fc92952a2b89b62">   94</a></span>        std::vector&lt;Enemy&gt; <a class="code hl_variable" href="structecs_1_1components_1_1Scene.html#a1f7d50af413dc3355fc92952a2b89b62">enemies</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Scene.html#ac8e378b76f840b3840cd0d1552d12f41">   96</a></span>        std::vector&lt;Projectile&gt; <a class="code hl_variable" href="structecs_1_1components_1_1Scene.html#ac8e378b76f840b3840cd0d1552d12f41">projectiles</a>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    };</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
+<div class="ttc" id="astructecs_1_1components_1_1Scene_html"><div class="ttname"><a href="structecs_1_1components_1_1Scene.html">ecs::components::Scene</a></div><div class="ttdoc">Scene aggregate component for level/background and transient lists.</div><div class="ttdef"><b>Definition</b> components.hpp:88</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Scene_html_a1f7d50af413dc3355fc92952a2b89b62"><div class="ttname"><a href="structecs_1_1components_1_1Scene.html#a1f7d50af413dc3355fc92952a2b89b62">ecs::components::Scene::enemies</a></div><div class="ttdeci">std::vector&lt; Enemy &gt; enemies</div><div class="ttdef"><b>Definition</b> components.hpp:94</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Scene_html_a49275ed115c5024f34d150108b0d8f13"><div class="ttname"><a href="structecs_1_1components_1_1Scene.html#a49275ed115c5024f34d150108b0d8f13">ecs::components::Scene::players</a></div><div class="ttdeci">std::vector&lt; Player &gt; players</div><div class="ttdef"><b>Definition</b> components.hpp:92</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Scene_html_a64afc33079f4bc99c4bc4f5ca3c83af0"><div class="ttname"><a href="structecs_1_1components_1_1Scene.html#a64afc33079f4bc99c4bc4f5ca3c83af0">ecs::components::Scene::backgroundAsset</a></div><div class="ttdeci">std::string backgroundAsset</div><div class="ttdef"><b>Definition</b> components.hpp:90</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Scene_html_ac8e378b76f840b3840cd0d1552d12f41"><div class="ttname"><a href="structecs_1_1components_1_1Scene.html#ac8e378b76f840b3840cd0d1552d12f41">ecs::components::Scene::projectiles</a></div><div class="ttdeci">std::vector&lt; Projectile &gt; projectiles</div><div class="ttdef"><b>Definition</b> components.hpp:96</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html">ecs::components::Sprite</a></div><div class="ttdoc">Sprite component for textured rendering and animation.</div><div class="ttdef"><b>Definition</b> components.hpp:43</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a1913cb3e4d33dbb2fc3a044e76e59f9d"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a1913cb3e4d33dbb2fc3a044e76e59f9d">ecs::components::Sprite::srcY</a></div><div class="ttdeci">int srcY</div><div class="ttdef"><b>Definition</b> components.hpp:58</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a2967ae7e85541c5190b9fee10641779c"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a2967ae7e85541c5190b9fee10641779c">ecs::components::Sprite::animationSpeed</a></div><div class="ttdeci">float animationSpeed</div><div class="ttdef"><b>Definition</b> components.hpp:75</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a33da399bcd47beee281adea50dd199fb"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a33da399bcd47beee281adea50dd199fb">ecs::components::Sprite::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> components.hpp:53</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a47458f2d91e3192246f83c87d034d7df"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a47458f2d91e3192246f83c87d034d7df">ecs::components::Sprite::visible</a></div><div class="ttdeci">bool visible</div><div class="ttdef"><b>Definition</b> components.hpp:82</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a50b1d107f2e71ea018257de2dfd1d245"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a50b1d107f2e71ea018257de2dfd1d245">ecs::components::Sprite::currentFrame</a></div><div class="ttdeci">int currentFrame</div><div class="ttdef"><b>Definition</b> components.hpp:73</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a5b0b8dbbe2b77ac281752ff2ac994881"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a5b0b8dbbe2b77ac281752ff2ac994881">ecs::components::Sprite::animated</a></div><div class="ttdeci">bool animated</div><div class="ttdef"><b>Definition</b> components.hpp:79</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a6e8b43470f3f5d34b0de6e09c1d49703"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a6e8b43470f3f5d34b0de6e09c1d49703">ecs::components::Sprite::srcW</a></div><div class="ttdeci">int srcW</div><div class="ttdef"><b>Definition</b> components.hpp:60</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a92f6959ef2cc0ac27aa6f11e7a709e4e"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a92f6959ef2cc0ac27aa6f11e7a709e4e">ecs::components::Sprite::animationTimer</a></div><div class="ttdeci">float animationTimer</div><div class="ttdef"><b>Definition</b> components.hpp:77</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a944a6d1f2a3f07adf0e97ba8022c749f"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a944a6d1f2a3f07adf0e97ba8022c749f">ecs::components::Sprite::frameCount</a></div><div class="ttdeci">int frameCount</div><div class="ttdef"><b>Definition</b> components.hpp:71</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_a9ab522120649514772ef3b25515409f9"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#a9ab522120649514772ef3b25515409f9">ecs::components::Sprite::entityId</a></div><div class="ttdeci">uint32_t entityId</div><div class="ttdef"><b>Definition</b> components.hpp:45</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_ab4247b74a419ca494515a6b9415ea4b2"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#ab4247b74a419ca494515a6b9415ea4b2">ecs::components::Sprite::srcX</a></div><div class="ttdeci">int srcX</div><div class="ttdef"><b>Definition</b> components.hpp:56</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_abe767401545ec038c1040be5a9cfaac8"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#abe767401545ec038c1040be5a9cfaac8">ecs::components::Sprite::texturePath</a></div><div class="ttdeci">std::string texturePath</div><div class="ttdef"><b>Definition</b> components.hpp:48</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_acd1dd099e04f03793052afa8222228f5"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#acd1dd099e04f03793052afa8222228f5">ecs::components::Sprite::rotation</a></div><div class="ttdeci">float rotation</div><div class="ttdef"><b>Definition</b> components.hpp:68</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_ad9ff194b8510e70b7c76f660f9685745"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#ad9ff194b8510e70b7c76f660f9685745">ecs::components::Sprite::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> components.hpp:51</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_addc6eac08e04e7e033ad64a9cb37b9ca"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#addc6eac08e04e7e033ad64a9cb37b9ca">ecs::components::Sprite::scale</a></div><div class="ttdeci">float scale</div><div class="ttdef"><b>Definition</b> components.hpp:65</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Sprite_html_afcd3cfb3a9d3884955c006dcd03d0918"><div class="ttname"><a href="structecs_1_1components_1_1Sprite.html#afcd3cfb3a9d3884955c006dcd03d0918">ecs::components::Sprite::srcH</a></div><div class="ttdeci">int srcH</div><div class="ttdef"><b>Definition</b> components.hpp:62</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

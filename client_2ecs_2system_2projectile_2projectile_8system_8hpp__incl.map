@@ -1,0 +1,9 @@
+<map id="client/ecs/system/projectile/projectile.system.hpp" name="client/ecs/system/projectile/projectile.system.hpp">
+<area shape="rect" id="Node000001" title="Projectile spawning, update logic, and sprite utility functions." alt="" coords="231,5,433,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,232,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="282,48,164,91,162,86,280,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="256,93,408,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="335,46,335,79,329,79,329,46"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="432,93,499,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="365,43,435,84,433,89,363,48"/>
+</map>

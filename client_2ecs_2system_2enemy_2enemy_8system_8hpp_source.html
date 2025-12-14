@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de client/ecs/system/enemy/enemy.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_4f3ec2c797f2c0ee9e17a11dfc8936d8.html">system</a></li><li class="navelem"><a class="el" href="dir_4275504cfc298e0ad99413e362619b7d.html">enemy</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">enemy.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;../components/components.hpp&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;../entity/registry.hpp&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span>ecs::systems {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a1d854a6c340ffa7a681cc2b54ece613d">spawnEnemyT1</a>(</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg,</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        std::uint32_t entityId,</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordtype">float</span> x,</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordtype">float</span> y);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a76144f6711f1b835837858222b8ff48e">spawnEnemyT2</a>(</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg,</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        std::uint32_t entityId,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordtype">float</span> x,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordtype">float</span> y,</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keywordtype">float</span> phase = 0.f);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#adb23a4435640e7d4200b675ec279847c">spawnEnemyT3</a>(</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        std::uint32_t entityId,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordtype">float</span> x,</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordtype">float</span> y);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#aafd1b21739efb579479487d4ac87e869">spawnBoss1</a>(</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg,</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        std::uint32_t entityId,</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordtype">float</span> x,</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordtype">float</span> y);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a092edaa7f662bd3af2ce9cb152985051">updateEnemies</a>(<a class="code hl_struct" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, <span class="keywordtype">float</span> dt);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+<div class="ttc" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp_html_a092edaa7f662bd3af2ce9cb152985051"><div class="ttname"><a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a092edaa7f662bd3af2ce9cb152985051">ecs::systems::updateEnemies</a></div><div class="ttdeci">void updateEnemies(ecs::entity &amp;reg, float dt)</div><div class="ttdoc">Update all enemy components (movement, AI, etc.).</div><div class="ttdef"><b>Definition</b> enemy.system.cpp:90</div></div>
+<div class="ttc" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp_html_a1d854a6c340ffa7a681cc2b54ece613d"><div class="ttname"><a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a1d854a6c340ffa7a681cc2b54ece613d">ecs::systems::spawnEnemyT1</a></div><div class="ttdeci">void spawnEnemyT1(ecs::entity &amp;reg, std::uint32_t entityId, float x, float y)</div><div class="ttdoc">Spawn a type-1 enemy (basic) at the given position.</div><div class="ttdef"><b>Definition</b> enemy.system.cpp:3</div></div>
+<div class="ttc" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp_html_a76144f6711f1b835837858222b8ff48e"><div class="ttname"><a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a76144f6711f1b835837858222b8ff48e">ecs::systems::spawnEnemyT2</a></div><div class="ttdeci">void spawnEnemyT2(ecs::entity &amp;reg, std::uint32_t entityId, float x, float y, float phase=0.f)</div><div class="ttdoc">Spawn a type-2 enemy (e.g., sinusoidal) at the given position.</div><div class="ttdef"><b>Definition</b> enemy.system.cpp:23</div></div>
+<div class="ttc" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp_html_aafd1b21739efb579479487d4ac87e869"><div class="ttname"><a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#aafd1b21739efb579479487d4ac87e869">ecs::systems::spawnBoss1</a></div><div class="ttdeci">void spawnBoss1(ecs::entity &amp;reg, std::uint32_t entityId, float x, float y)</div><div class="ttdoc">Spawn the first boss archetype.</div><div class="ttdef"><b>Definition</b> enemy.system.cpp:67</div></div>
+<div class="ttc" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp_html_adb23a4435640e7d4200b675ec279847c"><div class="ttname"><a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#adb23a4435640e7d4200b675ec279847c">ecs::systems::spawnEnemyT3</a></div><div class="ttdeci">void spawnEnemyT3(ecs::entity &amp;reg, std::uint32_t entityId, float x, float y)</div><div class="ttdoc">Spawn a type-3 enemy (patterned) at the given position.</div><div class="ttdef"><b>Definition</b> enemy.system.cpp:47</div></div>
+<div class="ttc" id="astructecs_1_1entity_html"><div class="ttname"><a href="structecs_1_1entity.html">ecs::entity</a></div><div class="ttdoc">Aggregates component storages for entities.</div><div class="ttdef"><b>Definition</b> registry.hpp:39</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

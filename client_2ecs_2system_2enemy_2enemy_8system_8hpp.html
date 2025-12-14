@@ -1,0 +1,397 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier client/ecs/system/enemy/enemy.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_4f3ec2c797f2c0ee9e17a11dfc8936d8.html">system</a></li><li class="navelem"><a class="el" href="dir_4275504cfc298e0ad99413e362619b7d.html">enemy</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier enemy.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Enemy spawning utilities and update loop for enemy behaviors.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &quot;../components/components.hpp&quot;</code><br />
+<code>#include &quot;../entity/registry.hpp&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de enemy.system.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2system_2enemy_2enemy_8system_8hpp__incl.png" border="0" usemap="#aclient_2ecs_2system_2enemy_2enemy_8system_8hpp" alt=""/></div>
+<map name="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hpp">
+<area shape="rect" title="Enemy spawning utilities and update loop for enemy behaviors." alt="" coords="132,5,317,45"/>
+<area shape="rect" title=" " alt="" coords="5,93,68,119"/>
+<area shape="poly" title=" " alt="" coords="181,48,78,90,76,85,179,43"/>
+<area shape="rect" title=" " alt="" coords="93,93,178,119"/>
+<area shape="poly" title=" " alt="" coords="205,48,161,86,157,82,201,44"/>
+<area shape="rect" title=" " alt="" coords="202,93,429,119"/>
+<area shape="poly" title=" " alt="" coords="248,44,293,82,290,86,245,48"/>
+<area shape="rect" title=" " alt="" coords="453,93,605,119"/>
+<area shape="poly" title=" " alt="" coords="298,43,472,87,470,92,297,48"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2system_2enemy_2enemy_8system_8hpp__dep__incl.png" border="0" usemap="#aclient_2ecs_2system_2enemy_2enemy_8system_8hppdep" alt=""/></div>
+<map name="aclient_2ecs_2system_2enemy_2enemy_8system_8hppdep" id="aclient_2ecs_2system_2enemy_2enemy_8system_8hppdep">
+<area shape="rect" title="Enemy spawning utilities and update loop for enemy behaviors." alt="" coords="24,5,209,45"/>
+<area shape="rect" href="client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="5,93,228,119"/>
+<area shape="poly" title=" " alt="" coords="119,59,119,93,114,93,114,59"/>
+<area shape="rect" href="graphical_8hpp_source.html" title=" " alt="" coords="44,167,189,207"/>
+<area shape="poly" title=" " alt="" coords="119,132,119,167,114,167,114,132"/>
+<area shape="rect" href="graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="44,255,189,295"/>
+<area shape="poly" title=" " alt="" coords="119,221,119,254,114,254,114,221"/>
+</map>
+</div>
+</div>
+<p><a href="client_2ecs_2system_2enemy_2enemy_8system_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a1d854a6c340ffa7a681cc2b54ece613d" id="r_a1d854a6c340ffa7a681cc2b54ece613d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a1d854a6c340ffa7a681cc2b54ece613d">ecs::systems::spawnEnemyT1</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, float x, float y)</td></tr>
+<tr class="memdesc:a1d854a6c340ffa7a681cc2b54ece613d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a type-1 enemy (basic) at the given position.  <br /></td></tr>
+<tr class="separator:a1d854a6c340ffa7a681cc2b54ece613d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76144f6711f1b835837858222b8ff48e" id="r_a76144f6711f1b835837858222b8ff48e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a76144f6711f1b835837858222b8ff48e">ecs::systems::spawnEnemyT2</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, float x, float y, float phase=0.f)</td></tr>
+<tr class="memdesc:a76144f6711f1b835837858222b8ff48e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a type-2 enemy (e.g., sinusoidal) at the given position.  <br /></td></tr>
+<tr class="separator:a76144f6711f1b835837858222b8ff48e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb23a4435640e7d4200b675ec279847c" id="r_adb23a4435640e7d4200b675ec279847c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#adb23a4435640e7d4200b675ec279847c">ecs::systems::spawnEnemyT3</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, float x, float y)</td></tr>
+<tr class="memdesc:adb23a4435640e7d4200b675ec279847c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a type-3 enemy (patterned) at the given position.  <br /></td></tr>
+<tr class="separator:adb23a4435640e7d4200b675ec279847c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafd1b21739efb579479487d4ac87e869" id="r_aafd1b21739efb579479487d4ac87e869"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#aafd1b21739efb579479487d4ac87e869">ecs::systems::spawnBoss1</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, float x, float y)</td></tr>
+<tr class="memdesc:aafd1b21739efb579479487d4ac87e869"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn the first boss archetype.  <br /></td></tr>
+<tr class="separator:aafd1b21739efb579479487d4ac87e869"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a092edaa7f662bd3af2ce9cb152985051" id="r_a092edaa7f662bd3af2ce9cb152985051"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2enemy_2enemy_8system_8hpp.html#a092edaa7f662bd3af2ce9cb152985051">ecs::systems::updateEnemies</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, float dt)</td></tr>
+<tr class="memdesc:a092edaa7f662bd3af2ce9cb152985051"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all enemy components (movement, AI, etc.).  <br /></td></tr>
+<tr class="separator:a092edaa7f662bd3af2ce9cb152985051"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Enemy spawning utilities and update loop for enemy behaviors. </p>
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="aafd1b21739efb579479487d4ac87e869" name="aafd1b21739efb579479487d4ac87e869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd1b21739efb579479487d4ac87e869">&#9670;&#160;</a></span>spawnBoss1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::spawnBoss1 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn the first boss archetype. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Unique entity identifier. </td></tr>
+    <tr><td class="paramname">x</td><td>Initial X position (pixels). </td></tr>
+    <tr><td class="paramname">y</td><td>Initial Y position (pixels). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1d854a6c340ffa7a681cc2b54ece613d" name="a1d854a6c340ffa7a681cc2b54ece613d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d854a6c340ffa7a681cc2b54ece613d">&#9670;&#160;</a></span>spawnEnemyT1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::spawnEnemyT1 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a type-1 enemy (basic) at the given position. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Unique entity identifier. </td></tr>
+    <tr><td class="paramname">x</td><td>Initial X position (pixels). </td></tr>
+    <tr><td class="paramname">y</td><td>Initial Y position (pixels). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a76144f6711f1b835837858222b8ff48e" name="a76144f6711f1b835837858222b8ff48e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76144f6711f1b835837858222b8ff48e">&#9670;&#160;</a></span>spawnEnemyT2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::spawnEnemyT2 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>phase</em> = <code>0.f</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a type-2 enemy (e.g., sinusoidal) at the given position. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Unique entity identifier. </td></tr>
+    <tr><td class="paramname">x</td><td>Initial X position (pixels). </td></tr>
+    <tr><td class="paramname">y</td><td>Initial Y position (pixels). </td></tr>
+    <tr><td class="paramname">phase</td><td>Movement phase offset (optional). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adb23a4435640e7d4200b675ec279847c" name="adb23a4435640e7d4200b675ec279847c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb23a4435640e7d4200b675ec279847c">&#9670;&#160;</a></span>spawnEnemyT3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::spawnEnemyT3 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a type-3 enemy (patterned) at the given position. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Unique entity identifier. </td></tr>
+    <tr><td class="paramname">x</td><td>Initial X position (pixels). </td></tr>
+    <tr><td class="paramname">y</td><td>Initial Y position (pixels). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a092edaa7f662bd3af2ce9cb152985051" name="a092edaa7f662bd3af2ce9cb152985051"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a092edaa7f662bd3af2ce9cb152985051">&#9670;&#160;</a></span>updateEnemies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::updateEnemies </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update all enemy components (movement, AI, etc.). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry containing enemies to update. </td></tr>
+    <tr><td class="paramname">dt</td><td>Delta time (seconds) since last update. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

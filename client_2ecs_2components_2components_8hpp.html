@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier client/ecs/components/components.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_b21a4710406efc2c8973bb3bb619cfe3.html">components</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier components.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>ECS component definitions used by the client (rendering and gameplay state).  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;projectile.component.hpp&quot;</code><br />
+<code>#include &quot;player.component.hpp&quot;</code><br />
+<code>#include &quot;enemy.component.hpp&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de components.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2components_2components_8hpp__incl.png" border="0" usemap="#aclient_2ecs_2components_2components_8hpp" alt=""/></div>
+<map name="aclient_2ecs_2components_2components_8hpp" id="aclient_2ecs_2components_2components_8hpp">
+<area shape="rect" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="201,5,369,45"/>
+<area shape="rect" title=" " alt="" coords="5,93,72,119"/>
+<area shape="poly" title=" " alt="" coords="227,48,86,93,84,87,225,43"/>
+<area shape="rect" title=" " alt="" coords="96,93,155,119"/>
+<area shape="poly" title=" " alt="" coords="248,48,162,90,160,85,246,43"/>
+<area shape="rect" title=" " alt="" coords="179,93,242,119"/>
+<area shape="poly" title=" " alt="" coords="269,47,233,85,229,81,265,44"/>
+<area shape="rect" href="client_2ecs_2components_2projectile_8component_8hpp_source.html" title=" " alt="" coords="266,93,454,119"/>
+<area shape="poly" title=" " alt="" coords="305,44,341,81,337,85,301,47"/>
+<area shape="rect" href="client_2ecs_2components_2player_8component_8hpp_source.html" title=" " alt="" coords="478,93,645,119"/>
+<area shape="poly" title=" " alt="" coords="352,43,508,87,507,92,351,48"/>
+<area shape="rect" href="client_2ecs_2components_2enemy_8component_8hpp_source.html" title=" " alt="" coords="669,93,840,119"/>
+<area shape="poly" title=" " alt="" coords="370,38,673,88,672,94,369,43"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2components_2components_8hpp__dep__incl.png" border="0" usemap="#aclient_2ecs_2components_2components_8hppdep" alt=""/></div>
+<map name="aclient_2ecs_2components_2components_8hppdep" id="aclient_2ecs_2components_2components_8hppdep">
+<area shape="rect" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="205,5,373,45"/>
+<area shape="rect" href="registry_8hpp.html" title="Entity registry storing game components by entity ID." alt="" coords="45,93,251,119"/>
+<area shape="poly" title=" " alt="" coords="245,54,170,95,167,91,242,50"/>
+<area shape="rect" href="decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="327,167,513,207"/>
+<area shape="poly" title=" " alt="" coords="315,54,406,165,402,168,311,58"/>
+<area shape="rect" href="client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="201,255,383,295"/>
+<area shape="poly" title=" " alt="" coords="292,59,294,255,289,255,287,59"/>
+<area shape="rect" href="graphical_8hpp_source.html" title=" " alt="" coords="73,416,218,456"/>
+<area shape="poly" title=" " alt="" coords="192,32,151,38,108,51,68,69,34,95,18,116,11,135,9,185,9,276,12,299,20,320,46,358,80,390,113,414,110,418,76,394,42,362,15,322,7,300,4,276,4,185,5,134,13,113,30,91,66,64,106,46,149,33,191,26"/>
+<area shape="rect" href="client_2ecs_2system_2blink_8system_8hpp_source.html" title=" " alt="" coords="378,93,630,119"/>
+<area shape="poly" title=" " alt="" coords="354,48,473,91,471,96,353,53"/>
+<area shape="poly" title=" " alt="" coords="201,120,355,164,354,169,200,125"/>
+<area shape="poly" title=" " alt="" coords="169,127,278,253,273,256,165,131"/>
+<area shape="poly" title=" " alt="" coords="150,132,148,416,143,416,145,132"/>
+<area shape="poly" title=" " alt="" coords="374,216,314,257,311,252,371,212"/>
+<area shape="rect" href="client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="182,343,405,368"/>
+<area shape="poly" title=" " alt="" coords="421,221,414,259,397,296,382,312,364,326,328,345,325,340,361,321,378,309,392,293,409,257,416,220"/>
+<area shape="poly" title=" " alt="" coords="338,245,398,205,401,209,341,249"/>
+<area shape="poly" title=" " alt="" coords="295,308,296,342,290,342,290,308"/>
+<area shape="poly" title=" " alt="" coords="260,377,182,418,180,413,258,372"/>
+<area shape="rect" href="graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="73,504,218,544"/>
+<area shape="poly" title=" " alt="" coords="148,470,148,504,143,504,143,470"/>
+</map>
+</div>
+</div>
+<p><a href="client_2ecs_2components_2components_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1components_1_1Sprite.html">ecs::components::Sprite</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structecs_1_1components_1_1Sprite.html" title="Sprite component for textured rendering and animation.">Sprite</a> component for textured rendering and animation.  <a href="structecs_1_1components_1_1Sprite.html#details">Plus de détails...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1components_1_1Scene.html">ecs::components::Scene</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structecs_1_1components_1_1Scene.html" title="Scene aggregate component for level/background and transient lists.">Scene</a> aggregate component for level/background and transient lists.  <a href="structecs_1_1components_1_1Scene.html#details">Plus de détails...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>ECS component definitions used by the client (rendering and gameplay state). </p>
+<p>This file declares plain data components for an entity-component system (ECS): Player, Enemy, Projectile, Sprite and Scene. Components are POD-like structs with default values; logic and rendering are provided by systems and the graphical layer. </p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

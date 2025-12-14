@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier client/ecs/entity/registry.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_913d8c6a8173f626b0adf23ea3b47c0a.html">entity</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier registry.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Entity registry storing game components by entity ID.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="client_2ecs_2components_2components_8hpp_source.html">../components/components.hpp</a>&quot;</code><br />
+<code>#include &lt;chrono&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de registry.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="registry_8hpp__incl.png" border="0" usemap="#aclient_2ecs_2entity_2registry_8hpp" alt=""/></div>
+<map name="aclient_2ecs_2entity_2registry_8hpp" id="aclient_2ecs_2entity_2registry_8hpp">
+<area shape="rect" title="Entity registry storing game components by entity ID." alt="" coords="269,5,475,31"/>
+<area shape="rect" title=" " alt="" coords="5,152,72,177"/>
+<area shape="poly" title=" " alt="" coords="278,33,203,51,165,64,129,81,89,111,58,143,54,139,86,107,127,76,163,59,201,46,276,28"/>
+<area shape="rect" title=" " alt="" coords="410,79,534,104"/>
+<area shape="poly" title=" " alt="" coords="390,29,446,68,443,73,387,33"/>
+<area shape="rect" title=" " alt="" coords="97,152,159,177"/>
+<area shape="poly" title=" " alt="" coords="269,26,236,33,204,44,174,59,149,80,140,93,134,108,130,139,124,138,129,107,135,91,145,77,171,55,202,39,235,28,268,21"/>
+<area shape="rect" href="client_2ecs_2components_2components_8hpp.html" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="159,79,385,104"/>
+<area shape="poly" title=" " alt="" coords="357,33,301,73,298,68,354,29"/>
+<area shape="rect" title=" " alt="" coords="559,79,625,104"/>
+<area shape="poly" title=" " alt="" coords="408,28,547,73,545,78,407,33"/>
+<area shape="rect" title=" " alt="" coords="650,79,737,104"/>
+<area shape="poly" title=" " alt="" coords="424,28,637,75,636,80,423,33"/>
+<area shape="poly" title=" " alt="" coords="235,107,86,152,84,147,234,101"/>
+<area shape="poly" title=" " alt="" coords="250,106,165,148,163,143,248,102"/>
+<area shape="rect" title=" " alt="" coords="569,152,628,177"/>
+<area shape="poly" title=" " alt="" coords="333,101,556,149,555,154,332,107"/>
+<area shape="rect" href="client_2ecs_2components_2projectile_8component_8hpp_source.html" title=" " alt="" coords="653,152,841,177"/>
+<area shape="poly" title=" " alt="" coords="349,101,657,147,656,153,348,107"/>
+<area shape="rect" href="client_2ecs_2components_2player_8component_8hpp_source.html" title=" " alt="" coords="183,152,350,177"/>
+<area shape="poly" title=" " alt="" coords="274,105,271,139,266,138,268,104"/>
+<area shape="rect" href="client_2ecs_2components_2enemy_8component_8hpp_source.html" title=" " alt="" coords="375,152,545,177"/>
+<area shape="poly" title=" " alt="" coords="303,102,417,144,416,149,301,107"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="registry_8hpp__dep__incl.png" border="0" usemap="#aclient_2ecs_2entity_2registry_8hppdep" alt=""/></div>
+<map name="aclient_2ecs_2entity_2registry_8hppdep" id="aclient_2ecs_2entity_2registry_8hppdep">
+<area shape="rect" title="Entity registry storing game components by entity ID." alt="" coords="81,5,287,31"/>
+<area shape="rect" href="decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="91,79,277,119"/>
+<area shape="poly" title=" " alt="" coords="187,44,187,79,181,79,181,44"/>
+<area shape="rect" href="client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="5,167,187,207"/>
+<area shape="poly" title=" " alt="" coords="133,38,103,55,81,80,74,101,75,124,89,166,83,167,70,125,69,101,76,77,100,51,130,34"/>
+<area shape="rect" href="graphical_8hpp_source.html" title=" " alt="" coords="167,328,313,368"/>
+<area shape="poly" title=" " alt="" coords="238,34,268,51,292,77,315,130,320,154,320,177,311,224,293,281,279,307,262,329,258,326,275,305,288,279,306,223,315,176,315,154,310,132,287,80,264,55,235,38"/>
+<area shape="poly" title=" " alt="" coords="148,130,110,168,106,165,145,126"/>
+<area shape="rect" href="client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="55,255,278,280"/>
+<area shape="poly" title=" " alt="" coords="197,131,204,168,201,207,191,234,177,256,173,253,186,232,196,206,198,168,192,132"/>
+<area shape="poly" title=" " alt="" coords="132,155,170,117,174,121,135,159"/>
+<area shape="poly" title=" " alt="" coords="124,215,158,253,154,256,120,219"/>
+<area shape="poly" title=" " alt="" coords="189,288,224,326,220,330,185,292"/>
+<area shape="rect" href="graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="167,416,313,456"/>
+<area shape="poly" title=" " alt="" coords="243,382,243,416,237,416,237,382"/>
+</map>
+</div>
+</div>
+<p><a href="registry_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html">ecs::entity</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggregates component storages for entities.  <a href="structecs_1_1entity.html#details">Plus de détails...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Entity registry storing game components by entity ID. </p>
+<p>This header declares a lightweight ECS-style registry used on the client side. The registry holds per-entity components (Player, Enemy, Projectile, Sprite) in separate maps keyed by a 32-bit entity identifier. It provides basic upsert (insert-or-update), remove, clear, and simple rendering helpers for debug/primitive drawing using SDL.</p>
+<p>Usage notes:</p><ul>
+<li>The registry ignores components whose entityId is 0 to avoid accidental insertion of invalid entities.</li>
+<li>Rendering helpers are minimal and meant for quick visualization; richer rendering is handled elsewhere (see graphical subsystem). </li>
+</ul>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

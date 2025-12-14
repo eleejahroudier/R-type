@@ -1,0 +1,343 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier client/ecs/system/projectile/projectile.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_4f3ec2c797f2c0ee9e17a11dfc8936d8.html">system</a></li><li class="navelem"><a class="el" href="dir_948bc110f1e7499f043889c51c54e75e.html">projectile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier projectile.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Projectile spawning, update logic, and sprite utility functions.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &quot;../components/components.hpp&quot;</code><br />
+<code>#include &quot;../entity/registry.hpp&quot;</code><br />
+<code>#include &lt;chrono&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de projectile.system.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2system_2projectile_2projectile_8system_8hpp__incl.png" border="0" usemap="#aclient_2ecs_2system_2projectile_2projectile_8system_8hpp" alt=""/></div>
+<map name="aclient_2ecs_2system_2projectile_2projectile_8system_8hpp" id="aclient_2ecs_2system_2projectile_2projectile_8system_8hpp">
+<area shape="rect" title="Projectile spawning, update logic, and sprite utility functions." alt="" coords="231,5,433,45"/>
+<area shape="rect" title=" " alt="" coords="5,93,232,119"/>
+<area shape="poly" title=" " alt="" coords="282,48,164,91,162,86,280,43"/>
+<area shape="rect" title=" " alt="" coords="256,93,408,119"/>
+<area shape="poly" title=" " alt="" coords="335,46,335,79,329,79,329,46"/>
+<area shape="rect" title=" " alt="" coords="432,93,499,119"/>
+<area shape="poly" title=" " alt="" coords="365,43,435,84,433,89,363,48"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2system_2projectile_2projectile_8system_8hpp__dep__incl.png" border="0" usemap="#aclient_2ecs_2system_2projectile_2projectile_8system_8hppdep" alt=""/></div>
+<map name="aclient_2ecs_2system_2projectile_2projectile_8system_8hppdep" id="aclient_2ecs_2system_2projectile_2projectile_8system_8hppdep">
+<area shape="rect" title="Projectile spawning, update logic, and sprite utility functions." alt="" coords="43,5,245,45"/>
+<area shape="rect" href="decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="51,93,237,133"/>
+<area shape="poly" title=" " alt="" coords="147,59,147,93,141,93,141,59"/>
+<area shape="rect" href="client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="5,181,187,221"/>
+<area shape="poly" title=" " alt="" coords="83,54,59,72,41,94,36,117,44,139,58,161,75,179,72,183,54,164,39,142,31,117,36,92,56,68,80,50"/>
+<area shape="rect" href="client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="113,269,335,295"/>
+<area shape="poly" title=" " alt="" coords="208,50,232,68,252,92,261,116,265,142,260,193,247,238,232,270,228,268,242,236,255,192,260,142,256,117,247,95,229,72,205,54"/>
+<area shape="poly" title=" " alt="" coords="121,146,101,182,97,180,116,144"/>
+<area shape="poly" title=" " alt="" coords="174,142,201,180,218,228,225,269,220,270,213,230,196,183,170,145"/>
+<area shape="poly" title=" " alt="" coords="119,168,139,132,143,135,124,171"/>
+<area shape="poly" title=" " alt="" coords="140,226,207,267,204,271,137,231"/>
+<area shape="rect" href="graphical_8hpp_source.html" title=" " alt="" coords="151,343,297,383"/>
+<area shape="poly" title=" " alt="" coords="227,308,227,343,221,343,221,308"/>
+<area shape="rect" href="graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="151,431,297,471"/>
+<area shape="poly" title=" " alt="" coords="227,397,227,430,221,430,221,397"/>
+</map>
+</div>
+</div>
+<p><a href="client_2ecs_2system_2projectile_2projectile_8system_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ae23098b3d5371fbdca85a2ce68402bdf" id="r_ae23098b3d5371fbdca85a2ce68402bdf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp.html#ae23098b3d5371fbdca85a2ce68402bdf">ecs::systems::spawnProjectile</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, std::uint8_t type, std::uint8_t owner, float x, float y, float vx, float vy, std::uint8_t damage=10, std::uint16_t hitRadius=8, float maxLifetime=3.f, int16_t pierce=1)</td></tr>
+<tr class="memdesc:ae23098b3d5371fbdca85a2ce68402bdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a projectile component with initial kinematics and metadata.  <br /></td></tr>
+<tr class="separator:ae23098b3d5371fbdca85a2ce68402bdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93a92484180f930e3af1ddc1384ea3b0" id="r_a93a92484180f930e3af1ddc1384ea3b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a93a92484180f930e3af1ddc1384ea3b0">ecs::systems::updateProjectiles</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, float dt)</td></tr>
+<tr class="memdesc:a93a92484180f930e3af1ddc1384ea3b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all active projectiles (integration, lifetime, culling).  <br /></td></tr>
+<tr class="separator:a93a92484180f930e3af1ddc1384ea3b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75c71bae26a343fa31e19eac95584c83" id="r_a75c71bae26a343fa31e19eac95584c83"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a75c71bae26a343fa31e19eac95584c83">ecs::systems::createProjectileSprite</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, std::uint8_t projectileType, const std::string &amp;spritePath=&quot;&quot;)</td></tr>
+<tr class="memdesc:a75c71bae26a343fa31e19eac95584c83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure a Sprite component exists for a projectile with an optional texture.  <br /></td></tr>
+<tr class="separator:a75c71bae26a343fa31e19eac95584c83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Projectile spawning, update logic, and sprite utility functions. </p>
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="a75c71bae26a343fa31e19eac95584c83" name="a75c71bae26a343fa31e19eac95584c83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75c71bae26a343fa31e19eac95584c83">&#9670;&#160;</a></span>createProjectileSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::createProjectileSprite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint8_t&#160;</td>
+          <td class="paramname"><em>projectileType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>spritePath</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ensure a Sprite component exists for a projectile with an optional texture. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Projectile entity ID. </td></tr>
+    <tr><td class="paramname">projectileType</td><td>Type of projectile (determines missile sprite). </td></tr>
+    <tr><td class="paramname">spritePath</td><td>Optional explicit texture path for the projectile. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae23098b3d5371fbdca85a2ce68402bdf" name="ae23098b3d5371fbdca85a2ce68402bdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae23098b3d5371fbdca85a2ce68402bdf">&#9670;&#160;</a></span>spawnProjectile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::spawnProjectile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint8_t&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint8_t&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>vx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>vy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint8_t&#160;</td>
+          <td class="paramname"><em>damage</em> = <code>10</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint16_t&#160;</td>
+          <td class="paramname"><em>hitRadius</em> = <code>8</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxLifetime</em> = <code>3.f</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int16_t&#160;</td>
+          <td class="paramname"><em>pierce</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a projectile component with initial kinematics and metadata. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Unique entity identifier for this projectile. </td></tr>
+    <tr><td class="paramname">type</td><td>Projectile type (weapon/pattern id). </td></tr>
+    <tr><td class="paramname">owner</td><td>Owner category (0=player,1=enemy,2=neutral). </td></tr>
+    <tr><td class="paramname">x</td><td>Initial X position (pixels). </td></tr>
+    <tr><td class="paramname">y</td><td>Initial Y position (pixels). </td></tr>
+    <tr><td class="paramname">vx</td><td>Initial X velocity (pixels per second). </td></tr>
+    <tr><td class="paramname">vy</td><td>Initial Y velocity (pixels per second). </td></tr>
+    <tr><td class="paramname">damage</td><td>Damage per hit (default 10). </td></tr>
+    <tr><td class="paramname">hitRadius</td><td>Collision radius in pixels (default 8). </td></tr>
+    <tr><td class="paramname">maxLifetime</td><td>Maximum lifetime in seconds (default 3.f). </td></tr>
+    <tr><td class="paramname">pierce</td><td>Piercing capacity (default 1; -1 for infinite). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a93a92484180f930e3af1ddc1384ea3b0" name="a93a92484180f930e3af1ddc1384ea3b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a92484180f930e3af1ddc1384ea3b0">&#9670;&#160;</a></span>updateProjectiles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::updateProjectiles </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update all active projectiles (integration, lifetime, culling). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry containing projectiles to update. </td></tr>
+    <tr><td class="paramname">dt</td><td>Delta time (seconds) since last update. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<map id="server/ecs/system" name="server/ecs/system">
+<area shape="rect" id="node4" href="dir_eac4cda10685938528ba94c27aace780.html" title="projectile" alt="" coords="303,136,385,161"/>
+<area shape="poly" id="edge1" href="dir_000026_000021.html" alt="" coords="351,89,349,123,343,122,346,88"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000026_000021.html" title="1" alt="" coords="350,111,359,126"/>
+<area shape="rect" id="node2" href="dir_423ff7a0712d1652a406e9c71bb24baf.html" title="enemy" alt="" coords="223,63,289,88"/>
+<area shape="rect" id="node3" href="dir_105ef58806114030a4df09eaad39e21b.html" title="player" alt="" coords="135,63,198,88"/>
+<area shape="rect" id="node5" href="dir_c10a6523909122e8208a6a6f3176a8aa.html" title="weapon" alt="" coords="38,63,111,88"/>
+<area shape="rect" id="clust2" href="dir_c5490bab1fb2b58910f56e6f0b35f064.html" alt="" coords="27,52,396,172"/>
+<area shape="rect" id="clust1" href="dir_4936f2c2837d5e8132ae64dce6d32e23.html" title="ecs" alt="" coords="16,16,407,183"/>
+</map>

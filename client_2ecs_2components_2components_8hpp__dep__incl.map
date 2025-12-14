@@ -1,0 +1,24 @@
+<map id="client/ecs/components/components.hpp" name="client/ecs/components/components.hpp">
+<area shape="rect" id="Node000001" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="205,5,373,45"/>
+<area shape="rect" id="Node000002" href="$registry_8hpp.html" title="Entity registry storing game components by entity ID." alt="" coords="45,93,251,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,54,170,95,167,91,242,50"/>
+<area shape="rect" id="Node000003" href="$decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="327,167,513,207"/>
+<area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="315,54,406,165,402,168,311,58"/>
+<area shape="rect" id="Node000004" href="$client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="201,255,383,295"/>
+<area shape="poly" id="edge13_Node000001_Node000004" title=" " alt="" coords="292,59,294,255,289,255,287,59"/>
+<area shape="rect" id="Node000006" href="$graphical_8hpp_source.html" title=" " alt="" coords="73,416,218,456"/>
+<area shape="poly" id="edge14_Node000001_Node000006" title=" " alt="" coords="192,32,151,38,108,51,68,69,34,95,18,116,11,135,9,185,9,276,12,299,20,320,46,358,80,390,113,414,110,418,76,394,42,362,15,322,7,300,4,276,4,185,5,134,13,113,30,91,66,64,106,46,149,33,191,26"/>
+<area shape="rect" id="Node000008" href="$client_2ecs_2system_2blink_8system_8hpp_source.html" title=" " alt="" coords="378,93,630,119"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="354,48,473,91,471,96,353,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="201,120,355,164,354,169,200,125"/>
+<area shape="poly" id="edge9_Node000002_Node000004" title=" " alt="" coords="169,127,278,253,273,256,165,131"/>
+<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="150,132,148,416,143,416,145,132"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="374,216,314,257,311,252,371,212"/>
+<area shape="rect" id="Node000005" href="$client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="182,343,405,368"/>
+<area shape="poly" id="edge8_Node000003_Node000005" title=" " alt="" coords="421,221,414,259,397,296,382,312,364,326,328,345,325,340,361,321,378,309,392,293,409,257,416,220"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="338,245,398,205,401,209,341,249"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="295,308,296,342,290,342,290,308"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="260,377,182,418,180,413,258,372"/>
+<area shape="rect" id="Node000007" href="$graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="73,504,218,544"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="148,470,148,504,143,504,143,470"/>
+</map>

@@ -1,0 +1,143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de client/ecs/components/enemy.component.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_b21a4710406efc2c8973bb3bb619cfe3.html">components</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">enemy.component.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">** EPITECH PROJECT, 2025</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">** R-TYPE</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">** File description:</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">** Enemy Component header file (client)</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">*/</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span>ecs::components {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keyword">struct </span>Enemy {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        uint32_t <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#aa3e499749cbf304903fb003e492c3768">entityId</a> = 0;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        uint8_t <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a3a6324c091685bd929bfb797f1fea809">type</a> = 0;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        uint16_t <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#aafe1de769b97500b00311152f1ec54e2">posX</a> = 256;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        uint16_t <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a80bdecbd7aa2bfc7001cf02143fa2a43">posY</a> = 0;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Enemy.html#a7a826a7b950a625f18232431aeb3c298">   27</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a7a826a7b950a625f18232431aeb3c298">velX</a> = 0.f;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Enemy.html#a06964ddf6e039e81f0e72af0c6595a28">   29</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a06964ddf6e039e81f0e72af0c6595a28">velY</a> = 0.f;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        uint8_t <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a1a228790d4edd1eb887133cedd26ca02">health</a> = 100;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#aea8a10f69863512db1ee6f51e05cbc10">alive</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        uint8_t <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a4570345b9c21dd5bbdc98e331e62d7fa">state</a> = 0;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Enemy.html#a9866848843c40873a6ca90148d5c71d8">   45</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a9866848843c40873a6ca90148d5c71d8">amp</a> = 0.f;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordtype">float</span> freq = 0.f;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordtype">float</span> phase = 0.f;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Enemy.html#af16da255507d19c239bde7c55604ebfb">   50</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#af16da255507d19c239bde7c55604ebfb">xMin</a> = 0.f;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordtype">float</span> xMax = 0.f;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Enemy.html#ada0d1d2169af0faa8ec6adc6c13e2df2">   53</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#ada0d1d2169af0faa8ec6adc6c13e2df2">dir</a> = 1;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#af9ac402c620e827b4b24f9688cc9966f">speed</a> = 0.f;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Enemy.html#a7fe82db16df2fb5449ea5176b94fdfee">   58</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Enemy.html#a7fe82db16df2fb5449ea5176b94fdfee">t</a> = 0.f;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    };</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}</div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a06964ddf6e039e81f0e72af0c6595a28"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a06964ddf6e039e81f0e72af0c6595a28">ecs::components::Enemy::velY</a></div><div class="ttdeci">float velY</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:29</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a1a228790d4edd1eb887133cedd26ca02"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a1a228790d4edd1eb887133cedd26ca02">ecs::components::Enemy::health</a></div><div class="ttdeci">uint8_t health</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:26</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a3a6324c091685bd929bfb797f1fea809"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a3a6324c091685bd929bfb797f1fea809">ecs::components::Enemy::type</a></div><div class="ttdeci">uint8_t type</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:20</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a4570345b9c21dd5bbdc98e331e62d7fa"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a4570345b9c21dd5bbdc98e331e62d7fa">ecs::components::Enemy::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:30</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a7a826a7b950a625f18232431aeb3c298"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a7a826a7b950a625f18232431aeb3c298">ecs::components::Enemy::velX</a></div><div class="ttdeci">float velX</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:27</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a7fe82db16df2fb5449ea5176b94fdfee"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a7fe82db16df2fb5449ea5176b94fdfee">ecs::components::Enemy::t</a></div><div class="ttdeci">float t</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:58</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a80bdecbd7aa2bfc7001cf02143fa2a43"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a80bdecbd7aa2bfc7001cf02143fa2a43">ecs::components::Enemy::posY</a></div><div class="ttdeci">uint16_t posY</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:23</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_a9866848843c40873a6ca90148d5c71d8"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#a9866848843c40873a6ca90148d5c71d8">ecs::components::Enemy::amp</a></div><div class="ttdeci">float amp</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:45</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_aa3e499749cbf304903fb003e492c3768"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#aa3e499749cbf304903fb003e492c3768">ecs::components::Enemy::entityId</a></div><div class="ttdeci">uint32_t entityId</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:18</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_aafe1de769b97500b00311152f1ec54e2"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#aafe1de769b97500b00311152f1ec54e2">ecs::components::Enemy::posX</a></div><div class="ttdeci">uint16_t posX</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:22</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_ada0d1d2169af0faa8ec6adc6c13e2df2"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#ada0d1d2169af0faa8ec6adc6c13e2df2">ecs::components::Enemy::dir</a></div><div class="ttdeci">int dir</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:53</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_aea8a10f69863512db1ee6f51e05cbc10"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#aea8a10f69863512db1ee6f51e05cbc10">ecs::components::Enemy::alive</a></div><div class="ttdeci">bool alive</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:29</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_af16da255507d19c239bde7c55604ebfb"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#af16da255507d19c239bde7c55604ebfb">ecs::components::Enemy::xMin</a></div><div class="ttdeci">float xMin</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:50</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Enemy_html_af9ac402c620e827b4b24f9688cc9966f"><div class="ttname"><a href="structecs_1_1components_1_1Enemy.html#af9ac402c620e827b4b24f9688cc9966f">ecs::components::Enemy::speed</a></div><div class="ttdeci">float speed</div><div class="ttdef"><b>Definition</b> enemy.component.hpp:38</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de server/src/network/server.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_a063914ab482288b7b0e1b2fca86158c.html">src</a></li><li class="navelem"><a class="el" href="dir_397fa73e171488c98ac03fb367a882d4.html">network</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">server.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="server_8hpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* ------------------------------------------------------------------------------------ *</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * EPITECH PROJECT - Wed, Sep, 2025                                                     *</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * Title           - Mirro_                                                        *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * Description     -                                                                    *</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *     server with enemy system                                                         *</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * ------------------------------------------------------------------------------------ *</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *             ███████╗██████╗ ██╗████████╗███████╗ ██████╗██╗  ██╗                     *</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *             ██╔════╝██╔══██╗██║╚══██╔══╝██╔════╝██╔════╝██║  ██║                     *</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *             █████╗  ██████╔╝██║   ██║   █████╗  ██║     ███████║                     *</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *             ██╔══╝  ██╔═══╝ ██║   ██║   ██╔══╝  ██║     ██╔══██║                     *</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *             ███████╗██║     ██║   ██║   ███████╗╚██████╗██║  ██║                     *</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> *             ╚══════╝╚═╝     ╚═╝   ╚═╝   ╚══════╝ ╚═════╝╚═╝  ╚═╝                     *</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> *                                                                                      *</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * ------------------------------------------------------------------------------------ */</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#ifndef _SERVER_HPP</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#define _SERVER_HPP</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &lt;atomic&gt;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &lt;mutex&gt;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#include &lt;thread&gt;</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">// Cross-platform sockets</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">    #ifndef NOMINMAX</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">    #define NOMINMAX</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">    #endif</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">    #include &lt;winsock2.h&gt;</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">    #include &lt;ws2tcpip.h&gt;</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">    #include &lt;sys/types.h&gt;</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">    #include &lt;sys/socket.h&gt;</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">    #include &lt;netinet/in.h&gt;</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">    #include &lt;arpa/inet.h&gt;</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">    #include &lt;fcntl.h&gt;</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">    #include &lt;unistd.h&gt;</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">    #include &lt;errno.h&gt;</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#include &quot;../inputshandling/inputs_checking.hpp&quot;</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">#include &quot;../../ecs/components/components.hpp&quot;</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">#include &quot;../../ecs/system/systems.hpp&quot;</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="};">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classServerBase.html">   73</a></span><span class="keyword">class </span><a class="code hl_class" href="classServerBase.html">ServerBase</a> {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_function" href="classServerBase.html#a16f0d08c36716b1256a007eca3d43319">ServerBase</a>();</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">virtual</span> <a class="code hl_function" href="classServerBase.html#ae30dad09d45c702614abd43426b49060">~ServerBase</a>();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classServerBase.html#a4edefcd1107c05cfb557744a111674fe">initialize</a>();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a49b02465c198b6be54d23bcfe4584c40">run</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="comment">// Explicit shutdown to clean resources safely (call before object destruction)</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> cleanup();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">     * CONSTANTS</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">     * ============================================================================ */</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classServerBase.html#a4926d6a6ce593b800e2acfa389e50424">  105</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint16_t <a class="code hl_variable" href="classServerBase.html#a4926d6a6ce593b800e2acfa389e50424">PORT</a> = 0;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classServerBase.html#a42ef77c1691dac8b6ff8c179555e0161">  107</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint16_t <a class="code hl_variable" href="classServerBase.html#a42ef77c1691dac8b6ff8c179555e0161">TCP_PORT</a> = 8080;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classServerBase.html#ab8fe00d1fbc8115a1750db1c891047d7">  110</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t <a class="code hl_variable" href="classServerBase.html#ab8fe00d1fbc8115a1750db1c891047d7">MAX_CLIENTS</a> = 4;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classServerBase.html#a50f2025c63d7ddda1cb70150a6187baa">  113</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t <a class="code hl_variable" href="classServerBase.html#a50f2025c63d7ddda1cb70150a6187baa">BUFFER_SIZE</a> = 1024;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classServerBase.html#a7fef0e03ad98a9b382fc9d1f22925d86">  116</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> int32_t <a class="code hl_variable" href="classServerBase.html#a7fef0e03ad98a9b382fc9d1f22925d86">POLL_TIMEOUT_MS</a> = 100;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classServerBase.html#af8c830ffd9df827d5ecbf10744789027">  118</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="classServerBase.html#af8c830ffd9df827d5ecbf10744789027">CLIENT_TIMEOUT_SEC</a> = 12;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classServerBase.html#a101c9fbf92447dcf211a640d52f4d18d">  120</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="classServerBase.html#a101c9fbf92447dcf211a640d52f4d18d">NO_PLAYER_GRACE_SEC</a> = 5;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment">     * SOCKET MANAGEMENT</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="comment">     * ============================================================================ */</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    SOCKET <a class="code hl_variable" href="classServerBase.html#ac4e3c5c5d42b4282be6b9e1b4bea7c2e">socket</a> = INVALID_SOCKET;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    SOCKET <a class="code hl_variable" href="classServerBase.html#ad7cac512fa6bd7b3c27b82b4093947ab">tcpSocket</a> = INVALID_SOCKET;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">bool</span> wsaStarted = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classServerBase.html#ac4e3c5c5d42b4282be6b9e1b4bea7c2e">  136</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classServerBase.html#ac4e3c5c5d42b4282be6b9e1b4bea7c2e">socket</a> = -1;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classServerBase.html#ad7cac512fa6bd7b3c27b82b4093947ab">  138</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classServerBase.html#ad7cac512fa6bd7b3c27b82b4093947ab">tcpSocket</a> = -1;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">     * SERIALIZATION METHODS</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">     * ============================================================================ */</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    std::vector&lt;uint8_t&gt; <a class="code hl_function" href="classServerBase.html#ac0fdbccdf9c0c058ab54e3d8745f366a">serializePlayer</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a>&amp; player);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    std::vector&lt;uint8_t&gt; <a class="code hl_function" href="classServerBase.html#a495e876b635198854a489cb1ed07b51f">serializeGameStateBinary</a>();</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a2dd9c0a64df98865a41c0d236251d4bb">serializeProjectilesBinary</a>(std::vector&lt;uint8_t&gt; &amp;packet);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a12263d4aa98aaece94f683c46af1f5af">sendBinaryGameState</a>();</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="comment">     * GAME STATE DATA</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="comment">     * ============================================================================ */</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="classServerBase.html#a630cfb5922713053f8d7ded1403cf242">  174</a></span>    std::unordered_map&lt;uint32_t, sockaddr_in&gt; <a class="code hl_variable" href="classServerBase.html#a630cfb5922713053f8d7ded1403cf242">clients</a>;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classServerBase.html#a405b7e5617ecf7629349bbec28c3e351">  176</a></span>    std::unordered_map&lt;uint32_t, std::chrono::steady_clock::time_point&gt; <a class="code hl_variable" href="classServerBase.html#a405b7e5617ecf7629349bbec28c3e351">clientLastSeen</a>;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classServerBase.html#a3ee64fc62c17d5a736a43b5ed6fbac90">  179</a></span>    std::unordered_map&lt;uint32_t, ecs::components::Player&gt; <a class="code hl_variable" href="classServerBase.html#a3ee64fc62c17d5a736a43b5ed6fbac90">players</a>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="classServerBase.html#a1c1e83599ad8f465dda7e75b4c4b5f2e">  182</a></span>    std::unordered_map&lt;uint32_t, ecs::components::Enemy&gt; <a class="code hl_variable" href="classServerBase.html#a1c1e83599ad8f465dda7e75b4c4b5f2e">enemies</a>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="classServerBase.html#a74073d113331e8549a071bade664e69b">  185</a></span>    std::vector&lt;ecs::components::Projectile&gt; <a class="code hl_variable" href="classServerBase.html#a74073d113331e8549a071bade664e69b">projectiles</a>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classServerBase.html#a70bd79462c08c8e215ae1d082fb6f687">  188</a></span>    std::vector&lt;PlayerInputAction&gt; <a class="code hl_variable" href="classServerBase.html#a70bd79462c08c8e215ae1d082fb6f687">pendingInputs</a>;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classServerBase.html#a1ef5da403450d727439f947189add330">  191</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="classServerBase.html#a1ef5da403450d727439f947189add330">basePlayerSpeed</a> = 450.f;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="classServerBase.html#a7b5cf8f0cc623f6639d528cb0bef02aa">  194</a></span>    std::unordered_map&lt;uint32_t, uint8_t&gt; <a class="code hl_variable" href="classServerBase.html#a7b5cf8f0cc623f6639d528cb0bef02aa">lastInputFlags</a>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="classServerBase.html#a5fe687c369ea44801d241bdbd88b271e">  200</a></span>    std::unordered_map&lt;uint32_t, std::vector&lt;std::string&gt;&gt; <a class="code hl_variable" href="classServerBase.html#a5fe687c369ea44801d241bdbd88b271e">pendingNamesByIp</a>;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classServerBase.html#a1b8f4818c693a63aadbd6b99090c96a5">  203</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="classServerBase.html#a1b8f4818c693a63aadbd6b99090c96a5">udpEnabled</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="comment">/* =========================================================================</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="comment">     * LOBBY MANAGEMENT (multi-lobby creation, single active game)</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="comment">     * ========================================================================= */</span></div>
+<div class="foldopen" id="foldopen00208" data-start="{" data-end="};">
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="structServerBase_1_1LobbyMeta.html">  208</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structServerBase_1_1LobbyMeta.html">LobbyMeta</a> {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        uint32_t creatorIp{0};</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        <span class="keywordtype">bool</span> started{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="comment">// Per-lobby UDP details (created at CREATE, used at START)</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keywordtype">int</span> udpFd{-1};</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        uint16_t udpPort{0};</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="comment">// Dedicated UDP listener thread for this lobby</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        std::thread udpThread;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        std::atomic&lt;bool&gt; udpThreadRunning{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    };</div>
+</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="classServerBase.html#a80e8a69e60adc0885643623f5a1a256a">  219</a></span>    std::unordered_map&lt;std::string, LobbyMeta&gt; <a class="code hl_variable" href="classServerBase.html#a80e8a69e60adc0885643623f5a1a256a">lobbies</a>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno"><a class="line" href="classServerBase.html#afd1c6b825448174e0726d8444a80af4a">  221</a></span>    std::unordered_map&lt;uint32_t, std::string&gt; <a class="code hl_variable" href="classServerBase.html#afd1c6b825448174e0726d8444a80af4a">lobbyByIp</a>;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="classServerBase.html#a4ff1933ad9c26ea6512ba2cbfc4c9d8b">  223</a></span>    std::unordered_map&lt;uint32_t, std::string&gt; <a class="code hl_variable" href="classServerBase.html#a4ff1933ad9c26ea6512ba2cbfc4c9d8b">lobbyByClientId</a>;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="classServerBase.html#a49d1c9c6e5a4ced8e0165bc7e3f2649c">  225</a></span>    std::unordered_map&lt;uint64_t, std::string&gt; <a class="code hl_variable" href="classServerBase.html#a49d1c9c6e5a4ced8e0165bc7e3f2649c">lobbyByEndpoint</a>;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno"><a class="line" href="classServerBase.html#a9f968417c993564abcdf69653f8a1dcd">  227</a></span>    std::string <a class="code hl_variable" href="classServerBase.html#a9f968417c993564abcdf69653f8a1dcd">currentLobbyCode</a>;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classServerBase.html#a49f98b90f7f7c50edc4d24c54184ec63">  229</a></span>    std::chrono::steady_clock::time_point <a class="code hl_variable" href="classServerBase.html#a49f98b90f7f7c50edc4d24c54184ec63">currentGameStart</a>{};</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="comment">     * GAME SYSTEMS</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="comment">     * ============================================================================ */</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="classServerBase.html#a6e47d4bb50d3b711ca0aad2085e2b59a">  236</a></span>    <a class="code hl_class" href="classecs_1_1systems_1_1EnemySystem.html">ecs::systems::EnemySystem</a> <a class="code hl_variable" href="classServerBase.html#a6e47d4bb50d3b711ca0aad2085e2b59a">enemySystem</a>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="comment">     * NETWORK &amp; GAME LOGIC METHODS</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="comment">     * ============================================================================ */</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    </div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#ac12b0b563ef0179355a945165cf96a2b">handleIncomingData</a>();</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a2d374b6aaa49613f91d9ff3833160187">handleIncomingTcp</a>();</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    </div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="comment">// Platform-specific helpers to keep network code readable</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="comment">// Platform hooks implemented by derived classes</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="classServerBase.html#aa05322ab7600e0ab49620a980693a565">  256</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classServerBase.html#aa05322ab7600e0ab49620a980693a565">initUdp</a>() = 0;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno"><a class="line" href="classServerBase.html#a1e24f15aee6f91cdead8c7beaaacb55e">  261</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classServerBase.html#a1e24f15aee6f91cdead8c7beaaacb55e">initTcp</a>() = 0;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno"><a class="line" href="classServerBase.html#a0078b44f59dcb0cbb6859f6c4ec0dc11">  265</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a0078b44f59dcb0cbb6859f6c4ec0dc11">handleIncomingTcpImpl</a>() = 0;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno"><a class="line" href="classServerBase.html#ad3ea8da541c9151171ad18b6966419b0">  269</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#ad3ea8da541c9151171ad18b6966419b0">handleIncomingDataImpl</a>() = 0;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno"><a class="line" href="classServerBase.html#a28c8b03b9e729bd7c5687229521b2dd3">  275</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a28c8b03b9e729bd7c5687229521b2dd3">sendToClientImpl</a>(<span class="keyword">const</span> sockaddr_in&amp; remote_ep, <span class="keyword">const</span> std::string&amp; msg) = 0;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno"><a class="line" href="classServerBase.html#a1af6421ba068929815c57240658a830e">  279</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a1af6421ba068929815c57240658a830e">cleanupSocketsImpl</a>() = 0;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    </div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno"><a class="line" href="classServerBase.html#aaacd8276580309c7e25f9555b56c143b">  286</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#aaacd8276580309c7e25f9555b56c143b">processInputPacket</a>(uint32_t client_id, <span class="keyword">const</span> <a class="code hl_struct" href="structInputPacket.html">InputPacket</a>&amp; pkt);</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    </div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#ab1aafcde9231f7dd99bdbf8eeef5bd78">processMessage</a>(<span class="keyword">const</span> sockaddr_in&amp; client_addr, <span class="keyword">const</span> std::string&amp; message);</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a9c468c5d66ac7152200cf7518cd14c21">sendToClient</a>(<span class="keyword">const</span> sockaddr_in&amp; client_addr, <span class="keyword">const</span> std::string&amp; message);</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    </div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a5a7eeb70028ba38ee9b29bde275e7359">broadcastToOthers</a>(<span class="keyword">const</span> sockaddr_in&amp; sender_addr, <span class="keyword">const</span> std::string&amp; message);</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    </div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a879c48945f3fbafa28c0c3f0edc6493c">broadcastToAll</a>(<span class="keyword">const</span> std::string&amp; message);</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#afbcedd88f7c4b9fb7b433f8d35e815c9">broadcastToLobby</a>(<span class="keyword">const</span> std::string&amp; lobbyCode, <span class="keyword">const</span> std::string&amp; message);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    </div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#ac668d808227ce9f3e5772f11b25e6d9c">integrateInputs</a>(<span class="keywordtype">float</span> dt);</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    </div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a1260207ea60fa05e76ad292d2a5b1897">cleanupDeadEntities</a>();</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span> </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a8dd6cc86d23474ddb9dd9b1abfd9fbef">updateGameLogic</a>();</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    </div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno"><a class="line" href="classServerBase.html#ac1941bc905ae0f55d6d85c3fd46ace10">  341</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#ac1941bc905ae0f55d6d85c3fd46ace10">sendGameState</a>();</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a28ebacdbdfd64b682b9f6d654bbbb417">endCurrentGame</a>(<span class="keyword">const</span> std::string&amp; reason);</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    </div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="comment">// cleanup moved to public</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    </div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    std::string <a class="code hl_function" href="classServerBase.html#a607fa3a23a7ac24257abe871d91579f4">getClientKey</a>(<span class="keyword">const</span> sockaddr_in&amp; client_addr) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    </div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    uint32_t <a class="code hl_function" href="classServerBase.html#a155e06ba50e6d92e91dc830bd45436d7">findClientId</a>(<span class="keyword">const</span> sockaddr_in&amp; client_addr) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno"><a class="line" href="classServerBase.html#a1f51ba3b42a056a4fdf0ee60b343e5fe">  369</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classServerBase.html#a1f51ba3b42a056a4fdf0ee60b343e5fe">hasExternalGameLoop</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span> </div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno"><a class="line" href="classServerBase.html#a96d504a9ba88d4b544b60511a1621de2">  377</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a96d504a9ba88d4b544b60511a1621de2">onGameEnded</a>(<span class="keyword">const</span> std::string&amp; code) = 0;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span> </div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> verifyGameEnded();</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span> </div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno"><a class="line" href="classServerBase.html#a09caad92770c1cdd7bb06ed0b2b7b197">  382</a></span>    std::mutex <a class="code hl_variable" href="classServerBase.html#a09caad92770c1cdd7bb06ed0b2b7b197">netMutex</a>;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="comment">/* =========================================================================</span></div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span><span class="comment">     * CONNECTION TIMEOUT MANAGEMENT</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span><span class="comment">     * ========================================================================= */</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a28d091209fa6565bac5304564ba673ed">noteClientActivity</a>(uint32_t clientId);</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a8d7b67271183b531571f4651deb7434f">removeClient</a>(uint32_t clientId);</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classServerBase.html#a8744dde8c67b4db2a84da815bc9f68b2">checkClientTimeouts</a>();</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classServerBase.html#ad0451ce8d86b8db645162e61456f908b">countActiveClientsInLobby</a>(<span class="keyword">const</span> std::string&amp; code);</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>};</div>
+</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span><span class="preprocessor">#ifndef _WIN32</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span><span class="preprocessor">    #include &quot;linux/linux.server.hpp&quot;</span></div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span><span class="preprocessor">    #include &quot;windows/windows.server.hpp&quot;</span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span> </div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span><span class="keyword">namespace </span>network {</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keyword">class </span>LinuxServer;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keyword">class </span>WindowsServer;</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>}</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span> </div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="keyword">using </span><a class="code hl_class" href="classServer.html">Server</a> = network::WindowsServer;</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keyword">using </span><a class="code hl_class" href="classServer.html">Server</a> = <a class="code hl_class" href="classnetwork_1_1LinuxServer.html">network::LinuxServer</a>;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span> </div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassServerBase_html"><div class="ttname"><a href="classServerBase.html">ServerBase</a></div><div class="ttdef"><b>Definition</b> server.hpp:73</div></div>
+<div class="ttc" id="aclassServerBase_html_a0078b44f59dcb0cbb6859f6c4ec0dc11"><div class="ttname"><a href="classServerBase.html#a0078b44f59dcb0cbb6859f6c4ec0dc11">ServerBase::handleIncomingTcpImpl</a></div><div class="ttdeci">virtual void handleIncomingTcpImpl()=0</div><div class="ttdoc">Accept and handle pending TCP connections (non-blocking loop).</div></div>
+<div class="ttc" id="aclassServerBase_html_a09caad92770c1cdd7bb06ed0b2b7b197"><div class="ttname"><a href="classServerBase.html#a09caad92770c1cdd7bb06ed0b2b7b197">ServerBase::netMutex</a></div><div class="ttdeci">std::mutex netMutex</div><div class="ttdoc">Shared mutex for protecting network/game state when accessed concurrently.</div><div class="ttdef"><b>Definition</b> server.hpp:382</div></div>
+<div class="ttc" id="aclassServerBase_html_a101c9fbf92447dcf211a640d52f4d18d"><div class="ttname"><a href="classServerBase.html#a101c9fbf92447dcf211a640d52f4d18d">ServerBase::NO_PLAYER_GRACE_SEC</a></div><div class="ttdeci">static constexpr int NO_PLAYER_GRACE_SEC</div><div class="ttdoc">Grace period after a game starts before ending due to zero players (seconds).</div><div class="ttdef"><b>Definition</b> server.hpp:120</div></div>
+<div class="ttc" id="aclassServerBase_html_a12263d4aa98aaece94f683c46af1f5af"><div class="ttname"><a href="classServerBase.html#a12263d4aa98aaece94f683c46af1f5af">ServerBase::sendBinaryGameState</a></div><div class="ttdeci">void sendBinaryGameState()</div><div class="ttdoc">Send the binary game state to all connected clients.</div><div class="ttdef"><b>Definition</b> server.cpp:276</div></div>
+<div class="ttc" id="aclassServerBase_html_a1260207ea60fa05e76ad292d2a5b1897"><div class="ttname"><a href="classServerBase.html#a1260207ea60fa05e76ad292d2a5b1897">ServerBase::cleanupDeadEntities</a></div><div class="ttdeci">void cleanupDeadEntities()</div><div class="ttdoc">Clean all entitites (enemies, projectiles).</div><div class="ttdef"><b>Definition</b> server_game.cpp:51</div></div>
+<div class="ttc" id="aclassServerBase_html_a155e06ba50e6d92e91dc830bd45436d7"><div class="ttname"><a href="classServerBase.html#a155e06ba50e6d92e91dc830bd45436d7">ServerBase::findClientId</a></div><div class="ttdeci">uint32_t findClientId(const sockaddr_in &amp;client_addr) const</div><div class="ttdoc">Find a client ID from their socket address.</div><div class="ttdef"><b>Definition</b> server_network.cpp:69</div></div>
+<div class="ttc" id="aclassServerBase_html_a16f0d08c36716b1256a007eca3d43319"><div class="ttname"><a href="classServerBase.html#a16f0d08c36716b1256a007eca3d43319">ServerBase::ServerBase</a></div><div class="ttdeci">ServerBase()</div><div class="ttdoc">Constructor - initializes the server instance.</div><div class="ttdef"><b>Definition</b> server.cpp:35</div></div>
+<div class="ttc" id="aclassServerBase_html_a1af6421ba068929815c57240658a830e"><div class="ttname"><a href="classServerBase.html#a1af6421ba068929815c57240658a830e">ServerBase::cleanupSocketsImpl</a></div><div class="ttdeci">virtual void cleanupSocketsImpl()=0</div><div class="ttdoc">Close sockets and join threads (platform implementation).</div></div>
+<div class="ttc" id="aclassServerBase_html_a1b8f4818c693a63aadbd6b99090c96a5"><div class="ttname"><a href="classServerBase.html#a1b8f4818c693a63aadbd6b99090c96a5">ServerBase::udpEnabled</a></div><div class="ttdeci">bool udpEnabled</div><div class="ttdoc">When false, the server waits for a TCP registration before processing UDP gameplay.</div><div class="ttdef"><b>Definition</b> server.hpp:203</div></div>
+<div class="ttc" id="aclassServerBase_html_a1c1e83599ad8f465dda7e75b4c4b5f2e"><div class="ttname"><a href="classServerBase.html#a1c1e83599ad8f465dda7e75b4c4b5f2e">ServerBase::enemies</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, ecs::components::Enemy &gt; enemies</div><div class="ttdoc">Map of enemy IDs to their Enemy components.</div><div class="ttdef"><b>Definition</b> server.hpp:182</div></div>
+<div class="ttc" id="aclassServerBase_html_a1e24f15aee6f91cdead8c7beaaacb55e"><div class="ttname"><a href="classServerBase.html#a1e24f15aee6f91cdead8c7beaaacb55e">ServerBase::initTcp</a></div><div class="ttdeci">virtual bool initTcp()=0</div><div class="ttdoc">Platform-specific TCP initialization (socket, setsockopt, bind+listen, non-blocking).</div></div>
+<div class="ttc" id="aclassServerBase_html_a1ef5da403450d727439f947189add330"><div class="ttname"><a href="classServerBase.html#a1ef5da403450d727439f947189add330">ServerBase::basePlayerSpeed</a></div><div class="ttdeci">float basePlayerSpeed</div><div class="ttdoc">Base movement speed for players.</div><div class="ttdef"><b>Definition</b> server.hpp:191</div></div>
+<div class="ttc" id="aclassServerBase_html_a1f51ba3b42a056a4fdf0ee60b343e5fe"><div class="ttname"><a href="classServerBase.html#a1f51ba3b42a056a4fdf0ee60b343e5fe">ServerBase::hasExternalGameLoop</a></div><div class="ttdeci">virtual bool hasExternalGameLoop() const</div><div class="ttdoc">Indicates whether a derived server handles the game loop externally (threaded).</div><div class="ttdef"><b>Definition</b> server.hpp:369</div></div>
+<div class="ttc" id="aclassServerBase_html_a28c8b03b9e729bd7c5687229521b2dd3"><div class="ttname"><a href="classServerBase.html#a28c8b03b9e729bd7c5687229521b2dd3">ServerBase::sendToClientImpl</a></div><div class="ttdeci">virtual void sendToClientImpl(const sockaddr_in &amp;remote_ep, const std::string &amp;msg)=0</div><div class="ttdoc">Send a small text message to a client over UDP (platform implementation).</div></div>
+<div class="ttc" id="aclassServerBase_html_a28d091209fa6565bac5304564ba673ed"><div class="ttname"><a href="classServerBase.html#a28d091209fa6565bac5304564ba673ed">ServerBase::noteClientActivity</a></div><div class="ttdeci">void noteClientActivity(uint32_t clientId)</div><div class="ttdoc">Record activity for a client (touch timeout).</div><div class="ttdef"><b>Definition</b> server_network.cpp:161</div></div>
+<div class="ttc" id="aclassServerBase_html_a28ebacdbdfd64b682b9f6d654bbbb417"><div class="ttname"><a href="classServerBase.html#a28ebacdbdfd64b682b9f6d654bbbb417">ServerBase::endCurrentGame</a></div><div class="ttdeci">void endCurrentGame(const std::string &amp;reason)</div><div class="ttdoc">End the currently running game session and return to lobby state.</div><div class="ttdef"><b>Definition</b> server_network.cpp:79</div></div>
+<div class="ttc" id="aclassServerBase_html_a2d374b6aaa49613f91d9ff3833160187"><div class="ttname"><a href="classServerBase.html#a2d374b6aaa49613f91d9ff3833160187">ServerBase::handleIncomingTcp</a></div><div class="ttdeci">void handleIncomingTcp()</div><div class="ttdoc">Accept and process TCP registration packets (name handshake).</div><div class="ttdef"><b>Definition</b> server.cpp:77</div></div>
+<div class="ttc" id="aclassServerBase_html_a2dd9c0a64df98865a41c0d236251d4bb"><div class="ttname"><a href="classServerBase.html#a2dd9c0a64df98865a41c0d236251d4bb">ServerBase::serializeProjectilesBinary</a></div><div class="ttdeci">void serializeProjectilesBinary(std::vector&lt; uint8_t &gt; &amp;packet)</div><div class="ttdoc">Serialize all projectiles and append to packet.</div><div class="ttdef"><b>Definition</b> server.cpp:231</div></div>
+<div class="ttc" id="aclassServerBase_html_a3ee64fc62c17d5a736a43b5ed6fbac90"><div class="ttname"><a href="classServerBase.html#a3ee64fc62c17d5a736a43b5ed6fbac90">ServerBase::players</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, ecs::components::Player &gt; players</div><div class="ttdoc">Map of player IDs to their Player components.</div><div class="ttdef"><b>Definition</b> server.hpp:179</div></div>
+<div class="ttc" id="aclassServerBase_html_a405b7e5617ecf7629349bbec28c3e351"><div class="ttname"><a href="classServerBase.html#a405b7e5617ecf7629349bbec28c3e351">ServerBase::clientLastSeen</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, std::chrono::steady_clock::time_point &gt; clientLastSeen</div><div class="ttdoc">Last time we saw activity from a given client (by id).</div><div class="ttdef"><b>Definition</b> server.hpp:176</div></div>
+<div class="ttc" id="aclassServerBase_html_a42ef77c1691dac8b6ff8c179555e0161"><div class="ttname"><a href="classServerBase.html#a42ef77c1691dac8b6ff8c179555e0161">ServerBase::TCP_PORT</a></div><div class="ttdeci">static constexpr uint16_t TCP_PORT</div><div class="ttdoc">TCP port for pre-session registration (main control channel)</div><div class="ttdef"><b>Definition</b> server.hpp:107</div></div>
+<div class="ttc" id="aclassServerBase_html_a4926d6a6ce593b800e2acfa389e50424"><div class="ttname"><a href="classServerBase.html#a4926d6a6ce593b800e2acfa389e50424">ServerBase::PORT</a></div><div class="ttdeci">static constexpr uint16_t PORT</div><div class="ttdoc">UDP listening port (0 = ephemeral, per-lobby sockets provide actual ports)</div><div class="ttdef"><b>Definition</b> server.hpp:105</div></div>
+<div class="ttc" id="aclassServerBase_html_a495e876b635198854a489cb1ed07b51f"><div class="ttname"><a href="classServerBase.html#a495e876b635198854a489cb1ed07b51f">ServerBase::serializeGameStateBinary</a></div><div class="ttdeci">std::vector&lt; uint8_t &gt; serializeGameStateBinary()</div><div class="ttdoc">Serialize the entire game state to binary format.</div><div class="ttdef"><b>Definition</b> server.cpp:145</div></div>
+<div class="ttc" id="aclassServerBase_html_a49b02465c198b6be54d23bcfe4584c40"><div class="ttname"><a href="classServerBase.html#a49b02465c198b6be54d23bcfe4584c40">ServerBase::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Main server loop - handles incoming data and game updates.</div><div class="ttdef"><b>Definition</b> server.cpp:65</div></div>
+<div class="ttc" id="aclassServerBase_html_a49d1c9c6e5a4ced8e0165bc7e3f2649c"><div class="ttname"><a href="classServerBase.html#a49d1c9c6e5a4ced8e0165bc7e3f2649c">ServerBase::lobbyByEndpoint</a></div><div class="ttdeci">std::unordered_map&lt; uint64_t, std::string &gt; lobbyByEndpoint</div><div class="ttdoc">Mapping of endpoint (ip:port packed into uint64) -&gt; lobby code (disambiguates multiple clients behind...</div><div class="ttdef"><b>Definition</b> server.hpp:225</div></div>
+<div class="ttc" id="aclassServerBase_html_a49f98b90f7f7c50edc4d24c54184ec63"><div class="ttname"><a href="classServerBase.html#a49f98b90f7f7c50edc4d24c54184ec63">ServerBase::currentGameStart</a></div><div class="ttdeci">std::chrono::steady_clock::time_point currentGameStart</div><div class="ttdoc">Timestamp of the current game start; used for zero-player grace.</div><div class="ttdef"><b>Definition</b> server.hpp:229</div></div>
+<div class="ttc" id="aclassServerBase_html_a4edefcd1107c05cfb557744a111674fe"><div class="ttname"><a href="classServerBase.html#a4edefcd1107c05cfb557744a111674fe">ServerBase::initialize</a></div><div class="ttdeci">bool initialize()</div><div class="ttdoc">Initialize the server socket and bind to port.</div><div class="ttdef"><b>Definition</b> server.cpp:53</div></div>
+<div class="ttc" id="aclassServerBase_html_a4ff1933ad9c26ea6512ba2cbfc4c9d8b"><div class="ttname"><a href="classServerBase.html#a4ff1933ad9c26ea6512ba2cbfc4c9d8b">ServerBase::lobbyByClientId</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, std::string &gt; lobbyByClientId</div><div class="ttdoc">Mapping of clientId (UDP) -&gt; lobby code; stable even if multiple clients share same IP.</div><div class="ttdef"><b>Definition</b> server.hpp:223</div></div>
+<div class="ttc" id="aclassServerBase_html_a50f2025c63d7ddda1cb70150a6187baa"><div class="ttname"><a href="classServerBase.html#a50f2025c63d7ddda1cb70150a6187baa">ServerBase::BUFFER_SIZE</a></div><div class="ttdeci">static constexpr uint32_t BUFFER_SIZE</div><div class="ttdoc">Buffer size for incoming/outgoing packets.</div><div class="ttdef"><b>Definition</b> server.hpp:113</div></div>
+<div class="ttc" id="aclassServerBase_html_a5a7eeb70028ba38ee9b29bde275e7359"><div class="ttname"><a href="classServerBase.html#a5a7eeb70028ba38ee9b29bde275e7359">ServerBase::broadcastToOthers</a></div><div class="ttdeci">void broadcastToOthers(const sockaddr_in &amp;sender_addr, const std::string &amp;message)</div><div class="ttdoc">Broadcast a message to all clients except the sender.</div><div class="ttdef"><b>Definition</b> server_network.cpp:31</div></div>
+<div class="ttc" id="aclassServerBase_html_a5fe687c369ea44801d241bdbd88b271e"><div class="ttname"><a href="classServerBase.html#a5fe687c369ea44801d241bdbd88b271e">ServerBase::pendingNamesByIp</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, std::vector&lt; std::string &gt; &gt; pendingNamesByIp</div><div class="ttdoc">Pending player names keyed by IPv4 address (network order) from TCP registration. Vector to support m...</div><div class="ttdef"><b>Definition</b> server.hpp:200</div></div>
+<div class="ttc" id="aclassServerBase_html_a607fa3a23a7ac24257abe871d91579f4"><div class="ttname"><a href="classServerBase.html#a607fa3a23a7ac24257abe871d91579f4">ServerBase::getClientKey</a></div><div class="ttdeci">std::string getClientKey(const sockaddr_in &amp;client_addr) const</div><div class="ttdoc">Generate a unique key string from client address.</div><div class="ttdef"><b>Definition</b> server_network.cpp:61</div></div>
+<div class="ttc" id="aclassServerBase_html_a630cfb5922713053f8d7ded1403cf242"><div class="ttname"><a href="classServerBase.html#a630cfb5922713053f8d7ded1403cf242">ServerBase::clients</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, sockaddr_in &gt; clients</div><div class="ttdoc">Map of client IDs to their socket addresses.</div><div class="ttdef"><b>Definition</b> server.hpp:174</div></div>
+<div class="ttc" id="aclassServerBase_html_a6e47d4bb50d3b711ca0aad2085e2b59a"><div class="ttname"><a href="classServerBase.html#a6e47d4bb50d3b711ca0aad2085e2b59a">ServerBase::enemySystem</a></div><div class="ttdeci">ecs::systems::EnemySystem enemySystem</div><div class="ttdoc">Enemy system for spawning and updating enemies.</div><div class="ttdef"><b>Definition</b> server.hpp:236</div></div>
+<div class="ttc" id="aclassServerBase_html_a70bd79462c08c8e215ae1d082fb6f687"><div class="ttname"><a href="classServerBase.html#a70bd79462c08c8e215ae1d082fb6f687">ServerBase::pendingInputs</a></div><div class="ttdeci">std::vector&lt; PlayerInputAction &gt; pendingInputs</div><div class="ttdoc">Queue of pending input actions to process.</div><div class="ttdef"><b>Definition</b> server.hpp:188</div></div>
+<div class="ttc" id="aclassServerBase_html_a74073d113331e8549a071bade664e69b"><div class="ttname"><a href="classServerBase.html#a74073d113331e8549a071bade664e69b">ServerBase::projectiles</a></div><div class="ttdeci">std::vector&lt; ecs::components::Projectile &gt; projectiles</div><div class="ttdoc">Vector of all active projectiles in the game.</div><div class="ttdef"><b>Definition</b> server.hpp:185</div></div>
+<div class="ttc" id="aclassServerBase_html_a7b5cf8f0cc623f6639d528cb0bef02aa"><div class="ttname"><a href="classServerBase.html#a7b5cf8f0cc623f6639d528cb0bef02aa">ServerBase::lastInputFlags</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, uint8_t &gt; lastInputFlags</div><div class="ttdoc">Tracks the last input flags per player to detect edge presses (e.g., weapon switch).</div><div class="ttdef"><b>Definition</b> server.hpp:194</div></div>
+<div class="ttc" id="aclassServerBase_html_a7fef0e03ad98a9b382fc9d1f22925d86"><div class="ttname"><a href="classServerBase.html#a7fef0e03ad98a9b382fc9d1f22925d86">ServerBase::POLL_TIMEOUT_MS</a></div><div class="ttdeci">static constexpr int32_t POLL_TIMEOUT_MS</div><div class="ttdoc">Polling timeout in milliseconds.</div><div class="ttdef"><b>Definition</b> server.hpp:116</div></div>
+<div class="ttc" id="aclassServerBase_html_a80e8a69e60adc0885643623f5a1a256a"><div class="ttname"><a href="classServerBase.html#a80e8a69e60adc0885643623f5a1a256a">ServerBase::lobbies</a></div><div class="ttdeci">std::unordered_map&lt; std::string, LobbyMeta &gt; lobbies</div><div class="ttdoc">All created lobbies keyed by code.</div><div class="ttdef"><b>Definition</b> server.hpp:219</div></div>
+<div class="ttc" id="aclassServerBase_html_a8744dde8c67b4db2a84da815bc9f68b2"><div class="ttname"><a href="classServerBase.html#a8744dde8c67b4db2a84da815bc9f68b2">ServerBase::checkClientTimeouts</a></div><div class="ttdeci">void checkClientTimeouts()</div><div class="ttdoc">Periodically scan and disconnect inactive clients.</div><div class="ttdef"><b>Definition</b> server_network.cpp:188</div></div>
+<div class="ttc" id="aclassServerBase_html_a879c48945f3fbafa28c0c3f0edc6493c"><div class="ttname"><a href="classServerBase.html#a879c48945f3fbafa28c0c3f0edc6493c">ServerBase::broadcastToAll</a></div><div class="ttdeci">void broadcastToAll(const std::string &amp;message)</div><div class="ttdoc">Broadcast a message to all connected clients.</div><div class="ttdef"><b>Definition</b> server_network.cpp:41</div></div>
+<div class="ttc" id="aclassServerBase_html_a8d7b67271183b531571f4651deb7434f"><div class="ttname"><a href="classServerBase.html#a8d7b67271183b531571f4651deb7434f">ServerBase::removeClient</a></div><div class="ttdeci">void removeClient(uint32_t clientId)</div><div class="ttdoc">Remove a client and clean all associated state (players, endpoint bindings).</div><div class="ttdef"><b>Definition</b> server_network.cpp:169</div></div>
+<div class="ttc" id="aclassServerBase_html_a8dd6cc86d23474ddb9dd9b1abfd9fbef"><div class="ttname"><a href="classServerBase.html#a8dd6cc86d23474ddb9dd9b1abfd9fbef">ServerBase::updateGameLogic</a></div><div class="ttdeci">void updateGameLogic()</div><div class="ttdoc">Update all game logic (enemies, projectiles, collisions).</div><div class="ttdef"><b>Definition</b> server_game.cpp:82</div></div>
+<div class="ttc" id="aclassServerBase_html_a96d504a9ba88d4b544b60511a1621de2"><div class="ttname"><a href="classServerBase.html#a96d504a9ba88d4b544b60511a1621de2">ServerBase::onGameEnded</a></div><div class="ttdeci">virtual void onGameEnded(const std::string &amp;code)=0</div><div class="ttdoc">Platform-specific hook invoked when a game ends. Should stop the game loop thread,...</div></div>
+<div class="ttc" id="aclassServerBase_html_a9c468c5d66ac7152200cf7518cd14c21"><div class="ttname"><a href="classServerBase.html#a9c468c5d66ac7152200cf7518cd14c21">ServerBase::sendToClient</a></div><div class="ttdeci">void sendToClient(const sockaddr_in &amp;client_addr, const std::string &amp;message)</div><div class="ttdoc">Send a message to a specific client.</div><div class="ttdef"><b>Definition</b> server_network.cpp:26</div></div>
+<div class="ttc" id="aclassServerBase_html_a9f968417c993564abcdf69653f8a1dcd"><div class="ttname"><a href="classServerBase.html#a9f968417c993564abcdf69653f8a1dcd">ServerBase::currentLobbyCode</a></div><div class="ttdeci">std::string currentLobbyCode</div><div class="ttdoc">Currently started lobby code (only one active game at a time).</div><div class="ttdef"><b>Definition</b> server.hpp:227</div></div>
+<div class="ttc" id="aclassServerBase_html_aa05322ab7600e0ab49620a980693a565"><div class="ttname"><a href="classServerBase.html#aa05322ab7600e0ab49620a980693a565">ServerBase::initUdp</a></div><div class="ttdeci">virtual bool initUdp()=0</div><div class="ttdoc">Platform-specific UDP initialization (socket, setsockopt, bind, non-blocking).</div></div>
+<div class="ttc" id="aclassServerBase_html_aaacd8276580309c7e25f9555b56c143b"><div class="ttname"><a href="classServerBase.html#aaacd8276580309c7e25f9555b56c143b">ServerBase::processInputPacket</a></div><div class="ttdeci">void processInputPacket(uint32_t client_id, const InputPacket &amp;pkt)</div><div class="ttdoc">Process an input packet from a specific client.</div></div>
+<div class="ttc" id="aclassServerBase_html_ab1aafcde9231f7dd99bdbf8eeef5bd78"><div class="ttname"><a href="classServerBase.html#ab1aafcde9231f7dd99bdbf8eeef5bd78">ServerBase::processMessage</a></div><div class="ttdeci">void processMessage(const sockaddr_in &amp;client_addr, const std::string &amp;message)</div><div class="ttdoc">Process a text message from a client.</div><div class="ttdef"><b>Definition</b> server_game.cpp:160</div></div>
+<div class="ttc" id="aclassServerBase_html_ab8fe00d1fbc8115a1750db1c891047d7"><div class="ttname"><a href="classServerBase.html#ab8fe00d1fbc8115a1750db1c891047d7">ServerBase::MAX_CLIENTS</a></div><div class="ttdeci">static constexpr uint32_t MAX_CLIENTS</div><div class="ttdoc">Maximum number of concurrent clients.</div><div class="ttdef"><b>Definition</b> server.hpp:110</div></div>
+<div class="ttc" id="aclassServerBase_html_ac0fdbccdf9c0c058ab54e3d8745f366a"><div class="ttname"><a href="classServerBase.html#ac0fdbccdf9c0c058ab54e3d8745f366a">ServerBase::serializePlayer</a></div><div class="ttdeci">std::vector&lt; uint8_t &gt; serializePlayer(const ecs::components::Player &amp;player)</div><div class="ttdoc">Serialize a player component to binary format.</div><div class="ttdef"><b>Definition</b> server.cpp:105</div></div>
+<div class="ttc" id="aclassServerBase_html_ac12b0b563ef0179355a945165cf96a2b"><div class="ttname"><a href="classServerBase.html#ac12b0b563ef0179355a945165cf96a2b">ServerBase::handleIncomingData</a></div><div class="ttdeci">void handleIncomingData()</div><div class="ttdoc">Handle incoming UDP data from clients.</div><div class="ttdef"><b>Definition</b> server_network.cpp:21</div></div>
+<div class="ttc" id="aclassServerBase_html_ac1941bc905ae0f55d6d85c3fd46ace10"><div class="ttname"><a href="classServerBase.html#ac1941bc905ae0f55d6d85c3fd46ace10">ServerBase::sendGameState</a></div><div class="ttdeci">void sendGameState()</div><div class="ttdoc">Send current game state to all clients.</div></div>
+<div class="ttc" id="aclassServerBase_html_ac4e3c5c5d42b4282be6b9e1b4bea7c2e"><div class="ttname"><a href="classServerBase.html#ac4e3c5c5d42b4282be6b9e1b4bea7c2e">ServerBase::socket</a></div><div class="ttdeci">int socket</div><div class="ttdoc">Unix socket file descriptor.</div><div class="ttdef"><b>Definition</b> server.hpp:136</div></div>
+<div class="ttc" id="aclassServerBase_html_ac668d808227ce9f3e5772f11b25e6d9c"><div class="ttname"><a href="classServerBase.html#ac668d808227ce9f3e5772f11b25e6d9c">ServerBase::integrateInputs</a></div><div class="ttdeci">void integrateInputs(float dt)</div><div class="ttdoc">Apply all pending inputs to their respective players.</div><div class="ttdef"><b>Definition</b> server_game.cpp:23</div></div>
+<div class="ttc" id="aclassServerBase_html_ad0451ce8d86b8db645162e61456f908b"><div class="ttname"><a href="classServerBase.html#ad0451ce8d86b8db645162e61456f908b">ServerBase::countActiveClientsInLobby</a></div><div class="ttdeci">size_t countActiveClientsInLobby(const std::string &amp;code)</div><div class="ttdoc">Count connected, non-timed-out clients in a given lobby.</div><div class="ttdef"><b>Definition</b> server_network.cpp:140</div></div>
+<div class="ttc" id="aclassServerBase_html_ad3ea8da541c9151171ad18b6966419b0"><div class="ttname"><a href="classServerBase.html#ad3ea8da541c9151171ad18b6966419b0">ServerBase::handleIncomingDataImpl</a></div><div class="ttdeci">virtual void handleIncomingDataImpl()=0</div><div class="ttdoc">Receive and handle pending UDP datagrams (non-blocking loop).</div></div>
+<div class="ttc" id="aclassServerBase_html_ad7cac512fa6bd7b3c27b82b4093947ab"><div class="ttname"><a href="classServerBase.html#ad7cac512fa6bd7b3c27b82b4093947ab">ServerBase::tcpSocket</a></div><div class="ttdeci">int tcpSocket</div><div class="ttdoc">TCP socket for registration.</div><div class="ttdef"><b>Definition</b> server.hpp:138</div></div>
+<div class="ttc" id="aclassServerBase_html_ae30dad09d45c702614abd43426b49060"><div class="ttname"><a href="classServerBase.html#ae30dad09d45c702614abd43426b49060">ServerBase::~ServerBase</a></div><div class="ttdeci">virtual ~ServerBase()</div><div class="ttdoc">Destructor - cleans up resources and closes connections.</div><div class="ttdef"><b>Definition</b> server.cpp:50</div></div>
+<div class="ttc" id="aclassServerBase_html_af8c830ffd9df827d5ecbf10744789027"><div class="ttname"><a href="classServerBase.html#af8c830ffd9df827d5ecbf10744789027">ServerBase::CLIENT_TIMEOUT_SEC</a></div><div class="ttdeci">static constexpr int CLIENT_TIMEOUT_SEC</div><div class="ttdoc">Client inactivity timeout (seconds). If no packets in this window, client is considered disconnected.</div><div class="ttdef"><b>Definition</b> server.hpp:118</div></div>
+<div class="ttc" id="aclassServerBase_html_afbcedd88f7c4b9fb7b433f8d35e815c9"><div class="ttname"><a href="classServerBase.html#afbcedd88f7c4b9fb7b433f8d35e815c9">ServerBase::broadcastToLobby</a></div><div class="ttdeci">void broadcastToLobby(const std::string &amp;lobbyCode, const std::string &amp;message)</div><div class="ttdoc">Broadcast a message to all clients within a specific lobby.</div><div class="ttdef"><b>Definition</b> server_network.cpp:47</div></div>
+<div class="ttc" id="aclassServerBase_html_afd1c6b825448174e0726d8444a80af4a"><div class="ttname"><a href="classServerBase.html#afd1c6b825448174e0726d8444a80af4a">ServerBase::lobbyByIp</a></div><div class="ttdeci">std::unordered_map&lt; uint32_t, std::string &gt; lobbyByIp</div><div class="ttdoc">Mapping of client IP -&gt; lobby code they created or joined.</div><div class="ttdef"><b>Definition</b> server.hpp:221</div></div>
+<div class="ttc" id="aclassServer_html"><div class="ttname"><a href="classServer.html">Server</a></div><div class="ttdoc">Main server class for managing multiplayer game sessions.</div></div>
+<div class="ttc" id="aclassecs_1_1systems_1_1EnemySystem_html"><div class="ttname"><a href="classecs_1_1systems_1_1EnemySystem.html">ecs::systems::EnemySystem</a></div><div class="ttdef"><b>Definition</b> enemy.system.hpp:42</div></div>
+<div class="ttc" id="aclassnetwork_1_1LinuxServer_html"><div class="ttname"><a href="classnetwork_1_1LinuxServer.html">network::LinuxServer</a></div><div class="ttdef"><b>Definition</b> linux.server.hpp:14</div></div>
+<div class="ttc" id="astructInputPacket_html"><div class="ttname"><a href="structInputPacket.html">InputPacket</a></div><div class="ttdef"><b>Definition</b> inputs_checking.hpp:32</div></div>
+<div class="ttc" id="astructServerBase_1_1LobbyMeta_html"><div class="ttname"><a href="structServerBase_1_1LobbyMeta.html">ServerBase::LobbyMeta</a></div><div class="ttdef"><b>Definition</b> server.hpp:208</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Player_html"><div class="ttname"><a href="structecs_1_1components_1_1Player.html">ecs::components::Player</a></div><div class="ttdoc">PLAYER COMPONENT.</div><div class="ttdef"><b>Definition</b> player.component.hpp:14</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

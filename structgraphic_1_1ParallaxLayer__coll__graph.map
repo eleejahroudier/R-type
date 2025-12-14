@@ -1,0 +1,5 @@
+<map id="graphic::ParallaxLayer" name="graphic::ParallaxLayer">
+<area shape="rect" id="Node000001" title="Represents a scrolling background layer with parallax effect." alt="" coords="5,93,172,119"/>
+<area shape="rect" id="Node000002" href="$structgraphic_1_1Texture.html" title="Wrapper structure for an SDL texture with its dimensions." alt="" coords="25,5,152,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,45,91,93,86,93,86,45"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="client/ecs/entity/registry.hpp" name="client/ecs/entity/registry.hpp">
+<area shape="rect" id="Node000001" title="Entity registry storing game components by entity ID." alt="" coords="81,5,287,31"/>
+<area shape="rect" id="Node000002" href="$decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="91,79,277,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,44,187,79,181,79,181,44"/>
+<area shape="rect" id="Node000003" href="$client_2ecs_2system_2player_2player_8system_8hpp.html" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="5,167,187,207"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="133,38,103,55,81,80,74,101,75,124,89,166,83,167,70,125,69,101,76,77,100,51,130,34"/>
+<area shape="rect" id="Node000005" href="$graphical_8hpp_source.html" title=" " alt="" coords="167,328,313,368"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="238,34,268,51,292,77,315,130,320,154,320,177,311,224,293,281,279,307,262,329,258,326,275,305,288,279,306,223,315,176,315,154,310,132,287,80,264,55,235,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,130,110,168,106,165,145,126"/>
+<area shape="rect" id="Node000004" href="$client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="55,255,278,280"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="197,131,204,168,201,207,191,234,177,256,173,253,186,232,196,206,198,168,192,132"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="132,155,170,117,174,121,135,159"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="124,215,158,253,154,256,120,219"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="189,288,224,326,220,330,185,292"/>
+<area shape="rect" id="Node000006" href="$graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="167,416,313,456"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="243,382,243,416,237,416,237,382"/>
+</map>

@@ -1,0 +1,782 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence de la structure ecs::entity</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>ecs</b></li><li class="navelem"><a class="el" href="structecs_1_1entity.html">entity</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Fonctions membres publiques</a> &#124;
+<a href="#pub-attribs">Attributs publics</a> &#124;
+<a href="structecs_1_1entity-members.html">Liste de tous les membres</a>  </div>
+  <div class="headertitle"><div class="title">Référence de la structure ecs::entity</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Aggregates component storages for entities.  
+ <a href="structecs_1_1entity.html#details">Plus de détails...</a></p>
+
+<p><code>#include &lt;<a class="el" href="registry_8hpp_source.html">registry.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a5959f08ca04fd9a2895d71f3f585d5d5" id="r_a5959f08ca04fd9a2895d71f3f585d5d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a5959f08ca04fd9a2895d71f3f585d5d5">upsert</a> (const <a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a> &amp;c)</td></tr>
+<tr class="memdesc:a5959f08ca04fd9a2895d71f3f585d5d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert or update a Player component for its entityId.  <br /></td></tr>
+<tr class="separator:a5959f08ca04fd9a2895d71f3f585d5d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7a08a304a27339a08b5c29fd2aaaf3e" id="r_ad7a08a304a27339a08b5c29fd2aaaf3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#ad7a08a304a27339a08b5c29fd2aaaf3e">upsert</a> (const <a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a> &amp;c)</td></tr>
+<tr class="memdesc:ad7a08a304a27339a08b5c29fd2aaaf3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert or update an Enemy component for its entityId.  <br /></td></tr>
+<tr class="separator:ad7a08a304a27339a08b5c29fd2aaaf3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa37eea346f30bfb995c727b4f199542e" id="r_aa37eea346f30bfb995c727b4f199542e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#aa37eea346f30bfb995c727b4f199542e">upsert</a> (const <a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a> &amp;c)</td></tr>
+<tr class="memdesc:aa37eea346f30bfb995c727b4f199542e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert or update a Projectile component for its entityId.  <br /></td></tr>
+<tr class="separator:aa37eea346f30bfb995c727b4f199542e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf362247ccd88c9c27fc40accca72afa" id="r_aaf362247ccd88c9c27fc40accca72afa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#aaf362247ccd88c9c27fc40accca72afa">upsert</a> (const <a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a> &amp;c)</td></tr>
+<tr class="memdesc:aaf362247ccd88c9c27fc40accca72afa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert or update a Sprite component for its entityId.  <br /></td></tr>
+<tr class="separator:aaf362247ccd88c9c27fc40accca72afa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ae1036e3b2ff5973b959f338f8c9f2c" id="r_a4ae1036e3b2ff5973b959f338f8c9f2c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a4ae1036e3b2ff5973b959f338f8c9f2c">upsert</a> (const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a> &gt; &amp;list)</td></tr>
+<tr class="memdesc:a4ae1036e3b2ff5973b959f338f8c9f2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upsert a batch of Player components.  <br /></td></tr>
+<tr class="separator:a4ae1036e3b2ff5973b959f338f8c9f2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af542fd006735e292e499cee165f9947a" id="r_af542fd006735e292e499cee165f9947a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#af542fd006735e292e499cee165f9947a">upsert</a> (const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a> &gt; &amp;list)</td></tr>
+<tr class="memdesc:af542fd006735e292e499cee165f9947a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upsert a batch of Enemy components.  <br /></td></tr>
+<tr class="separator:af542fd006735e292e499cee165f9947a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ebf4843979ad04ea42d46e800bbc76d" id="r_a5ebf4843979ad04ea42d46e800bbc76d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a5ebf4843979ad04ea42d46e800bbc76d">upsert</a> (const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a> &gt; &amp;list)</td></tr>
+<tr class="memdesc:a5ebf4843979ad04ea42d46e800bbc76d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upsert a batch of Projectile components.  <br /></td></tr>
+<tr class="separator:a5ebf4843979ad04ea42d46e800bbc76d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fe9a5e3213b77a3321c2b23c1deaffe" id="r_a9fe9a5e3213b77a3321c2b23c1deaffe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a9fe9a5e3213b77a3321c2b23c1deaffe">upsert</a> (const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a> &gt; &amp;list)</td></tr>
+<tr class="memdesc:a9fe9a5e3213b77a3321c2b23c1deaffe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upsert a batch of Sprite components.  <br /></td></tr>
+<tr class="separator:a9fe9a5e3213b77a3321c2b23c1deaffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd86fcc2a7cf11d1200fce81d4ed3c6a" id="r_abd86fcc2a7cf11d1200fce81d4ed3c6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#abd86fcc2a7cf11d1200fce81d4ed3c6a">removePlayer</a> (uint32_t id)</td></tr>
+<tr class="memdesc:abd86fcc2a7cf11d1200fce81d4ed3c6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a Player component by entity ID.  <br /></td></tr>
+<tr class="separator:abd86fcc2a7cf11d1200fce81d4ed3c6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70adf044c88f1db926d22661c680f637" id="r_a70adf044c88f1db926d22661c680f637"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a70adf044c88f1db926d22661c680f637">removeEnemy</a> (uint32_t id)</td></tr>
+<tr class="memdesc:a70adf044c88f1db926d22661c680f637"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove an Enemy component by entity ID.  <br /></td></tr>
+<tr class="separator:a70adf044c88f1db926d22661c680f637"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a337f48e4268b7b81b3702f6e0e720544" id="r_a337f48e4268b7b81b3702f6e0e720544"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a337f48e4268b7b81b3702f6e0e720544">removeProjectile</a> (uint32_t id)</td></tr>
+<tr class="memdesc:a337f48e4268b7b81b3702f6e0e720544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a Projectile component by entity ID.  <br /></td></tr>
+<tr class="separator:a337f48e4268b7b81b3702f6e0e720544"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1396f2c5782b5599f544ba1b099c9161" id="r_a1396f2c5782b5599f544ba1b099c9161"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a1396f2c5782b5599f544ba1b099c9161">removeSprite</a> (uint32_t id)</td></tr>
+<tr class="memdesc:a1396f2c5782b5599f544ba1b099c9161"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a Sprite component by entity ID.  <br /></td></tr>
+<tr class="separator:a1396f2c5782b5599f544ba1b099c9161"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a369cab50e45467b034b00a3b965eacd2" id="r_a369cab50e45467b034b00a3b965eacd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a369cab50e45467b034b00a3b965eacd2">getPlayer</a> (uint32_t id)</td></tr>
+<tr class="memdesc:a369cab50e45467b034b00a3b965eacd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a Player component by entity ID.  <br /></td></tr>
+<tr class="separator:a369cab50e45467b034b00a3b965eacd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5668422ddcaa06bc953138910fbf0765" id="r_a5668422ddcaa06bc953138910fbf0765"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a5668422ddcaa06bc953138910fbf0765">getEnemy</a> (uint32_t id)</td></tr>
+<tr class="memdesc:a5668422ddcaa06bc953138910fbf0765"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get an Enemy component by entity ID.  <br /></td></tr>
+<tr class="separator:a5668422ddcaa06bc953138910fbf0765"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7b561efa6232aa033e7cc5f63df8cf7" id="r_ab7b561efa6232aa033e7cc5f63df8cf7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#ab7b561efa6232aa033e7cc5f63df8cf7">getProjectile</a> (uint32_t id)</td></tr>
+<tr class="memdesc:ab7b561efa6232aa033e7cc5f63df8cf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a Projectile component by entity ID.  <br /></td></tr>
+<tr class="separator:ab7b561efa6232aa033e7cc5f63df8cf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a569d033baae4b5f6ec66e28451439742" id="r_a569d033baae4b5f6ec66e28451439742"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a569d033baae4b5f6ec66e28451439742">getSprite</a> (uint32_t id)</td></tr>
+<tr class="memdesc:a569d033baae4b5f6ec66e28451439742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a Sprite component by entity ID.  <br /></td></tr>
+<tr class="separator:a569d033baae4b5f6ec66e28451439742"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a679190484ff5472204d31445f780ce29" id="r_a679190484ff5472204d31445f780ce29"><td class="memItemLeft" align="right" valign="top"><a id="a679190484ff5472204d31445f780ce29" name="a679190484ff5472204d31445f780ce29"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
+<tr class="memdesc:a679190484ff5472204d31445f780ce29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear all component storages (players, enemies, projectiles, sprites). <br /></td></tr>
+<tr class="separator:a679190484ff5472204d31445f780ce29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefd308e8d5b359057e4bf2d73424fe6b" id="r_aefd308e8d5b359057e4bf2d73424fe6b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#aefd308e8d5b359057e4bf2d73424fe6b">renderPlayers</a> (SDL_Renderer *renderer, SDL_Texture *texture, int scale=1) const</td></tr>
+<tr class="memdesc:aefd308e8d5b359057e4bf2d73424fe6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render players using a given SDL texture (or colored rects if null).  <br /></td></tr>
+<tr class="separator:aefd308e8d5b359057e4bf2d73424fe6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98feecc888948bfc669e76401994249d" id="r_a98feecc888948bfc669e76401994249d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a98feecc888948bfc669e76401994249d">renderEnemies</a> (SDL_Renderer *renderer, int scale=1) const</td></tr>
+<tr class="memdesc:a98feecc888948bfc669e76401994249d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render enemies as colored rectangles for debugging.  <br /></td></tr>
+<tr class="separator:a98feecc888948bfc669e76401994249d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8eb7faba3c5edbbcbbfc64e904b2ec78" id="r_a8eb7faba3c5edbbcbbfc64e904b2ec78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a8eb7faba3c5edbbcbbfc64e904b2ec78">renderProjectiles</a> (SDL_Renderer *renderer, int scale=1) const</td></tr>
+<tr class="memdesc:a8eb7faba3c5edbbcbbfc64e904b2ec78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render projectiles as colored rectangles for debugging.  <br /></td></tr>
+<tr class="separator:a8eb7faba3c5edbbcbbfc64e904b2ec78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Attributs publics</h2></td></tr>
+<tr class="memitem:a37a14233feec1572110dbb49b2f6e101" id="r_a37a14233feec1572110dbb49b2f6e101"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a37a14233feec1572110dbb49b2f6e101">players</a></td></tr>
+<tr class="separator:a37a14233feec1572110dbb49b2f6e101"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51fc8d8f1fc741e30d9c0e1d82cef870" id="r_a51fc8d8f1fc741e30d9c0e1d82cef870"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a51fc8d8f1fc741e30d9c0e1d82cef870">enemies</a></td></tr>
+<tr class="separator:a51fc8d8f1fc741e30d9c0e1d82cef870"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a730a45099e792c59860f90c1830003b8" id="r_a730a45099e792c59860f90c1830003b8"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#a730a45099e792c59860f90c1830003b8">projectiles</a></td></tr>
+<tr class="separator:a730a45099e792c59860f90c1830003b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9b8aee1289869599af0ad815a16da3b" id="r_af9b8aee1289869599af0ad815a16da3b"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structecs_1_1entity.html#af9b8aee1289869599af0ad815a16da3b">sprites</a></td></tr>
+<tr class="separator:af9b8aee1289869599af0ad815a16da3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2caf43df15aebf32901a73c676184a01" id="r_a2caf43df15aebf32901a73c676184a01"><td class="memItemLeft" align="right" valign="top"><a id="a2caf43df15aebf32901a73c676184a01" name="a2caf43df15aebf32901a73c676184a01"></a>
+std::function&lt; void(uint32_t)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>onEnemyRemoved</b> {}</td></tr>
+<tr class="memdesc:a2caf43df15aebf32901a73c676184a01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional callback invoked when an enemy is removed. Signature: void(uint32_t entityId) <br /></td></tr>
+<tr class="separator:a2caf43df15aebf32901a73c676184a01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Aggregates component storages for entities. </p>
+<p>Each component type is stored in a dedicated unordered_map keyed by the entity ID. Methods follow an insert-or-update semantics (upsert) and provide basic retrieval/removal utilities. </p>
+</div><h2 class="groupheader">Documentation des fonctions membres</h2>
+<a id="a5668422ddcaa06bc953138910fbf0765" name="a5668422ddcaa06bc953138910fbf0765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5668422ddcaa06bc953138910fbf0765">&#9670;&#160;</a></span>getEnemy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structecs_1_1components_1_1Enemy.html">ecs::components::Enemy</a> * ecs::entity::getEnemy </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get an Enemy component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Pointer to Enemy component or nullptr if not found. </dd></dl>
+
+</div>
+</div>
+<a id="a369cab50e45467b034b00a3b965eacd2" name="a369cab50e45467b034b00a3b965eacd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a369cab50e45467b034b00a3b965eacd2">&#9670;&#160;</a></span>getPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> * ecs::entity::getPlayer </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get a Player component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Pointer to Player component or nullptr if not found. </dd></dl>
+
+</div>
+</div>
+<a id="ab7b561efa6232aa033e7cc5f63df8cf7" name="ab7b561efa6232aa033e7cc5f63df8cf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7b561efa6232aa033e7cc5f63df8cf7">&#9670;&#160;</a></span>getProjectile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> * ecs::entity::getProjectile </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get a Projectile component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Pointer to Projectile component or nullptr if not found. </dd></dl>
+
+</div>
+</div>
+<a id="a569d033baae4b5f6ec66e28451439742" name="a569d033baae4b5f6ec66e28451439742"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a569d033baae4b5f6ec66e28451439742">&#9670;&#160;</a></span>getSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structecs_1_1components_1_1Sprite.html">ecs::components::Sprite</a> * ecs::entity::getSprite </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get a Sprite component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Pointer to Sprite component or nullptr if not found. </dd></dl>
+
+</div>
+</div>
+<a id="a70adf044c88f1db926d22661c680f637" name="a70adf044c88f1db926d22661c680f637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70adf044c88f1db926d22661c680f637">&#9670;&#160;</a></span>removeEnemy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::removeEnemy </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove an Enemy component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abd86fcc2a7cf11d1200fce81d4ed3c6a" name="abd86fcc2a7cf11d1200fce81d4ed3c6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd86fcc2a7cf11d1200fce81d4ed3c6a">&#9670;&#160;</a></span>removePlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::removePlayer </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove a Player component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a337f48e4268b7b81b3702f6e0e720544" name="a337f48e4268b7b81b3702f6e0e720544"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a337f48e4268b7b81b3702f6e0e720544">&#9670;&#160;</a></span>removeProjectile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::removeProjectile </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove a Projectile component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1396f2c5782b5599f544ba1b099c9161" name="a1396f2c5782b5599f544ba1b099c9161"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1396f2c5782b5599f544ba1b099c9161">&#9670;&#160;</a></span>removeSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::removeSprite </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove a Sprite component by entity ID. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Entity identifier. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a98feecc888948bfc669e76401994249d" name="a98feecc888948bfc669e76401994249d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98feecc888948bfc669e76401994249d">&#9670;&#160;</a></span>renderEnemies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::renderEnemies </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Renderer *&#160;</td>
+          <td class="paramname"><em>renderer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>scale</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Render enemies as colored rectangles for debugging. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">renderer</td><td>SDL renderer. </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale factor for primitive rendering (&gt;=1). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aefd308e8d5b359057e4bf2d73424fe6b" name="aefd308e8d5b359057e4bf2d73424fe6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefd308e8d5b359057e4bf2d73424fe6b">&#9670;&#160;</a></span>renderPlayers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::renderPlayers </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Renderer *&#160;</td>
+          <td class="paramname"><em>renderer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_Texture *&#160;</td>
+          <td class="paramname"><em>texture</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>scale</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Render players using a given SDL texture (or colored rects if null). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">renderer</td><td>SDL renderer. </td></tr>
+    <tr><td class="paramname">texture</td><td>Optional SDL texture to draw for each player. </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale factor for primitive rendering (&gt;=1). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8eb7faba3c5edbbcbbfc64e904b2ec78" name="a8eb7faba3c5edbbcbbfc64e904b2ec78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8eb7faba3c5edbbcbbfc64e904b2ec78">&#9670;&#160;</a></span>renderProjectiles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::renderProjectiles </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Renderer *&#160;</td>
+          <td class="paramname"><em>renderer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>scale</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Render projectiles as colored rectangles for debugging. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">renderer</td><td>SDL renderer. </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale factor for primitive rendering (&gt;=1). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad7a08a304a27339a08b5c29fd2aaaf3e" name="ad7a08a304a27339a08b5c29fd2aaaf3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7a08a304a27339a08b5c29fd2aaaf3e">&#9670;&#160;</a></span>upsert() <span class="overload">[1/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a> &amp;&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert or update an Enemy component for its entityId. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Enemy component to upsert. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5959f08ca04fd9a2895d71f3f585d5d5" name="a5959f08ca04fd9a2895d71f3f585d5d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5959f08ca04fd9a2895d71f3f585d5d5">&#9670;&#160;</a></span>upsert() <span class="overload">[2/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a> &amp;&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert or update a Player component for its entityId. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Player component to upsert. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa37eea346f30bfb995c727b4f199542e" name="aa37eea346f30bfb995c727b4f199542e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa37eea346f30bfb995c727b4f199542e">&#9670;&#160;</a></span>upsert() <span class="overload">[3/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a> &amp;&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert or update a Projectile component for its entityId. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Projectile component to upsert. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaf362247ccd88c9c27fc40accca72afa" name="aaf362247ccd88c9c27fc40accca72afa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf362247ccd88c9c27fc40accca72afa">&#9670;&#160;</a></span>upsert() <span class="overload">[4/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a> &amp;&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert or update a Sprite component for its entityId. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Sprite component to upsert. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af542fd006735e292e499cee165f9947a" name="af542fd006735e292e499cee165f9947a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af542fd006735e292e499cee165f9947a">&#9670;&#160;</a></span>upsert() <span class="overload">[5/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>list</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upsert a batch of Enemy components. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">list</td><td>Vector of Enemy components. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4ae1036e3b2ff5973b959f338f8c9f2c" name="a4ae1036e3b2ff5973b959f338f8c9f2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ae1036e3b2ff5973b959f338f8c9f2c">&#9670;&#160;</a></span>upsert() <span class="overload">[6/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>list</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upsert a batch of Player components. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">list</td><td>Vector of Player components. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5ebf4843979ad04ea42d46e800bbc76d" name="a5ebf4843979ad04ea42d46e800bbc76d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ebf4843979ad04ea42d46e800bbc76d">&#9670;&#160;</a></span>upsert() <span class="overload">[7/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>list</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upsert a batch of Projectile components. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">list</td><td>Vector of Projectile components. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9fe9a5e3213b77a3321c2b23c1deaffe" name="a9fe9a5e3213b77a3321c2b23c1deaffe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fe9a5e3213b77a3321c2b23c1deaffe">&#9670;&#160;</a></span>upsert() <span class="overload">[8/8]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::entity::upsert </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>list</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upsert a batch of Sprite components. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">list</td><td>Vector of Sprite components. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Documentation des données membres</h2>
+<a id="a51fc8d8f1fc741e30d9c0e1d82cef870" name="a51fc8d8f1fc741e30d9c0e1d82cef870"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51fc8d8f1fc741e30d9c0e1d82cef870">&#9670;&#160;</a></span>enemies</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">components::Enemy</a>&gt; ecs::entity::enemies</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enemy components, indexed by entity ID. </p>
+
+</div>
+</div>
+<a id="a37a14233feec1572110dbb49b2f6e101" name="a37a14233feec1572110dbb49b2f6e101"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37a14233feec1572110dbb49b2f6e101">&#9670;&#160;</a></span>players</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">components::Player</a>&gt; ecs::entity::players</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Player components, indexed by entity ID. </p>
+
+</div>
+</div>
+<a id="a730a45099e792c59860f90c1830003b8" name="a730a45099e792c59860f90c1830003b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a730a45099e792c59860f90c1830003b8">&#9670;&#160;</a></span>projectiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;uint32_t, <a class="el" href="structecs_1_1components_1_1Projectile.html">components::Projectile</a>&gt; ecs::entity::projectiles</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Projectile components, indexed by entity ID. </p>
+
+</div>
+</div>
+<a id="af9b8aee1289869599af0ad815a16da3b" name="af9b8aee1289869599af0ad815a16da3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9b8aee1289869599af0ad815a16da3b">&#9670;&#160;</a></span>sprites</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;uint32_t, <a class="el" href="structecs_1_1components_1_1Sprite.html">components::Sprite</a>&gt; ecs::entity::sprites</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sprite components, indexed by entity ID. </p>
+
+</div>
+</div>
+<hr/>La documentation de cette structure a été générée à partir des fichiers suivants :<ul>
+<li>client/ecs/entity/<a class="el" href="registry_8hpp_source.html">registry.hpp</a></li>
+<li>client/ecs/entity/<b>registry.cpp</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

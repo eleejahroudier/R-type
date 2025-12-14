@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de client/src/network/network.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_b565d458ba0ce2faccd0ea2cd60c04eb.html">src</a></li><li class="navelem"><a class="el" href="dir_38b42b5e1407d0c78bf80351437b8eb7.html">network</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">network.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="network_8hpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;map&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">    #ifndef NOMINMAX</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">    #define NOMINMAX</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">    #endif</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">    #include &lt;winsock2.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">    #include &lt;ws2tcpip.h&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">    #include &lt;sys/types.h&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">    #include &lt;sys/socket.h&gt;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">    #include &lt;netinet/in.h&gt;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">    #include &lt;arpa/inet.h&gt;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">    #include &lt;fcntl.h&gt;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">    #include &lt;unistd.h&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">    #include &lt;errno.h&gt;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">namespace </span>network {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classnetwork_1_1Client.html">   45</a></span>    <span class="keyword">class </span><a class="code hl_class" href="classnetwork_1_1Client.html">Client</a> {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            <a class="code hl_class" href="classnetwork_1_1Client.html">Client</a>();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#af9478efde29d5524f3326dc6cd3b5f24">init</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a842b4997bb42cf8d14095c0c831650da">close</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#ac3238bc043b2a135ccdd8d221aca6a17">register_client</a>(<span class="keyword">const</span> std::string &amp;ip, <span class="keywordtype">int</span> port);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a79be13789ef171cde29bf756e34e7c05">tcp_register_name</a>(<span class="keyword">const</span> std::string &amp;name);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a2eff330402bc430af6e5832c05bf06b4">tcp_create_game</a>(<span class="keyword">const</span> std::string &amp;name, std::string &amp;outCode, uint16_t &amp;outUdpPort);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a6996e7aa5d9c3976599a6e0f16d02449">tcp_join_game</a>(<span class="keyword">const</span> std::string &amp;code, <span class="keyword">const</span> std::string &amp;name, uint16_t &amp;outUdpPort);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a7ec6a07ab1afa1d2c536b1ea0e2d818e">tcp_start_game</a>(<span class="keyword">const</span> std::string&amp; code);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordtype">void</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a8e1ac9722297889bdcdfd1a2d9bd6883">send_test</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            <span class="keywordtype">void</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a63f8ebb0c0a11424556e405a6ca84e64">send_text</a>(<span class="keyword">const</span> std::string&amp; msg);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            <span class="keywordtype">void</span> <a class="code hl_function" href="classnetwork_1_1Client.html#ae8545e822367de7dd039bd5484ded977">send_inputs</a>(uint8_t flags, uint16_t timestamp);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordtype">int</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a4313da7691f63a634170282cd3024e32">get_data</a>();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            <span class="comment">/* GETTERS &amp; SETTERS */</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            uint8_t *<a class="code hl_function" href="classnetwork_1_1Client.html#aa360b4e5c422a7084af3addfb226d74d">getBuffer</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            <span class="keywordtype">void</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a963f0e47eadba9f511096f2a98b9e0fd">setPlayerName</a>(<span class="keyword">const</span> std::string &amp;name);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            <span class="keywordtype">void</span> <a class="code hl_function" href="classnetwork_1_1Client.html#a2ef5064e99fbe32ead040079a1b61b51">setServerUdpPort</a>(uint16_t port);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="preprocessor">        #ifdef _WIN32</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            SOCKET _socket = INVALID_SOCKET;   </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="keywordtype">bool</span> _wsaStarted = <span class="keyword">false</span>;          </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="preprocessor">        #else</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            <span class="keywordtype">int</span> _socket = -1;                  </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="preprocessor">        #endif</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            <span class="keywordtype">int</span> _port = 0;                     </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            <span class="keywordtype">int</span> _tcpPort = 0;                  </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>            std::string _ip;                   </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            std::string _playerName;           </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            <span class="keyword">struct </span>sockaddr_in _serverAddr{};  </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            uint8_t _buffer[1024]{};           </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    };</div>
+</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>}</div>
+<div class="ttc" id="aclassnetwork_1_1Client_html"><div class="ttname"><a href="classnetwork_1_1Client.html">network::Client</a></div><div class="ttdoc">Handle Client data transmission and reception from the server.</div><div class="ttdef"><b>Definition</b> network.hpp:45</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a2ef5064e99fbe32ead040079a1b61b51"><div class="ttname"><a href="classnetwork_1_1Client.html#a2ef5064e99fbe32ead040079a1b61b51">network::Client::setServerUdpPort</a></div><div class="ttdeci">void setServerUdpPort(uint16_t port)</div><div class="ttdoc">Update the server UDP port after TCP lobby negotiation.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:344</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a2eff330402bc430af6e5832c05bf06b4"><div class="ttname"><a href="classnetwork_1_1Client.html#a2eff330402bc430af6e5832c05bf06b4">network::Client::tcp_create_game</a></div><div class="ttdeci">int tcp_create_game(const std::string &amp;name, std::string &amp;outCode, uint16_t &amp;outUdpPort)</div><div class="ttdoc">Request lobby creation over TCP. Packet: [0x02][nameLen][name]. Response: &quot;LOBBY_CREATED:&lt;code&gt;:&lt;udp_...</div><div class="ttdef"><b>Definition</b> linux.client.cpp:152</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a4313da7691f63a634170282cd3024e32"><div class="ttname"><a href="classnetwork_1_1Client.html#a4313da7691f63a634170282cd3024e32">network::Client::get_data</a></div><div class="ttdeci">int get_data()</div><div class="ttdoc">Get data from the server and put it in a buffer.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:319</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a63f8ebb0c0a11424556e405a6ca84e64"><div class="ttname"><a href="classnetwork_1_1Client.html#a63f8ebb0c0a11424556e405a6ca84e64">network::Client::send_text</a></div><div class="ttdeci">void send_text(const std::string &amp;msg)</div><div class="ttdoc">Send a text UDP message to the server (used for lobby endpoint registration).</div><div class="ttdef"><b>Definition</b> linux.client.cpp:299</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a6996e7aa5d9c3976599a6e0f16d02449"><div class="ttname"><a href="classnetwork_1_1Client.html#a6996e7aa5d9c3976599a6e0f16d02449">network::Client::tcp_join_game</a></div><div class="ttdeci">int tcp_join_game(const std::string &amp;code, const std::string &amp;name, uint16_t &amp;outUdpPort)</div><div class="ttdoc">Join a lobby by code over TCP. Packet: [0x03][codeLen][code][nameLen][name]. Response: &quot;LOBBY_JOINED:...</div><div class="ttdef"><b>Definition</b> linux.client.cpp:187</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a79be13789ef171cde29bf756e34e7c05"><div class="ttname"><a href="classnetwork_1_1Client.html#a79be13789ef171cde29bf756e34e7c05">network::Client::tcp_register_name</a></div><div class="ttdeci">int tcp_register_name(const std::string &amp;name)</div><div class="ttdoc">Perform a TCP handshake to send the player's name before starting UDP game loop.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:131</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a7ec6a07ab1afa1d2c536b1ea0e2d818e"><div class="ttname"><a href="classnetwork_1_1Client.html#a7ec6a07ab1afa1d2c536b1ea0e2d818e">network::Client::tcp_start_game</a></div><div class="ttdeci">int tcp_start_game(const std::string &amp;code)</div><div class="ttdoc">Ask server to start the lobby (creator only). Packet: [0x04].</div><div class="ttdef"><b>Definition</b> linux.client.cpp:219</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a842b4997bb42cf8d14095c0c831650da"><div class="ttname"><a href="classnetwork_1_1Client.html#a842b4997bb42cf8d14095c0c831650da">network::Client::close</a></div><div class="ttdeci">int close(void)</div><div class="ttdoc">Close the network connection.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:281</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a8e1ac9722297889bdcdfd1a2d9bd6883"><div class="ttname"><a href="classnetwork_1_1Client.html#a8e1ac9722297889bdcdfd1a2d9bd6883">network::Client::send_test</a></div><div class="ttdeci">void send_test(void)</div><div class="ttdoc">Sends a test packet to the server.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:291</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_a963f0e47eadba9f511096f2a98b9e0fd"><div class="ttname"><a href="classnetwork_1_1Client.html#a963f0e47eadba9f511096f2a98b9e0fd">network::Client::setPlayerName</a></div><div class="ttdeci">void setPlayerName(const std::string &amp;name)</div><div class="ttdoc">Set the player's name to send during the TCP registration handshake.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:339</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_aa360b4e5c422a7084af3addfb226d74d"><div class="ttname"><a href="classnetwork_1_1Client.html#aa360b4e5c422a7084af3addfb226d74d">network::Client::getBuffer</a></div><div class="ttdeci">uint8_t * getBuffer(void)</div><div class="ttdoc">Get the data buffer.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:334</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_ac3238bc043b2a135ccdd8d221aca6a17"><div class="ttname"><a href="classnetwork_1_1Client.html#ac3238bc043b2a135ccdd8d221aca6a17">network::Client::register_client</a></div><div class="ttdeci">int register_client(const std::string &amp;ip, int port)</div><div class="ttdoc">register the client to prepare the client connection to the server.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:118</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_ae8545e822367de7dd039bd5484ded977"><div class="ttname"><a href="classnetwork_1_1Client.html#ae8545e822367de7dd039bd5484ded977">network::Client::send_inputs</a></div><div class="ttdeci">void send_inputs(uint8_t flags, uint16_t timestamp)</div><div class="ttdoc">Sends player inputs to the server.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:306</div></div>
+<div class="ttc" id="aclassnetwork_1_1Client_html_af9478efde29d5524f3326dc6cd3b5f24"><div class="ttname"><a href="classnetwork_1_1Client.html#af9478efde29d5524f3326dc6cd3b5f24">network::Client::init</a></div><div class="ttdeci">int init(void)</div><div class="ttdoc">Initialize network connection to the server.</div><div class="ttdef"><b>Definition</b> linux.client.cpp:250</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

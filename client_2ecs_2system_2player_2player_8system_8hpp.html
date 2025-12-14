@@ -1,0 +1,302 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier client/ecs/system/player/player.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_881dc0d100a612d2cfcf5b3c1511dc0f.html">ecs</a></li><li class="navelem"><a class="el" href="dir_4f3ec2c797f2c0ee9e17a11dfc8936d8.html">system</a></li><li class="navelem"><a class="el" href="dir_f520322d46db3043130544976a0fa4b7.html">player</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier player.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Player spawning and sprite-creation utilities for the client ECS.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="client_2ecs_2components_2components_8hpp_source.html">../../components/components.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="registry_8hpp_source.html">../../entity/registry.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp_source.html">../projectile/projectile.system.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="decode_8system_8hpp_source.html">../decode/decode.system.hpp</a>&quot;</code><br />
+<code>#include &lt;SDL.h&gt;</code><br />
+<code>#include &lt;SDL_image.h&gt;</code><br />
+<code>#include &lt;SDL_ttf.h&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de player.system.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2system_2player_2player_8system_8hpp__incl.png" border="0" usemap="#aclient_2ecs_2system_2player_2player_8system_8hpp" alt=""/></div>
+<map name="aclient_2ecs_2system_2player_2player_8system_8hpp" id="aclient_2ecs_2system_2player_2player_8system_8hpp">
+<area shape="rect" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="993,5,1174,45"/>
+<area shape="rect" href="client_2ecs_2components_2components_8hpp.html" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="357,240,596,265"/>
+<area shape="poly" title=" " alt="" coords="993,29,887,37,827,45,763,58,699,77,636,100,577,131,522,169,500,197,486,228,481,226,495,194,519,165,574,126,634,96,697,71,762,53,826,40,887,31,992,24"/>
+<area shape="rect" href="registry_8hpp.html" title="Entity registry storing game components by entity ID." alt="" coords="1005,167,1169,192"/>
+<area shape="poly" title=" " alt="" coords="1078,46,1068,80,1067,118,1078,153,1073,155,1062,119,1063,79,1073,45"/>
+<area shape="rect" href="client_2ecs_2system_2projectile_2projectile_8system_8hpp.html" title="Projectile spawning, update logic, and sprite utility functions." alt="" coords="1194,167,1434,192"/>
+<area shape="poly" title=" " alt="" coords="1086,45,1092,82,1099,101,1111,117,1147,143,1189,161,1187,165,1144,148,1107,121,1094,103,1087,83,1081,46"/>
+<area shape="rect" href="decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="784,93,996,119"/>
+<area shape="poly" title=" " alt="" coords="1030,48,925,90,923,85,1028,43"/>
+<area shape="rect" title=" " alt="" coords="1121,93,1179,119"/>
+<area shape="poly" title=" " alt="" coords="1101,44,1133,81,1129,84,1097,47"/>
+<area shape="rect" title=" " alt="" coords="1203,93,1310,119"/>
+<area shape="poly" title=" " alt="" coords="1126,43,1220,85,1218,90,1124,48"/>
+<area shape="rect" title=" " alt="" coords="1334,93,1414,119"/>
+<area shape="poly" title=" " alt="" coords="1154,43,1321,88,1320,93,1152,48"/>
+<area shape="rect" title=" " alt="" coords="1438,93,1489,119"/>
+<area shape="poly" title=" " alt="" coords="1175,39,1290,61,1425,91,1424,96,1289,66,1174,44"/>
+<area shape="rect" title=" " alt="" coords="830,313,897,339"/>
+<area shape="poly" title=" " alt="" coords="539,263,816,313,816,319,538,268"/>
+<area shape="rect" title=" " alt="" coords="605,313,663,339"/>
+<area shape="poly" title=" " alt="" coords="503,263,597,305,595,310,501,268"/>
+<area shape="rect" title=" " alt="" coords="724,313,787,339"/>
+<area shape="poly" title=" " alt="" coords="522,263,711,311,710,316,521,268"/>
+<area shape="rect" href="client_2ecs_2components_2projectile_8component_8hpp_source.html" title=" " alt="" coords="392,313,580,339"/>
+<area shape="poly" title=" " alt="" coords="481,265,485,299,480,300,476,266"/>
+<area shape="rect" href="client_2ecs_2components_2player_8component_8hpp_source.html" title=" " alt="" coords="5,313,172,339"/>
+<area shape="poly" title=" " alt="" coords="415,268,165,313,164,308,414,263"/>
+<area shape="rect" href="client_2ecs_2components_2enemy_8component_8hpp_source.html" title=" " alt="" coords="197,313,367,339"/>
+<area shape="poly" title=" " alt="" coords="446,268,327,311,326,306,444,263"/>
+<area shape="poly" title=" " alt="" coords="1005,193,589,241,588,236,1005,188"/>
+<area shape="poly" title=" " alt="" coords="1126,190,1160,203,1190,220,1201,230,1208,242,1208,254,1201,267,1181,282,1151,295,1073,312,986,322,911,326,910,321,985,317,1072,307,1150,290,1179,278,1197,264,1203,253,1202,243,1197,234,1187,224,1157,208,1124,195"/>
+<area shape="poly" title=" " alt="" coords="1059,195,942,242,793,310,791,305,940,238,1057,190"/>
+<area shape="rect" title=" " alt="" coords="952,240,1076,265"/>
+<area shape="poly" title=" " alt="" coords="1077,194,1038,232,1034,228,1073,190"/>
+<area shape="rect" title=" " alt="" coords="1262,240,1329,265"/>
+<area shape="poly" title=" " alt="" coords="1122,189,1250,233,1248,238,1120,195"/>
+<area shape="rect" title=" " alt="" coords="1100,240,1187,265"/>
+<area shape="poly" title=" " alt="" coords="1099,191,1128,228,1124,231,1094,194"/>
+<area shape="poly" title=" " alt="" coords="1313,193,1304,228,1299,226,1308,192"/>
+<area shape="rect" title=" " alt="" coords="1353,240,1579,265"/>
+<area shape="poly" title=" " alt="" coords="1340,190,1430,232,1428,237,1337,194"/>
+<area shape="rect" title=" " alt="" coords="1603,240,1755,265"/>
+<area shape="poly" title=" " alt="" coords="1373,189,1607,235,1606,240,1372,195"/>
+<area shape="poly" title=" " alt="" coords="924,91,1031,48,1033,53,926,96"/>
+<area shape="poly" title=" " alt="" coords="784,113,730,119,673,129,615,146,561,169,523,198,494,231,490,227,519,194,558,164,613,141,671,124,729,113,783,107"/>
+<area shape="poly" title=" " alt="" coords="907,117,927,138,944,166,947,179,945,193,933,225,917,255,884,304,879,301,912,253,928,223,939,191,942,179,940,168,923,141,903,121"/>
+<area shape="poly" title=" " alt="" coords="784,118,729,126,676,136,632,150,606,168,605,186,610,221,630,300,625,301,605,222,599,186,601,165,630,146,674,131,728,120,783,113"/>
+<area shape="poly" title=" " alt="" coords="923,116,1043,159,1041,164,921,121"/>
+<area shape="poly" title=" " alt="" coords="959,116,1233,162,1232,167,958,121"/>
+<area shape="rect" title=" " alt="" coords="616,167,687,192"/>
+<area shape="poly" title=" " alt="" coords="852,121,701,166,699,161,851,116"/>
+<area shape="rect" title=" " alt="" coords="711,167,826,192"/>
+<area shape="poly" title=" " alt="" coords="872,121,801,162,799,157,869,116"/>
+<area shape="rect" title=" " alt="" coords="850,167,930,192"/>
+<area shape="poly" title=" " alt="" coords="893,119,893,153,887,153,887,119"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="client_2ecs_2system_2player_2player_8system_8hpp__dep__incl.png" border="0" usemap="#aclient_2ecs_2system_2player_2player_8system_8hppdep" alt=""/></div>
+<map name="aclient_2ecs_2system_2player_2player_8system_8hppdep" id="aclient_2ecs_2system_2player_2player_8system_8hppdep">
+<area shape="rect" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="8,5,189,45"/>
+<area shape="rect" href="decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="5,93,192,133"/>
+<area shape="poly" title=" " alt="" coords="93,59,94,93,88,93,87,59"/>
+<area shape="rect" href="client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="53,181,275,207"/>
+<area shape="poly" title=" " alt="" coords="162,50,187,68,206,92,212,117,205,143,191,165,177,183,173,180,187,162,200,141,206,117,202,94,183,72,159,54"/>
+<area shape="poly" title=" " alt="" coords="105,80,104,46,109,46,110,80"/>
+<area shape="poly" title=" " alt="" coords="125,142,156,179,152,183,121,146"/>
+<area shape="rect" href="graphical_8hpp_source.html" title=" " alt="" coords="91,255,237,295"/>
+<area shape="poly" title=" " alt="" coords="167,220,167,255,161,255,161,220"/>
+<area shape="rect" href="graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="91,343,237,383"/>
+<area shape="poly" title=" " alt="" coords="167,309,167,342,161,342,161,309"/>
+</map>
+</div>
+</div>
+<p><a href="client_2ecs_2system_2player_2player_8system_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a776840c5e7de1d46f2baef9dcf536e56" id="r_a776840c5e7de1d46f2baef9dcf536e56"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2player_2player_8system_8hpp.html#a776840c5e7de1d46f2baef9dcf536e56">ecs::systems::spawnPlayer</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, const std::string &amp;name, std::uint32_t entityId, std::uint16_t x, std::uint16_t y)</td></tr>
+<tr class="memdesc:a776840c5e7de1d46f2baef9dcf536e56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a player component in the registry.  <br /></td></tr>
+<tr class="separator:a776840c5e7de1d46f2baef9dcf536e56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc5cbd61d1f768c6984c8aacac54550d" id="r_adc5cbd61d1f768c6984c8aacac54550d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="client_2ecs_2system_2player_2player_8system_8hpp.html#adc5cbd61d1f768c6984c8aacac54550d">ecs::systems::createPlayerSprite</a> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, const std::string &amp;spritePath=&quot;&quot;)</td></tr>
+<tr class="memdesc:adc5cbd61d1f768c6984c8aacac54550d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure a Sprite component exists for a player entity, creating it if needed.  <br /></td></tr>
+<tr class="separator:adc5cbd61d1f768c6984c8aacac54550d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af014d27931ee6035fd6fb2608d3d5dea" id="r_af014d27931ee6035fd6fb2608d3d5dea"><td class="memItemLeft" align="right" valign="top"><a id="af014d27931ee6035fd6fb2608d3d5dea" name="af014d27931ee6035fd6fb2608d3d5dea"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>ecs::systems::updatePlayerAnimation</b> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, int direction)</td></tr>
+<tr class="separator:af014d27931ee6035fd6fb2608d3d5dea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e09d9e0b12b573931644d979c664aed" id="r_a3e09d9e0b12b573931644d979c664aed"><td class="memItemLeft" align="right" valign="top"><a id="a3e09d9e0b12b573931644d979c664aed" name="a3e09d9e0b12b573931644d979c664aed"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>ecs::systems::handlePlayerInput</b> (<a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;reg, std::uint32_t entityId, const Uint8 *keyboardState)</td></tr>
+<tr class="separator:a3e09d9e0b12b573931644d979c664aed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Player spawning and sprite-creation utilities for the client ECS. </p>
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="adc5cbd61d1f768c6984c8aacac54550d" name="adc5cbd61d1f768c6984c8aacac54550d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc5cbd61d1f768c6984c8aacac54550d">&#9670;&#160;</a></span>createPlayerSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::createPlayerSprite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>spritePath</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ensure a Sprite component exists for a player entity, creating it if needed. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Target player entity ID. </td></tr>
+    <tr><td class="paramname">spritePath</td><td>Optional explicit texture path; if empty, resolves a default. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a776840c5e7de1d46f2baef9dcf536e56" name="a776840c5e7de1d46f2baef9dcf536e56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a776840c5e7de1d46f2baef9dcf536e56">&#9670;&#160;</a></span>spawnPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::spawnPlayer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structecs_1_1entity.html">ecs::entity</a> &amp;&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>entityId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint16_t&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint16_t&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a player component in the registry. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Registry to mutate. </td></tr>
+    <tr><td class="paramname">name</td><td>Player display name. </td></tr>
+    <tr><td class="paramname">entityId</td><td>Entity identifier (must be non-zero to be rendered). </td></tr>
+    <tr><td class="paramname">x</td><td>Initial X position (pixels). </td></tr>
+    <tr><td class="paramname">y</td><td>Initial Y position (pixels). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

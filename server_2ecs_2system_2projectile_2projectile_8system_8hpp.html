@@ -1,0 +1,583 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type: Référence du fichier server/ecs/system/projectile/projectile.system.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_4936f2c2837d5e8132ae64dce6d32e23.html">ecs</a></li><li class="navelem"><a class="el" href="dir_c5490bab1fb2b58910f56e6f0b35f064.html">system</a></li><li class="navelem"><a class="el" href="dir_eac4cda10685938528ba94c27aace780.html">projectile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Fonctions</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier projectile.system.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Projectiles system: handle player or ennemies projectiles.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &quot;../components/components.hpp&quot;</code><br />
+<code>#include &quot;../../src/inputshandling/inputs_checking.hpp&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de projectile.system.hpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="server_2ecs_2system_2projectile_2projectile_8system_8hpp__incl.png" border="0" usemap="#aserver_2ecs_2system_2projectile_2projectile_8system_8hpp" alt=""/></div>
+<map name="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hpp">
+<area shape="rect" title="Projectiles system: handle player or ennemies projectiles." alt="" coords="271,5,478,45"/>
+<area shape="rect" title=" " alt="" coords="5,101,85,126"/>
+<area shape="poly" title=" " alt="" coords="287,48,195,70,98,96,89,99,87,94,97,91,194,64,285,43"/>
+<area shape="rect" title=" " alt="" coords="110,101,173,126"/>
+<area shape="poly" title=" " alt="" coords="319,48,186,96,181,98,179,93,184,91,318,43"/>
+<area shape="rect" title=" " alt="" coords="197,101,259,126"/>
+<area shape="poly" title=" " alt="" coords="344,48,261,96,258,91,341,43"/>
+<area shape="rect" title=" " alt="" coords="283,101,368,126"/>
+<area shape="poly" title=" " alt="" coords="366,47,341,90,337,87,361,44"/>
+<area shape="rect" title=" " alt="" coords="393,101,455,126"/>
+<area shape="poly" title=" " alt="" coords="388,44,413,87,408,90,383,47"/>
+<area shape="rect" title=" " alt="" coords="479,101,603,126"/>
+<area shape="poly" title=" " alt="" coords="412,43,508,92,506,97,410,48"/>
+<area shape="rect" title=" " alt="" coords="628,101,855,126"/>
+<area shape="poly" title=" " alt="" coords="456,43,680,95,679,100,455,48"/>
+<area shape="rect" title=" " alt="" coords="879,93,1044,133"/>
+<area shape="poly" title=" " alt="" coords="478,36,655,59,865,91,865,96,654,64,478,41"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="server_2ecs_2system_2projectile_2projectile_8system_8hpp__dep__incl.png" border="0" usemap="#aserver_2ecs_2system_2projectile_2projectile_8system_8hppdep" alt=""/></div>
+<map name="aserver_2ecs_2system_2projectile_2projectile_8system_8hppdep" id="aserver_2ecs_2system_2projectile_2projectile_8system_8hppdep">
+<area shape="rect" title="Projectiles system: handle player or ennemies projectiles." alt="" coords="16,5,223,45"/>
+<area shape="rect" href="server_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="5,93,233,119"/>
+<area shape="poly" title=" " alt="" coords="122,59,122,93,117,93,117,59"/>
+<area shape="rect" href="server_8hpp.html" title="Server implementation for networked game with UDP protocol." alt="" coords="48,167,191,207"/>
+<area shape="poly" title=" " alt="" coords="122,132,122,167,117,167,117,132"/>
+<area shape="rect" href="linux_8server_8hpp_source.html" title=" " alt="" coords="36,255,203,295"/>
+<area shape="poly" title=" " alt="" coords="113,220,114,254,109,255,108,220"/>
+<area shape="rect" href="windows_8server_8hpp_source.html" title=" " alt="" coords="227,255,443,295"/>
+<area shape="poly" title=" " alt="" coords="180,209,289,252,287,257,178,214"/>
+<area shape="poly" title=" " alt="" coords="125,241,124,207,130,207,131,241"/>
+</map>
+</div>
+</div>
+<p><a href="server_2ecs_2system_2projectile_2projectile_8system_8hpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:addbac0a7d2008abddb0e6fb7e1f6b5cd" id="r_addbac0a7d2008abddb0e6fb7e1f6b5cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#addbac0a7d2008abddb0e6fb7e1f6b5cd">ecs::systems::projectile::updateProjectiles</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, float dt)</td></tr>
+<tr class="memdesc:addbac0a7d2008abddb0e6fb7e1f6b5cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all projectiles every ticks.  <br /></td></tr>
+<tr class="separator:addbac0a7d2008abddb0e6fb7e1f6b5cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af13e8ac47bc38b56d32abd4af57414b0" id="r_af13e8ac47bc38b56d32abd4af57414b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#af13e8ac47bc38b56d32abd4af57414b0">ecs::systems::projectile::spawnSimpleProjectile</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, uint8_t owner, float posX, float posY, float velX, float velY, uint8_t damage=10, uint16_t hitRadius=8, float maxLifetime=3.f, int16_t pierceCount=1, uint32_t shooterId=0)</td></tr>
+<tr class="memdesc:af13e8ac47bc38b56d32abd4af57414b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a simple projectile with arbitrary direction and tuning.  <br /></td></tr>
+<tr class="separator:af13e8ac47bc38b56d32abd4af57414b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c107d388a9713450198c1278fcdaa93" id="r_a1c107d388a9713450198c1278fcdaa93"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a1c107d388a9713450198c1278fcdaa93">ecs::systems::projectile::spawnLaser</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, uint8_t owner, float posX, float posY, float dirX, float dirY, float length, uint8_t damage=15, uint16_t beamHalfWidth=4, float maxLifetime=0.2f, uint32_t shooterId=0)</td></tr>
+<tr class="memdesc:a1c107d388a9713450198c1278fcdaa93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a laser projectile (beam) from a position with a direction. The beam is represented by a segment starting at (posX,posY) and extending along the normalized direction (dirX,dirY) with given length.  <br /></td></tr>
+<tr class="separator:a1c107d388a9713450198c1278fcdaa93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5771d9af93d3218710f148fc6504a96d" id="r_a5771d9af93d3218710f148fc6504a96d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a5771d9af93d3218710f148fc6504a96d">ecs::systems::projectile::checkProjectileEnemyCollisions</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">ecs::components::Enemy</a> &gt; &amp;enemies, std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt; &amp;players)</td></tr>
+<tr class="memdesc:a5771d9af93d3218710f148fc6504a96d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if a player projectile collide an enemy.  <br /></td></tr>
+<tr class="separator:a5771d9af93d3218710f148fc6504a96d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90fa2f19ac064fb221bd547ee4930995" id="r_a90fa2f19ac064fb221bd547ee4930995"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a90fa2f19ac064fb221bd547ee4930995">ecs::systems::projectile::checkEnemyProjectilePlayerCollisions</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt; &amp;players)</td></tr>
+<tr class="memdesc:a90fa2f19ac064fb221bd547ee4930995"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if an enemy projectile collides with a player.  <br /></td></tr>
+<tr class="separator:a90fa2f19ac064fb221bd547ee4930995"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a383dc27f600eee06d4924cc34c20b385" id="r_a383dc27f600eee06d4924cc34c20b385"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#a383dc27f600eee06d4924cc34c20b385">ecs::systems::projectile::applyPlayerProjectileInputs</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &amp;player, uint32_t playerId, uint8_t flags, float dt)</td></tr>
+<tr class="memdesc:a383dc27f600eee06d4924cc34c20b385"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply player projectile handler on &lt;SHOOT&gt; input.  <br /></td></tr>
+<tr class="separator:a383dc27f600eee06d4924cc34c20b385"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeff84ec7b9c01b98e5307ba14689aa5d" id="r_aeff84ec7b9c01b98e5307ba14689aa5d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_2ecs_2system_2projectile_2projectile_8system_8hpp.html#aeff84ec7b9c01b98e5307ba14689aa5d">ecs::systems::projectile::enemyAutoFire</a> (std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;projectiles, std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">ecs::components::Enemy</a> &gt; &amp;enemies, std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt; &amp;players, float dt)</td></tr>
+<tr class="memdesc:aeff84ec7b9c01b98e5307ba14689aa5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply enemy projectiles handler on cooldown.  <br /></td></tr>
+<tr class="separator:aeff84ec7b9c01b98e5307ba14689aa5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Projectiles system: handle player or ennemies projectiles. </p>
+<p>Ce fichier contient uniquement les déclarations et la documentation associée à la classe Client. Les définitions seront dans <code>network.cpp</code>. </p>
+</div><h2 class="groupheader">Documentation des fonctions</h2>
+<a id="a383dc27f600eee06d4924cc34c20b385" name="a383dc27f600eee06d4924cc34c20b385"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a383dc27f600eee06d4924cc34c20b385">&#9670;&#160;</a></span>applyPlayerProjectileInputs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::applyPlayerProjectileInputs </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &amp;&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>playerId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>flags</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply player projectile handler on &lt;SHOOT&gt; input. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectiles</td><td>Vector of Projectiles component. </td></tr>
+    <tr><td class="paramname">player</td><td>Player component </td></tr>
+    <tr><td class="paramname">flags</td><td>Input flags. </td></tr>
+    <tr><td class="paramname">dt</td><td>delta time (tick) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a90fa2f19ac064fb221bd547ee4930995" name="a90fa2f19ac064fb221bd547ee4930995"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90fa2f19ac064fb221bd547ee4930995">&#9670;&#160;</a></span>checkEnemyProjectilePlayerCollisions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::checkEnemyProjectilePlayerCollisions </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>players</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if an enemy projectile collides with a player. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectiles</td><td>Vector of Projectiles component. </td></tr>
+    <tr><td class="paramname">players</td><td>Unordered map of players component. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5771d9af93d3218710f148fc6504a96d" name="a5771d9af93d3218710f148fc6504a96d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5771d9af93d3218710f148fc6504a96d">&#9670;&#160;</a></span>checkProjectileEnemyCollisions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::checkProjectileEnemyCollisions </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">ecs::components::Enemy</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>enemies</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>players</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if a player projectile collide an enemy. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectiles</td><td>Vector of Projectiles component. </td></tr>
+    <tr><td class="paramname">enemies</td><td>Unordered map of ennemies component. </td></tr>
+    <tr><td class="paramname">players</td><td>Unordered map of players component. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aeff84ec7b9c01b98e5307ba14689aa5d" name="aeff84ec7b9c01b98e5307ba14689aa5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeff84ec7b9c01b98e5307ba14689aa5d">&#9670;&#160;</a></span>enemyAutoFire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::enemyAutoFire </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Enemy.html">ecs::components::Enemy</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>enemies</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::unordered_map&lt; uint32_t, <a class="el" href="structecs_1_1components_1_1Player.html">ecs::components::Player</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>players</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply enemy projectiles handler on cooldown. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectiles</td><td>Vector of projectiles component. </td></tr>
+    <tr><td class="paramname">enemies</td><td>Unordered map of enemies component. </td></tr>
+    <tr><td class="paramname">dt</td><td>delta time (tick) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1c107d388a9713450198c1278fcdaa93" name="a1c107d388a9713450198c1278fcdaa93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c107d388a9713450198c1278fcdaa93">&#9670;&#160;</a></span>spawnLaser()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::spawnLaser </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>posX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>posY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dirX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dirY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>damage</em> = <code>15</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>beamHalfWidth</em> = <code>4</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxLifetime</em> = <code>0.2f</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>shooterId</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a laser projectile (beam) from a position with a direction. The beam is represented by a segment starting at (posX,posY) and extending along the normalized direction (dirX,dirY) with given length. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">beamHalfWidth</td><td>Half width used for collision (uses hitRadius field) </td></tr>
+    <tr><td class="paramname">maxLifetime</td><td>Laser life time </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af13e8ac47bc38b56d32abd4af57414b0" name="af13e8ac47bc38b56d32abd4af57414b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af13e8ac47bc38b56d32abd4af57414b0">&#9670;&#160;</a></span>spawnSimpleProjectile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::spawnSimpleProjectile </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>posX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>posY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>velX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>velY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>damage</em> = <code>10</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>hitRadius</em> = <code>8</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxLifetime</em> = <code>3.f</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int16_t&#160;</td>
+          <td class="paramname"><em>pierceCount</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>shooterId</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn a simple projectile with arbitrary direction and tuning. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">owner</td><td>0=player,1=enemy,2=neutral </td></tr>
+    <tr><td class="paramname">posX,posY</td><td>starting position </td></tr>
+    <tr><td class="paramname">velX,velY</td><td>velocity components </td></tr>
+    <tr><td class="paramname">damage</td><td>damage value </td></tr>
+    <tr><td class="paramname">hitRadius</td><td>collision radius </td></tr>
+    <tr><td class="paramname">maxLifetime</td><td>seconds before despawn </td></tr>
+    <tr><td class="paramname">pierceCount</td><td>number of entities it can pierce before despawn (&lt;=0 means infinite) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="addbac0a7d2008abddb0e6fb7e1f6b5cd" name="addbac0a7d2008abddb0e6fb7e1f6b5cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addbac0a7d2008abddb0e6fb7e1f6b5cd">&#9670;&#160;</a></span>updateProjectiles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ecs::systems::projectile::updateProjectiles </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>projectiles</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update all projectiles every ticks. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectiles</td><td>Vector of Projectile components. </td></tr>
+    <tr><td class="paramname">dt</td><td>delta time (tick). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

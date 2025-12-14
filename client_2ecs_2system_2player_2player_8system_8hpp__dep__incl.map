@@ -1,0 +1,13 @@
+<map id="client/ecs/system/player/player.system.hpp" name="client/ecs/system/player/player.system.hpp">
+<area shape="rect" id="Node000001" title="Player spawning and sprite&#45;creation utilities for the client ECS." alt="" coords="8,5,189,45"/>
+<area shape="rect" id="Node000002" href="$decode_8system_8hpp.html" title="High&#45;level binary decoding API for server &#45;&gt; client game state packets." alt="" coords="5,93,192,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,59,94,93,88,93,87,59"/>
+<area shape="rect" id="Node000003" href="$client_2ecs_2system_2systems_8hpp_source.html" title=" " alt="" coords="53,181,275,207"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="162,50,187,68,206,92,212,117,205,143,191,165,177,183,173,180,187,162,200,141,206,117,202,94,183,72,159,54"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="105,80,104,46,109,46,110,80"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="125,142,156,179,152,183,121,146"/>
+<area shape="rect" id="Node000004" href="$graphical_8hpp_source.html" title=" " alt="" coords="91,255,237,295"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="167,220,167,255,161,255,161,220"/>
+<area shape="rect" id="Node000005" href="$graphical_8cpp.html" title="Main graphical module file &#45; Functions are now distributed across:" alt="" coords="91,343,237,383"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="167,309,167,342,161,342,161,309"/>
+</map>

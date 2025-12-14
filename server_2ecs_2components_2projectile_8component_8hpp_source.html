@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>R-Type:  Fichier source de server/ecs/components/projectile.component.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">R-Type
+   </div>
+   <div id="projectbrief">Implémentation d&#39;un jeu R-Type en C++ (serveur autoritatif, avec ECS et protocolr UDP)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_4936f2c2837d5e8132ae64dce6d32e23.html">ecs</a></li><li class="navelem"><a class="el" href="dir_203489276116cc9619726e25b54e62b5.html">components</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">projectile.component.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">** EPITECH PROJECT, 2025</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">** R-TYPE</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">** File description:</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">** Projectiles Component header file</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">*/</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;../entities/entities.hpp&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span>ecs::components {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">enum class</span> ProjectileType : uint8_t {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        Simple = 0,</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        Laser = 1,</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    };</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html">   25</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structecs_1_1components_1_1Projectile.html">Projectile</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="comment">/* Entity ID */</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a36268f59a6971cb35228785e25dc8f54">   27</a></span>        uint32_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a36268f59a6971cb35228785e25dc8f54">entityId</a> = ecs::generateUniqueId();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="comment">/* Weapon Type stored as underlying byte (see ProjectileType) */</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a89e70e65de1ad2a73101e1a7dc128bef">   30</a></span>        uint8_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a89e70e65de1ad2a73101e1a7dc128bef">type</a> = <span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(ProjectileType::Simple);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="comment">/* Owner (0 = player, 1 = enemy, 2 = neutral) */</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a94fd787ab66147bc47210b633de2f5f1">   33</a></span>        uint8_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a94fd787ab66147bc47210b633de2f5f1">owner</a> = 0;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="comment">/* Player ID (client id) who fired it, 0 if none */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a93ce25e9eefbec3b21ed16a43f94a30a">   36</a></span>        uint32_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a93ce25e9eefbec3b21ed16a43f94a30a">shooterId</a> = 0;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="comment">/* projectile position */</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a711c864374a919413757914663380557">   39</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a711c864374a919413757914663380557">posX</a> = 0.f;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#af50880fdda0940476c3c84bbde3d47e2">   40</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#af50880fdda0940476c3c84bbde3d47e2">posY</a> = 0.f;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="comment">/* projectile velocity */</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a7f06adfb77d06643ecb5f17a50b4424b">   43</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a7f06adfb77d06643ecb5f17a50b4424b">velX</a> = 0.f;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a19e87cad5c5a6b2e093d6ceb46dfddc3">   44</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a19e87cad5c5a6b2e093d6ceb46dfddc3">velY</a> = 0.f;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="comment">/* Laser beam length (only used when type == ProjectileType::Laser) */</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a1645224993cdb2711eef4e494647b6e0">   47</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a1645224993cdb2711eef4e494647b6e0">beamLength</a> = 0.f;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="comment">/* projectile damage */</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a02653b174a251a8a6cbf383f601e0b20">   50</a></span>        uint8_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a02653b174a251a8a6cbf383f601e0b20">damage</a> = 10;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="comment">/* projectile hit radius (or half-width for lasers) */</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a858521c338fea9da87f3f63f121bce0b">   53</a></span>        uint16_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a858521c338fea9da87f3f63f121bce0b">hitRadius</a> = 8;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="comment">/* projectile lifetime */</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a7593a5ce89f12db368902d99f877010c">   56</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a7593a5ce89f12db368902d99f877010c">lifetime</a> = 0.f;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a836f5a7af0d56edd58148abd0ed673b0">   57</a></span>        <span class="keywordtype">float</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a836f5a7af0d56edd58148abd0ed673b0">maxLifetime</a> = 3.f;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a2a6bfffd652ebd26b3a3d6d96756bb01">   58</a></span>        int16_t <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a2a6bfffd652ebd26b3a3d6d96756bb01">pierceCount</a> = 1;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="comment">/* projectile state */</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structecs_1_1components_1_1Projectile.html#a0714e4f731db1617d62e3d5da0db74dc">   61</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structecs_1_1components_1_1Projectile.html#a0714e4f731db1617d62e3d5da0db74dc">active</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    };</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>};</div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html">ecs::components::Projectile</a></div><div class="ttdoc">PROJECTILE COMPONENT.</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:25</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a02653b174a251a8a6cbf383f601e0b20"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a02653b174a251a8a6cbf383f601e0b20">ecs::components::Projectile::damage</a></div><div class="ttdeci">uint8_t damage</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:50</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a0714e4f731db1617d62e3d5da0db74dc"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a0714e4f731db1617d62e3d5da0db74dc">ecs::components::Projectile::active</a></div><div class="ttdeci">bool active</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:61</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a1645224993cdb2711eef4e494647b6e0"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a1645224993cdb2711eef4e494647b6e0">ecs::components::Projectile::beamLength</a></div><div class="ttdeci">float beamLength</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:47</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a19e87cad5c5a6b2e093d6ceb46dfddc3"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a19e87cad5c5a6b2e093d6ceb46dfddc3">ecs::components::Projectile::velY</a></div><div class="ttdeci">float velY</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:44</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a2a6bfffd652ebd26b3a3d6d96756bb01"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a2a6bfffd652ebd26b3a3d6d96756bb01">ecs::components::Projectile::pierceCount</a></div><div class="ttdeci">int16_t pierceCount</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:58</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a36268f59a6971cb35228785e25dc8f54"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a36268f59a6971cb35228785e25dc8f54">ecs::components::Projectile::entityId</a></div><div class="ttdeci">uint32_t entityId</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:27</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a711c864374a919413757914663380557"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a711c864374a919413757914663380557">ecs::components::Projectile::posX</a></div><div class="ttdeci">float posX</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:39</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a7593a5ce89f12db368902d99f877010c"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a7593a5ce89f12db368902d99f877010c">ecs::components::Projectile::lifetime</a></div><div class="ttdeci">float lifetime</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:56</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a7f06adfb77d06643ecb5f17a50b4424b"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a7f06adfb77d06643ecb5f17a50b4424b">ecs::components::Projectile::velX</a></div><div class="ttdeci">float velX</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:43</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a836f5a7af0d56edd58148abd0ed673b0"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a836f5a7af0d56edd58148abd0ed673b0">ecs::components::Projectile::maxLifetime</a></div><div class="ttdeci">float maxLifetime</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:57</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a858521c338fea9da87f3f63f121bce0b"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a858521c338fea9da87f3f63f121bce0b">ecs::components::Projectile::hitRadius</a></div><div class="ttdeci">uint16_t hitRadius</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:53</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a89e70e65de1ad2a73101e1a7dc128bef"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a89e70e65de1ad2a73101e1a7dc128bef">ecs::components::Projectile::type</a></div><div class="ttdeci">uint8_t type</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:30</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a93ce25e9eefbec3b21ed16a43f94a30a"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a93ce25e9eefbec3b21ed16a43f94a30a">ecs::components::Projectile::shooterId</a></div><div class="ttdeci">uint32_t shooterId</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:36</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_a94fd787ab66147bc47210b633de2f5f1"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#a94fd787ab66147bc47210b633de2f5f1">ecs::components::Projectile::owner</a></div><div class="ttdeci">uint8_t owner</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:33</div></div>
+<div class="ttc" id="astructecs_1_1components_1_1Projectile_html_af50880fdda0940476c3c84bbde3d47e2"><div class="ttname"><a href="structecs_1_1components_1_1Projectile.html#af50880fdda0940476c3c84bbde3d47e2">ecs::components::Projectile::posY</a></div><div class="ttdeci">float posY</div><div class="ttdef"><b>Definition</b> projectile.component.hpp:40</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

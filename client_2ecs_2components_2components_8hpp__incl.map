@@ -1,0 +1,15 @@
+<map id="client/ecs/components/components.hpp" name="client/ecs/components/components.hpp">
+<area shape="rect" id="Node000001" title="ECS component definitions used by the client (rendering and gameplay state)." alt="" coords="201,5,369,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,72,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,48,86,93,84,87,225,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="96,93,155,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,48,162,90,160,85,246,43"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="179,93,242,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,47,233,85,229,81,265,44"/>
+<area shape="rect" id="Node000005" href="$client_2ecs_2components_2projectile_8component_8hpp_source.html" title=" " alt="" coords="266,93,454,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="305,44,341,81,337,85,301,47"/>
+<area shape="rect" id="Node000006" href="$client_2ecs_2components_2player_8component_8hpp_source.html" title=" " alt="" coords="478,93,645,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="352,43,508,87,507,92,351,48"/>
+<area shape="rect" id="Node000007" href="$client_2ecs_2components_2enemy_8component_8hpp_source.html" title=" " alt="" coords="669,93,840,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="370,38,673,88,672,94,369,43"/>
+</map>
